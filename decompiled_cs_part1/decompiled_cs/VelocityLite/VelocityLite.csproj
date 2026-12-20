@@ -1,0 +1,261 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>VelocityLite</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>14.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace />
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="VelocityLite.Monaco_Editor.zip" />
+    <EmbeddedResource Include="VelocityLite.Monaco_Editor.zip" LogicalName="VelocityLite.Monaco Editor.zip" />
+    <ApplicationDefinition Remove="VelocityLite\App.xaml" />
+    <ApplicationDefinition Include="VelocityLite\App.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="app.xaml" />
+    <Page Remove="VelocityLite.Controls\ErrorMessageBox.xaml" />
+    <Page Remove="VelocityLite.Controls\MessageBoxStandard.xaml" />
+    <Page Remove="VelocityLite.Controls\NotificationControl.xaml" />
+    <Page Remove="VelocityLite.Controls\NotificationOverlayWindow.xaml" />
+    <Page Remove="VelocityLite\MainWindow.xaml" />
+    <Page Include="VelocityLite.Controls\ErrorMessageBox.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/errormessagebox.xaml" />
+    <Page Include="VelocityLite.Controls\MessageBoxStandard.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/messageboxstandard.xaml" />
+    <Page Include="VelocityLite.Controls\NotificationControl.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/notify.xaml" />
+    <Page Include="VelocityLite.Controls\NotificationOverlayWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="controls/notificationoverlaywindow.xaml" />
+    <Page Include="VelocityLite\MainWindow.xaml" Generator="MSBuild:Compile" SubType="Designer" LogicalName="mainwindow.xaml" />
+    <Resource Remove="resource\bt\clear.png" />
+    <Resource Remove="resource\bt\cog_settings-fluent.png" />
+    <Resource Remove="resource\bt\copy_term.png" />
+    <Resource Remove="resource\bt\inject1.png" />
+    <Resource Remove="resource\bt\openfile.png" />
+    <Resource Remove="resource\bt\runfileexe.png" />
+    <Resource Remove="resource\bt\savefile.png" />
+    <Resource Remove="resource\client\bloxroblox.png" />
+    <Resource Remove="resource\exp\bookmark.png" />
+    <Resource Remove="resource\exp\chevron-right.png" />
+    <Resource Remove="resource\exp\communityglobe.png" />
+    <Resource Remove="resource\exp\communitypeople.png" />
+    <Resource Remove="resource\exp\exprefresh.png" />
+    <Resource Remove="resource\exp\fluentrefresh.png" />
+    <Resource Remove="resource\exp\newfile.png" />
+    <Resource Remove="resource\exp\openinexp.png" />
+    <Resource Remove="resource\exp\reload.png" />
+    <Resource Remove="resource\exp\script-file.png" />
+    <Resource Remove="resource\exp\script-file_alt.png" />
+    <Resource Remove="resource\exp\scriptbloxoffline.png" />
+    <Resource Remove="resource\exp\scriptbloxweb.png" />
+    <Resource Remove="resource\exp\search.png" />
+    <Resource Remove="resource\exp\star_gold.png" />
+    <Resource Remove="resource\exp\tabs_chevron-right.png" />
+    <Resource Remove="resource\exp\txt-file.png" />
+    <Resource Remove="resource\fonts\inter-italic-variablefont_opsz_wght.ttf" />
+    <Resource Remove="resource\fonts\inter-variablefont_opsz_wght.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-bold-italic.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-bold.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-extrabold-italic.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-extrabold.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-italic.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-medium-italic.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-medium.ttf" />
+    <Resource Remove="resource\fonts\jetbrainsmono-regular.ttf" />
+    <Resource Remove="resource\fonts\segoe_fluent_icons.ttf" />
+    <Resource Remove="resource\ico\arrowright.png" />
+    <Resource Remove="resource\ico\dots3.png" />
+    <Resource Remove="resource\ico\uparrow.png" />
+    <Resource Remove="resource\msg\boxtype_antivirus.png" />
+    <Resource Remove="resource\msg\boxtype_error.png" />
+    <Resource Remove="resource\msg\boxtype_info.png" />
+    <Resource Remove="resource\msg\boxtype_succ.png" />
+    <Resource Remove="resource\msg\boxtype_warn.png" />
+    <Resource Remove="resource\settings\settings_about.png" />
+    <Resource Remove="resource\settings\settings_active.png" />
+    <Resource Remove="resource\settings\settings_layout.png" />
+    <Resource Remove="resource\settings\settings_logging.png" />
+    <Resource Remove="resource\settings\settings_module-general.png" />
+    <Resource Remove="resource\settings\settings_module.png" />
+    <Resource Remove="resource\settings\settings_sidebar.png" />
+    <Resource Remove="resource\settings\settings_support.png" />
+    <Resource Remove="resource\settings\settings_window.png" />
+    <Resource Remove="resource\sidebar\boxcode.png" />
+    <Resource Remove="resource\sidebar\brush_themes-paint.png" />
+    <Resource Remove="resource\sidebar\cloudnw.png" />
+    <Resource Remove="resource\sidebar\cloud_script-fluent.png" />
+    <Resource Remove="resource\sidebar\cog_settings-fluent.png" />
+    <Resource Remove="resource\sidebar\discord.png" />
+    <Resource Remove="resource\sidebar\editor_code-fluent.png" />
+    <Resource Remove="resource\sidebar\home_homepage-fluent.png" />
+    <Resource Remove="resource\sidebar\newshome.png" />
+    <Resource Remove="resource\sidebar\nitro_navigate_syn.png" />
+    <Resource Remove="resource\sidebar\pkgvelocity.png" />
+    <Resource Remove="resource\sidebar\scriptcloud.png" />
+    <Resource Remove="resource\sidebar\shell_terminal-line.png" />
+    <Resource Remove="resource\sidebar\velopkg.png" />
+    <Resource Remove="resource\sidebar\vel_pkg.png" />
+    <Resource Remove="resource\splash\afternoon.png" />
+    <Resource Remove="resource\splash\evening.png" />
+    <Resource Remove="resource\splash\moring.png" />
+    <Resource Remove="resource\splash\night.png" />
+    <Resource Remove="resource\tabs\icons\script-file_alt.png" />
+    <Resource Remove="resource\tabs\icons\star_gold.png" />
+    <Resource Remove="resource\tabs\icons\tabs_game.png" />
+    <Resource Remove="resource\tabs\icons\tabs_test.png" />
+    <Resource Remove="resource\tabs\icons\tabs_tools.png" />
+    <Resource Remove="resource\tabs\icons\tab_automation.png" />
+    <Resource Remove="resource\tabs\icons\tab_bot.png" />
+    <Resource Remove="resource\tabs\icons\tab_person.png" />
+    <Resource Remove="resource\tabs\icons\tab_private.png" />
+    <Resource Remove="resource\tabs\icons\tab_secure.png" />
+    <Resource Remove="resource\tabs\icons\tab_thunderbolt.png" />
+    <Resource Remove="resource\tabs\menu\tabs_chevron-right.png" />
+    <Resource Remove="resource\tabs\menu\tabs_pin.png" />
+    <Resource Remove="resource\tabs\menu\tab_automation.png" />
+    <Resource Remove="resource\tabs\menu\tab_bot.png" />
+    <Resource Remove="resource\tabs\menu\tab_close.png" />
+    <Resource Remove="resource\tabs\menu\tab_closeall.png" />
+    <Resource Remove="resource\tabs\menu\tab_copy.png" />
+    <Resource Remove="resource\tabs\menu\tab_execute.png" />
+    <Resource Remove="resource\tabs\menu\tab_lock.png" />
+    <Resource Remove="resource\tabs\menu\tab_lock_out.png" />
+    <Resource Remove="resource\tabs\menu\tab_none.png" />
+    <Resource Remove="resource\tabs\menu\tab_person.png" />
+    <Resource Remove="resource\tabs\menu\tab_private.png" />
+    <Resource Remove="resource\tabs\menu\tab_rename.png" />
+    <Resource Remove="resource\tabs\menu\tab_secure.png" />
+    <Resource Remove="resource\tabs\menu\tab_seticon.png" />
+    <Resource Remove="resource\tabs\menu\tab_thunderbolt.png" />
+    <Resource Remove="resource\vel\vel_meteor-hq.png" />
+    <Resource Remove="resource\vel\vel_meteor.png" />
+    <Resource Remove="resource\vel\vel_testbanner.png" />
+    <Resource Include="resource\bt\clear.png" LogicalName="resource/bt/clear.png" />
+    <Resource Include="resource\bt\cog_settings-fluent.png" LogicalName="resource/bt/cog_settings-fluent.png" />
+    <Resource Include="resource\bt\copy_term.png" LogicalName="resource/bt/copy_term.png" />
+    <Resource Include="resource\bt\inject1.png" LogicalName="resource/bt/inject1.png" />
+    <Resource Include="resource\bt\openfile.png" LogicalName="resource/bt/openfile.png" />
+    <Resource Include="resource\bt\runfileexe.png" LogicalName="resource/bt/runfileexe.png" />
+    <Resource Include="resource\bt\savefile.png" LogicalName="resource/bt/savefile.png" />
+    <Resource Include="resource\client\bloxroblox.png" LogicalName="resource/client/bloxroblox.png" />
+    <Resource Include="resource\exp\bookmark.png" LogicalName="resource/exp/bookmark.png" />
+    <Resource Include="resource\exp\chevron-right.png" LogicalName="resource/exp/chevron-right.png" />
+    <Resource Include="resource\exp\communityglobe.png" LogicalName="resource/exp/communityglobe.png" />
+    <Resource Include="resource\exp\communitypeople.png" LogicalName="resource/exp/communitypeople.png" />
+    <Resource Include="resource\exp\exprefresh.png" LogicalName="resource/exp/exprefresh.png" />
+    <Resource Include="resource\exp\fluentrefresh.png" LogicalName="resource/exp/fluentrefresh.png" />
+    <Resource Include="resource\exp\newfile.png" LogicalName="resource/exp/newfile.png" />
+    <Resource Include="resource\exp\openinexp.png" LogicalName="resource/exp/openinexp.png" />
+    <Resource Include="resource\exp\reload.png" LogicalName="resource/exp/reload.png" />
+    <Resource Include="resource\exp\script-file.png" LogicalName="resource/exp/script-file.png" />
+    <Resource Include="resource\exp\script-file_alt.png" LogicalName="resource/exp/script-file_alt.png" />
+    <Resource Include="resource\exp\scriptbloxoffline.png" LogicalName="resource/exp/scriptbloxoffline.png" />
+    <Resource Include="resource\exp\scriptbloxweb.png" LogicalName="resource/exp/scriptbloxweb.png" />
+    <Resource Include="resource\exp\search.png" LogicalName="resource/exp/search.png" />
+    <Resource Include="resource\exp\star_gold.png" LogicalName="resource/exp/star_gold.png" />
+    <Resource Include="resource\exp\tabs_chevron-right.png" LogicalName="resource/exp/tabs_chevron-right.png" />
+    <Resource Include="resource\exp\txt-file.png" LogicalName="resource/exp/txt-file.png" />
+    <Resource Include="resource\fonts\inter-italic-variablefont_opsz_wght.ttf" LogicalName="resource/fonts/inter-italic-variablefont_opsz,wght.ttf" />
+    <Resource Include="resource\fonts\inter-variablefont_opsz_wght.ttf" LogicalName="resource/fonts/inter-variablefont_opsz,wght.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-bold-italic.ttf" LogicalName="resource/fonts/jetbrainsmono-bold-italic.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-bold.ttf" LogicalName="resource/fonts/jetbrainsmono-bold.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-extrabold-italic.ttf" LogicalName="resource/fonts/jetbrainsmono-extrabold-italic.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-extrabold.ttf" LogicalName="resource/fonts/jetbrainsmono-extrabold.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-italic.ttf" LogicalName="resource/fonts/jetbrainsmono-italic.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-medium-italic.ttf" LogicalName="resource/fonts/jetbrainsmono-medium-italic.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-medium.ttf" LogicalName="resource/fonts/jetbrainsmono-medium.ttf" />
+    <Resource Include="resource\fonts\jetbrainsmono-regular.ttf" LogicalName="resource/fonts/jetbrainsmono-regular.ttf" />
+    <Resource Include="resource\fonts\segoe_fluent_icons.ttf" LogicalName="resource/fonts/segoe fluent icons.ttf" />
+    <Resource Include="resource\ico\arrowright.png" LogicalName="resource/ico/arrowright.png" />
+    <Resource Include="resource\ico\dots3.png" LogicalName="resource/ico/dots3.png" />
+    <Resource Include="resource\ico\uparrow.png" LogicalName="resource/ico/uparrow.png" />
+    <Resource Include="resource\msg\boxtype_antivirus.png" LogicalName="resource/msg/boxtype_antivirus.png" />
+    <Resource Include="resource\msg\boxtype_error.png" LogicalName="resource/msg/boxtype_error.png" />
+    <Resource Include="resource\msg\boxtype_info.png" LogicalName="resource/msg/boxtype_info.png" />
+    <Resource Include="resource\msg\boxtype_succ.png" LogicalName="resource/msg/boxtype_succ.png" />
+    <Resource Include="resource\msg\boxtype_warn.png" LogicalName="resource/msg/boxtype_warn.png" />
+    <Resource Include="resource\settings\settings_about.png" LogicalName="resource/settings/settings_about.png" />
+    <Resource Include="resource\settings\settings_active.png" LogicalName="resource/settings/settings_active.png" />
+    <Resource Include="resource\settings\settings_layout.png" LogicalName="resource/settings/settings_layout.png" />
+    <Resource Include="resource\settings\settings_logging.png" LogicalName="resource/settings/settings_logging.png" />
+    <Resource Include="resource\settings\settings_module-general.png" LogicalName="resource/settings/settings_module-general.png" />
+    <Resource Include="resource\settings\settings_module.png" LogicalName="resource/settings/settings_module.png" />
+    <Resource Include="resource\settings\settings_sidebar.png" LogicalName="resource/settings/settings_sidebar.png" />
+    <Resource Include="resource\settings\settings_support.png" LogicalName="resource/settings/settings_support.png" />
+    <Resource Include="resource\settings\settings_window.png" LogicalName="resource/settings/settings_window.png" />
+    <Resource Include="resource\sidebar\boxcode.png" LogicalName="resource/sidebar/boxcode.png" />
+    <Resource Include="resource\sidebar\brush_themes-paint.png" LogicalName="resource/sidebar/brush_themes-paint.png" />
+    <Resource Include="resource\sidebar\cloudnw.png" LogicalName="resource/sidebar/cloudnw.png" />
+    <Resource Include="resource\sidebar\cloud_script-fluent.png" LogicalName="resource/sidebar/cloud_script-fluent.png" />
+    <Resource Include="resource\sidebar\cog_settings-fluent.png" LogicalName="resource/sidebar/cog_settings-fluent.png" />
+    <Resource Include="resource\sidebar\discord.png" LogicalName="resource/sidebar/discord.png" />
+    <Resource Include="resource\sidebar\editor_code-fluent.png" LogicalName="resource/sidebar/editor_code-fluent.png" />
+    <Resource Include="resource\sidebar\home_homepage-fluent.png" LogicalName="resource/sidebar/home_homepage-fluent.png" />
+    <Resource Include="resource\sidebar\newshome.png" LogicalName="resource/sidebar/newshome.png" />
+    <Resource Include="resource\sidebar\nitro_navigate_syn.png" LogicalName="resource/sidebar/nitro_navigate_syn.png" />
+    <Resource Include="resource\sidebar\pkgvelocity.png" LogicalName="resource/sidebar/pkgvelocity.png" />
+    <Resource Include="resource\sidebar\scriptcloud.png" LogicalName="resource/sidebar/scriptcloud.png" />
+    <Resource Include="resource\sidebar\shell_terminal-line.png" LogicalName="resource/sidebar/shell_terminal-line.png" />
+    <Resource Include="resource\sidebar\velopkg.png" LogicalName="resource/sidebar/velopkg.png" />
+    <Resource Include="resource\sidebar\vel_pkg.png" LogicalName="resource/sidebar/vel_pkg.png" />
+    <Resource Include="resource\splash\afternoon.png" LogicalName="resource/splash/afternoon.png" />
+    <Resource Include="resource\splash\evening.png" LogicalName="resource/splash/evening.png" />
+    <Resource Include="resource\splash\moring.png" LogicalName="resource/splash/moring.png" />
+    <Resource Include="resource\splash\night.png" LogicalName="resource/splash/night.png" />
+    <Resource Include="resource\tabs\icons\script-file_alt.png" LogicalName="resource/tabs/icons/script-file_alt.png" />
+    <Resource Include="resource\tabs\icons\star_gold.png" LogicalName="resource/tabs/icons/star_gold.png" />
+    <Resource Include="resource\tabs\icons\tabs_game.png" LogicalName="resource/tabs/icons/tabs_game.png" />
+    <Resource Include="resource\tabs\icons\tabs_test.png" LogicalName="resource/tabs/icons/tabs_test.png" />
+    <Resource Include="resource\tabs\icons\tabs_tools.png" LogicalName="resource/tabs/icons/tabs_tools.png" />
+    <Resource Include="resource\tabs\icons\tab_automation.png" LogicalName="resource/tabs/icons/tab_automation.png" />
+    <Resource Include="resource\tabs\icons\tab_bot.png" LogicalName="resource/tabs/icons/tab_bot.png" />
+    <Resource Include="resource\tabs\icons\tab_person.png" LogicalName="resource/tabs/icons/tab_person.png" />
+    <Resource Include="resource\tabs\icons\tab_private.png" LogicalName="resource/tabs/icons/tab_private.png" />
+    <Resource Include="resource\tabs\icons\tab_secure.png" LogicalName="resource/tabs/icons/tab_secure.png" />
+    <Resource Include="resource\tabs\icons\tab_thunderbolt.png" LogicalName="resource/tabs/icons/tab_thunderbolt.png" />
+    <Resource Include="resource\tabs\menu\tabs_chevron-right.png" LogicalName="resource/tabs/menu/tabs_chevron-right.png" />
+    <Resource Include="resource\tabs\menu\tabs_pin.png" LogicalName="resource/tabs/menu/tabs_pin.png" />
+    <Resource Include="resource\tabs\menu\tab_automation.png" LogicalName="resource/tabs/menu/tab_automation.png" />
+    <Resource Include="resource\tabs\menu\tab_bot.png" LogicalName="resource/tabs/menu/tab_bot.png" />
+    <Resource Include="resource\tabs\menu\tab_close.png" LogicalName="resource/tabs/menu/tab_close.png" />
+    <Resource Include="resource\tabs\menu\tab_closeall.png" LogicalName="resource/tabs/menu/tab_closeall.png" />
+    <Resource Include="resource\tabs\menu\tab_copy.png" LogicalName="resource/tabs/menu/tab_copy.png" />
+    <Resource Include="resource\tabs\menu\tab_execute.png" LogicalName="resource/tabs/menu/tab_execute.png" />
+    <Resource Include="resource\tabs\menu\tab_lock.png" LogicalName="resource/tabs/menu/tab_lock.png" />
+    <Resource Include="resource\tabs\menu\tab_lock_out.png" LogicalName="resource/tabs/menu/tab_lock_out.png" />
+    <Resource Include="resource\tabs\menu\tab_none.png" LogicalName="resource/tabs/menu/tab_none.png" />
+    <Resource Include="resource\tabs\menu\tab_person.png" LogicalName="resource/tabs/menu/tab_person.png" />
+    <Resource Include="resource\tabs\menu\tab_private.png" LogicalName="resource/tabs/menu/tab_private.png" />
+    <Resource Include="resource\tabs\menu\tab_rename.png" LogicalName="resource/tabs/menu/tab_rename.png" />
+    <Resource Include="resource\tabs\menu\tab_secure.png" LogicalName="resource/tabs/menu/tab_secure.png" />
+    <Resource Include="resource\tabs\menu\tab_seticon.png" LogicalName="resource/tabs/menu/tab_seticon.png" />
+    <Resource Include="resource\tabs\menu\tab_thunderbolt.png" LogicalName="resource/tabs/menu/tab_thunderbolt.png" />
+    <Resource Include="resource\vel\vel_meteor-hq.png" LogicalName="resource/vel/vel_meteor-hq.png" />
+    <Resource Include="resource\vel\vel_meteor.png" LogicalName="resource/vel/vel_meteor.png" />
+    <Resource Include="resource\vel\vel_testbanner.png" LogicalName="resource/vel/vel_testbanner.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="VelocityApi">
+      <HintPath>Velocity/VelocityApi.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Wpf">
+      <HintPath>Velocity/Microsoft.Web.WebView2.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core">
+      <HintPath>Velocity/Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="XamlAnimatedGif">
+      <HintPath>Velocity/XamlAnimatedGif.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Windows.SDK.NET">
+      <HintPath>Velocity/Microsoft.Windows.SDK.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="WinRT.Runtime">
+      <HintPath>Velocity/WinRT.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
