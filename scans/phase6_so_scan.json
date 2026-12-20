@@ -1,0 +1,6039 @@
+{
+  "image_base": "0x180000000",
+  "pdata_functions": 7466,
+  "gmh_callsites_count": 52,
+  "peb_reads": [
+    {
+      "func_start": "0x18000a270",
+      "insn_addr": "0x18000a28b",
+      "insn": "mov rax, qword ptr gs:[0x60]"
+    }
+  ],
+  "unique_rvas_count": 38,
+  "rva_table": [
+    {
+      "rva": "0x8840",
+      "globals": [
+        "0x1802f8020",
+        "0x1802f8120"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801754e0",
+          "insn_addr": "0x180175554",
+          "insn": "call qword ptr [rip + 0x182bc6]",
+          "global_va": "0x1802f8120",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x9bb0",
+      "globals": [
+        "0x1802f7f60",
+        "0x1802f7fa8",
+        "0x1802f80b0"
+      ],
+      "xref_count": 4,
+      "xrefs": [
+        {
+          "func_start": "0x180176a50",
+          "insn_addr": "0x180176b5f",
+          "insn": "call qword ptr [rip + 0x181443]",
+          "global_va": "0x1802f7fa8",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801798d0",
+          "insn_addr": "0x1801798f6",
+          "insn": "call qword ptr [rip + 0x17e7b4]",
+          "global_va": "0x1802f80b0",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180179980",
+          "insn_addr": "0x180179b8c",
+          "insn": "call qword ptr [rip + 0x17e51e]",
+          "global_va": "0x1802f80b0",
+          "func_strings": [
+            "WaitingHybridScriptsJob"
+          ]
+        },
+        {
+          "func_start": "0x18017a4a0",
+          "insn_addr": "0x18017a68a",
+          "insn": "call qword ptr [rip + 0x17da20]",
+          "global_va": "0x1802f80b0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x82ff90",
+      "globals": [
+        "0x1802f7fb0",
+        "0x1802f80f0"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002b2d2",
+          "insn": "call qword ptr [rip + 0x2cce18]",
+          "global_va": "0x1802f80f0",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002c6b0",
+          "insn_addr": "0x18002cb0a",
+          "insn": "call qword ptr [rip + 0x2cb5e0]",
+          "global_va": "0x1802f80f0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1527330",
+      "globals": [
+        "0x1802f7f70",
+        "0x1802f8150"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180028b7d",
+          "insn_addr": "0x180028c42",
+          "insn": "call qword ptr [rip + 0x2cf508]",
+          "global_va": "0x1802f8150",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1d4f3e0",
+      "globals": [
+        "0x1802f8058",
+        "0x1802f8148"
+      ],
+      "xref_count": 0,
+      "xrefs": []
+    },
+    {
+      "rva": "0x1d8ceb0",
+      "globals": [
+        "0x1802f7fa0",
+        "0x1802f80e8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180176bc0",
+          "insn_addr": "0x180176c96",
+          "insn": "call qword ptr [rip + 0x18144c]",
+          "global_va": "0x1802f80e8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1d8eb40",
+      "globals": [
+        "0x1802f7fd8",
+        "0x1802f80d8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801754e0",
+          "insn_addr": "0x180175578",
+          "insn": "mov rax, qword ptr [rip + 0x182b59]",
+          "global_va": "0x1802f80d8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1efbc30",
+      "globals": [
+        "0x1802f7ff8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18006e300",
+          "insn_addr": "0x18006e5b1",
+          "insn": "call qword ptr [rip + 0x289a41]",
+          "global_va": "0x1802f7ff8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1f91900",
+      "globals": [
+        "0x1802f8030",
+        "0x1802f8130"
+      ],
+      "xref_count": 9,
+      "xrefs": [
+        {
+          "func_start": "0x1800285f1",
+          "insn_addr": "0x18002868e",
+          "insn": "mov rdx, qword ptr [rip + 0x2cf99b]",
+          "global_va": "0x1802f8030",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028863",
+          "insn_addr": "0x1800288a9",
+          "insn": "call qword ptr [rip + 0x2cf881]",
+          "global_va": "0x1802f8130",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180032150",
+          "insn_addr": "0x18003219f",
+          "insn": "call qword ptr [rip + 0x2c5f8b]",
+          "global_va": "0x1802f8130",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180033ec0",
+          "insn_addr": "0x1800340a1",
+          "insn": "call qword ptr [rip + 0x2c4089]",
+          "global_va": "0x1802f8130",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034bc3",
+          "insn_addr": "0x180034bdb",
+          "insn": "mov rdx, qword ptr [rip + 0x2c344e]",
+          "global_va": "0x1802f8030",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034cd0",
+          "insn_addr": "0x180034d5d",
+          "insn": "mov rdx, qword ptr [rip + 0x2c32cc]",
+          "global_va": "0x1802f8030",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034ea0",
+          "insn_addr": "0x180034f6b",
+          "insn": "mov rdx, qword ptr [rip + 0x2c30be]",
+          "global_va": "0x1802f8030",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016a660",
+          "insn_addr": "0x18016a8ec",
+          "insn": "call qword ptr [rip + 0x18d83e]",
+          "global_va": "0x1802f8130",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x180172a00",
+          "insn_addr": "0x180172d2d",
+          "insn": "call qword ptr [rip + 0x1853fd]",
+          "global_va": "0x1802f8130",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x1fa1560",
+      "globals": [
+        "0x1802f8028",
+        "0x1802f8128"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18016b100",
+          "insn_addr": "0x18016b294",
+          "insn": "mov rax, qword ptr [rip + 0x18ce8d]",
+          "global_va": "0x1802f8128",
+          "func_strings": [
+            "getscriptclosure: no bytecode"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x1fe5540",
+      "globals": [
+        "0x1802f7f98",
+        "0x1802f80d0"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18016b690",
+          "insn_addr": "0x18016b7ac",
+          "insn": "mov rax, qword ptr [rip + 0x18c91d]",
+          "global_va": "0x1802f80d0",
+          "func_strings": [
+            "ModuleScript",
+            "expected a ModuleScript"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x2044d70",
+      "globals": [
+        "0x1802f8000",
+        "0x1802f80e0"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180175fe0",
+          "insn_addr": "0x18017614c",
+          "insn": "mov rax, qword ptr [rip + 0x181f8d]",
+          "global_va": "0x1802f80e0",
+          "func_strings": [
+            "ScriptContext"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x207bfb0",
+      "globals": [
+        "0x1802f8040"
+      ],
+      "xref_count": 3,
+      "xrefs": [
+        {
+          "func_start": "0x18006c160",
+          "insn_addr": "0x18006c1d1",
+          "insn": "call qword ptr [rip + 0x28be69]",
+          "global_va": "0x1802f8040",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800745b0",
+          "insn_addr": "0x18007462a",
+          "insn": "call qword ptr [rip + 0x283a10]",
+          "global_va": "0x1802f8040",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18015fc20",
+          "insn_addr": "0x18015fd4e",
+          "insn": "call qword ptr [rip + 0x1982ec]",
+          "global_va": "0x1802f8040",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x244a3f0",
+      "globals": [
+        "0x1802f7f38"
+      ],
+      "xref_count": 0,
+      "xrefs": []
+    },
+    {
+      "rva": "0x247a490",
+      "globals": [
+        "0x1802f7f48"
+      ],
+      "xref_count": 0,
+      "xrefs": []
+    },
+    {
+      "rva": "0x3080820",
+      "globals": [
+        "0x1802f7f88",
+        "0x1802f80c8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180176a50",
+          "insn_addr": "0x180176aa7",
+          "insn": "call qword ptr [rip + 0x18161b]",
+          "global_va": "0x1802f80c8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x3080de0",
+      "globals": [
+        "0x1802f7fc8",
+        "0x1802f8100"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180176a50",
+          "insn_addr": "0x180176b02",
+          "insn": "mov rax, qword ptr [rip + 0x1815f7]",
+          "global_va": "0x1802f8100",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x3523ed0",
+      "globals": [
+        "0x1802f7f90"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180176a50",
+          "insn_addr": "0x180176aef",
+          "insn": "call qword ptr [rip + 0x18149b]",
+          "global_va": "0x1802f7f90",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x3524830",
+      "globals": [
+        "0x1802f7fb8",
+        "0x1802f80f8"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x180179980",
+          "insn_addr": "0x180179b41",
+          "insn": "call qword ptr [rip + 0x17e5b1]",
+          "global_va": "0x1802f80f8",
+          "func_strings": [
+            "WaitingHybridScriptsJob"
+          ]
+        },
+        {
+          "func_start": "0x18017a4a0",
+          "insn_addr": "0x18017a53e",
+          "insn": "call qword ptr [rip + 0x17dbb4]",
+          "global_va": "0x1802f80f8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x4ec5090",
+      "globals": [
+        "0x1802f7fe0",
+        "0x1802f8108"
+      ],
+      "xref_count": 4,
+      "xrefs": [
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002b1fa",
+          "insn": "call qword ptr [rip + 0x2ccf08]",
+          "global_va": "0x1802f8108",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002b384",
+          "insn": "call qword ptr [rip + 0x2ccd7e]",
+          "global_va": "0x1802f8108",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002c338",
+          "insn": "call qword ptr [rip + 0x2cbdca]",
+          "global_va": "0x1802f8108",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002c458",
+          "insn": "call qword ptr [rip + 0x2cbcaa]",
+          "global_va": "0x1802f8108",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x4ec5610",
+      "globals": [
+        "0x1802f8018",
+        "0x1802f8118"
+      ],
+      "xref_count": 3,
+      "xrefs": [
+        {
+          "func_start": "0x18002a8b0",
+          "insn_addr": "0x18002a907",
+          "insn": "mov rax, qword ptr [rip + 0x2cd80a]",
+          "global_va": "0x1802f8118",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18017b910",
+          "insn_addr": "0x18017bbef",
+          "insn": "call qword ptr [rip + 0x17c523]",
+          "global_va": "0x1802f8118",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18017bed0",
+          "insn_addr": "0x18017c018",
+          "insn": "call qword ptr [rip + 0x17c0fa]",
+          "global_va": "0x1802f8118",
+          "func_strings": [
+            "RunService"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x4ed9070",
+      "globals": [
+        "0x1802f8010"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180067ac0",
+          "insn_addr": "0x180067add",
+          "insn": "call qword ptr [rip + 0x29052d]",
+          "global_va": "0x1802f8010",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x4ed9860",
+      "globals": [
+        "0x1802f8060"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x18017b910",
+          "insn_addr": "0x18017bbe3",
+          "insn": "mov r14, qword ptr [rip + 0x17c476]",
+          "global_va": "0x1802f8060",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18017bed0",
+          "insn_addr": "0x18017bfef",
+          "insn": "mov rbp, qword ptr [rip + 0x17c06a]",
+          "global_va": "0x1802f8060",
+          "func_strings": [
+            "RunService"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x4eda770",
+      "globals": [
+        "0x1802f7fe8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18017bed0",
+          "insn_addr": "0x18017bffd",
+          "insn": "call qword ptr [rip + 0x17bfe5]",
+          "global_va": "0x1802f7fe8",
+          "func_strings": [
+            "RunService"
+          ]
+        }
+      ]
+    },
+    {
+      "rva": "0x4ee59b0",
+      "globals": [
+        "0x1802f8050",
+        "0x1802f8140"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18002c6b0",
+          "insn_addr": "0x18002ca99",
+          "insn": "call qword ptr [rip + 0x2cb6a1]",
+          "global_va": "0x1802f8140",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x4f022c0",
+      "globals": [
+        "0x1802f7f80",
+        "0x1802f80c0"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x18016d170",
+          "insn_addr": "0x18016d448",
+          "insn": "mov rax, qword ptr [rip + 0x18ac71]",
+          "global_va": "0x1802f80c0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x4f02dc0",
+      "globals": [
+        "0x1802f8008",
+        "0x1802f8110"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x18016d170",
+          "insn_addr": "0x18016d260",
+          "insn": "mov rax, qword ptr [rip + 0x18aea9]",
+          "global_va": "0x1802f8110",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d5b0",
+          "insn_addr": "0x18016d65c",
+          "insn": "mov rax, qword ptr [rip + 0x18aaad]",
+          "global_va": "0x1802f8110",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x6ae6e70",
+      "globals": [
+        "0x1802f7f30"
+      ],
+      "xref_count": 20,
+      "xrefs": [
+        {
+          "func_start": "0x1800f98f0",
+          "insn_addr": "0x1800f9979",
+          "insn": "cmp rdx, qword ptr [rip + 0x1fe5b0]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801066f0",
+          "insn_addr": "0x180106704",
+          "insn": "mov rax, qword ptr [rip + 0x1f1825]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106b5c",
+          "insn_addr": "0x180106c16",
+          "insn": "mov rdx, qword ptr [rip + 0x1f1313]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106b5c",
+          "insn_addr": "0x180106d26",
+          "insn": "cmp rax, qword ptr [rip + 0x1f1203]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106b5c",
+          "insn_addr": "0x180106e25",
+          "insn": "cmp rbp, qword ptr [rip + 0x1f1104]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106ec0",
+          "insn_addr": "0x180106ed4",
+          "insn": "mov rax, qword ptr [rip + 0x1f1055]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106f40",
+          "insn_addr": "0x180106fba",
+          "insn": "mov rax, qword ptr [rip + 0x1f0f6f]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107280",
+          "insn_addr": "0x1801072f4",
+          "insn": "cmp rax, qword ptr [rip + 0x1f0c35]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107ba0",
+          "insn_addr": "0x180107c0e",
+          "insn": "mov rax, qword ptr [rip + 0x1f031b]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107ba0",
+          "insn_addr": "0x180107c7f",
+          "insn": "mov rax, qword ptr [rip + 0x1f02aa]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107ddd",
+          "insn_addr": "0x180107df2",
+          "insn": "mov rax, qword ptr [rip + 0x1f0137]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108020",
+          "insn_addr": "0x180108068",
+          "insn": "cmp rdx, qword ptr [rip + 0x1efec1]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108120",
+          "insn_addr": "0x18010818f",
+          "insn": "cmp rdx, qword ptr [rip + 0x1efd9a]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108250",
+          "insn_addr": "0x180108300",
+          "insn": "cmp r8, qword ptr [rip + 0x1efc29]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801083b0",
+          "insn_addr": "0x180108442",
+          "insn": "cmp r8, qword ptr [rip + 0x1efae7]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108500",
+          "insn_addr": "0x1801085c7",
+          "insn": "cmp rdx, qword ptr [rip + 0x1ef962]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108690",
+          "insn_addr": "0x1801086dd",
+          "insn": "cmp rdi, qword ptr [rip + 0x1ef84c]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801087e0",
+          "insn_addr": "0x180108850",
+          "insn": "cmp rdi, qword ptr [rip + 0x1ef6d9]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108960",
+          "insn_addr": "0x1801089e1",
+          "insn": "mov rcx, qword ptr [rip + 0x1ef548]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109ae0",
+          "insn_addr": "0x180109c39",
+          "insn": "mov rax, qword ptr [rip + 0x1ee2f0]",
+          "global_va": "0x1802f7f30",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x6ae6fb8",
+      "globals": [
+        "0x1802f7f40"
+      ],
+      "xref_count": 593,
+      "xrefs": [
+        {
+          "func_start": "0x180011a10",
+          "insn_addr": "0x180011afe",
+          "insn": "cmp rax, qword ptr [rip + 0x2e643b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180011a10",
+          "insn_addr": "0x180011bc3",
+          "insn": "cmp rax, qword ptr [rip + 0x2e6376]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180011a10",
+          "insn_addr": "0x180011c48",
+          "insn": "cmp rax, qword ptr [rip + 0x2e62f1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180011ce0",
+          "insn_addr": "0x180011d2e",
+          "insn": "mov rdx, qword ptr [rip + 0x2e620b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180012880",
+          "insn_addr": "0x1800128a8",
+          "insn": "cmp rax, qword ptr [rip + 0x2e5691]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180012880",
+          "insn_addr": "0x18001295a",
+          "insn": "mov rdx, qword ptr [rip + 0x2e55df]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180013640",
+          "insn_addr": "0x180013674",
+          "insn": "mov r8, qword ptr [rip + 0x2e48c5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180013910",
+          "insn_addr": "0x18001395a",
+          "insn": "cmp rcx, qword ptr [rip + 0x2e45df]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180013fc0",
+          "insn_addr": "0x180013ff7",
+          "insn": "mov r8, qword ptr [rip + 0x2e3f42]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180014140",
+          "insn_addr": "0x18001415d",
+          "insn": "cmp rax, qword ptr [rip + 0x2e3ddc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800141db",
+          "insn_addr": "0x180014211",
+          "insn": "cmp rdx, qword ptr [rip + 0x2e3d28]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800145a0",
+          "insn_addr": "0x1800145d3",
+          "insn": "cmp rax, qword ptr [rip + 0x2e3966]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180014740",
+          "insn_addr": "0x18001485b",
+          "insn": "cmp rax, qword ptr [rip + 0x2e36de]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180014740",
+          "insn_addr": "0x1800148cf",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2e3669]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180014e40",
+          "insn_addr": "0x180014e50",
+          "insn": "mov rdx, qword ptr [rip + 0x2e30e9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800151f0",
+          "insn_addr": "0x180015225",
+          "insn": "cmp rcx, qword ptr [rip + 0x2e2d14]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800151f0",
+          "insn_addr": "0x1800152dc",
+          "insn": "cmp rcx, qword ptr [rip + 0x2e2c5d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800158c0",
+          "insn_addr": "0x18001591a",
+          "insn": "cmp rax, qword ptr [rip + 0x2e261f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180015b40",
+          "insn_addr": "0x180015c01",
+          "insn": "cmp rax, qword ptr [rip + 0x2e2338]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180015c70",
+          "insn_addr": "0x180015d31",
+          "insn": "cmp rax, qword ptr [rip + 0x2e2208]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18001db80",
+          "insn_addr": "0x18001dbe2",
+          "insn": "cmp rax, qword ptr [rip + 0x2da357]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180021e10",
+          "insn_addr": "0x180021ebd",
+          "insn": "cmp rax, qword ptr [rip + 0x2d607c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180021e10",
+          "insn_addr": "0x180021f0a",
+          "insn": "cmp rax, qword ptr [rip + 0x2d602f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180021f90",
+          "insn_addr": "0x1800220be",
+          "insn": "cmp rax, qword ptr [rip + 0x2d5e7b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180021f90",
+          "insn_addr": "0x180022197",
+          "insn": "cmp rdx, qword ptr [rip + 0x2d5da2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180021f90",
+          "insn_addr": "0x18002225b",
+          "insn": "cmp rcx, qword ptr [rip + 0x2d5cde]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180023140",
+          "insn_addr": "0x1800231a1",
+          "insn": "cmp rax, qword ptr [rip + 0x2d4d98]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180027bf0",
+          "insn_addr": "0x180027c8e",
+          "insn": "mov rdx, qword ptr [rip + 0x2d02ab]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028480",
+          "insn_addr": "0x18002849a",
+          "insn": "mov r9, qword ptr [rip + 0x2cfa9f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800285b0",
+          "insn_addr": "0x1800285c7",
+          "insn": "cmp rdx, qword ptr [rip + 0x2cf972]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800285f1",
+          "insn_addr": "0x1800286ea",
+          "insn": "cmp rax, qword ptr [rip + 0x2cf84f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800285f1",
+          "insn_addr": "0x18002874f",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2cf7e9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028823",
+          "insn_addr": "0x180028834",
+          "insn": "cmp rax, qword ptr [rip + 0x2cf705]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028863",
+          "insn_addr": "0x180028933",
+          "insn": "cmp rax, qword ptr [rip + 0x2cf606]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028aa0",
+          "insn_addr": "0x180028aba",
+          "insn": "mov rcx, qword ptr [rip + 0x2cf47f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028aa0",
+          "insn_addr": "0x180028b49",
+          "insn": "mov rdx, qword ptr [rip + 0x2cf3f0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028b7d",
+          "insn_addr": "0x180028bba",
+          "insn": "mov rdx, qword ptr [rip + 0x2cf37f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028cf0",
+          "insn_addr": "0x180028d21",
+          "insn": "mov rdx, qword ptr [rip + 0x2cf218]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180028d71",
+          "insn_addr": "0x180028f43",
+          "insn": "cmp rax, qword ptr [rip + 0x2ceff6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002a340",
+          "insn_addr": "0x18002a41d",
+          "insn": "cmp rax, qword ptr [rip + 0x2cdb1c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002a340",
+          "insn_addr": "0x18002a466",
+          "insn": "cmp rax, qword ptr [rip + 0x2cdad3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002a4e0",
+          "insn_addr": "0x18002a5d0",
+          "insn": "cmp rax, qword ptr [rip + 0x2cd969]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002a4e0",
+          "insn_addr": "0x18002a61b",
+          "insn": "cmp rax, qword ptr [rip + 0x2cd91e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002a4e0",
+          "insn_addr": "0x18002a664",
+          "insn": "cmp rax, qword ptr [rip + 0x2cd8d5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002abe0",
+          "insn_addr": "0x18002ac17",
+          "insn": "mov rdx, qword ptr [rip + 0x2cd322]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002ad30",
+          "insn_addr": "0x18002adc1",
+          "insn": "mov rax, qword ptr [rip + 0x2cd178]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002c6b0",
+          "insn_addr": "0x18002c752",
+          "insn": "mov rdx, qword ptr [rip + 0x2cb7e7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002dac0",
+          "insn_addr": "0x18002dada",
+          "insn": "mov r8, qword ptr [rip + 0x2ca45f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002e1a0",
+          "insn_addr": "0x18002e1d4",
+          "insn": "cmp rax, qword ptr [rip + 0x2c9d65]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002e1a0",
+          "insn_addr": "0x18002e228",
+          "insn": "cmovae rax, qword ptr [rip + 0x2c9d10]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002e650",
+          "insn_addr": "0x18002e708",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c9831]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18002eb40",
+          "insn_addr": "0x18002eb5a",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c93df]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180030b70",
+          "insn_addr": "0x180030dfc",
+          "insn": "cmp rbx, qword ptr [rip + 0x2c713d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180031260",
+          "insn_addr": "0x180031277",
+          "insn": "cmp rax, qword ptr [rip + 0x2c6cc2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180031ae0",
+          "insn_addr": "0x180031b06",
+          "insn": "cmp rax, qword ptr [rip + 0x2c6433]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180031ae0",
+          "insn_addr": "0x180031b49",
+          "insn": "mov r9, qword ptr [rip + 0x2c63f0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180031c20",
+          "insn_addr": "0x180031c5e",
+          "insn": "cmp rax, qword ptr [rip + 0x2c62db]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180031c20",
+          "insn_addr": "0x180031c8b",
+          "insn": "cmovae rbx, qword ptr [rip + 0x2c62ad]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800339e0",
+          "insn_addr": "0x180033a02",
+          "insn": "cmp rax, qword ptr [rip + 0x2c4537]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800339e0",
+          "insn_addr": "0x180033a95",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c44a4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180033b80",
+          "insn_addr": "0x180033b9b",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c439e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180033ec0",
+          "insn_addr": "0x180033ef8",
+          "insn": "cmp rax, qword ptr [rip + 0x2c4041]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034b30",
+          "insn_addr": "0x180034b93",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c33a6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034cd0",
+          "insn_addr": "0x180034d30",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c3209]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034d64",
+          "insn_addr": "0x180034df9",
+          "insn": "cmp rdi, qword ptr [rip + 0x2c3140]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034ea0",
+          "insn_addr": "0x180034f03",
+          "insn": "mov rax, qword ptr [rip + 0x2c3036]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180034fd8",
+          "insn_addr": "0x180035023",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c2f15]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180035b90",
+          "insn_addr": "0x180035c32",
+          "insn": "cmp rax, qword ptr [rip + 0x2c2307]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180035c43",
+          "insn_addr": "0x180035c8f",
+          "insn": "cmp rdx, qword ptr [rip + 0x2c22aa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036300",
+          "insn_addr": "0x180036354",
+          "insn": "cmp rax, qword ptr [rip + 0x2c1be5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036480",
+          "insn_addr": "0x18003650d",
+          "insn": "cmovae rdx, qword ptr [rip + 0x2c1a2b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036480",
+          "insn_addr": "0x1800365d7",
+          "insn": "cmp rax, qword ptr [rip + 0x2c1962]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036760",
+          "insn_addr": "0x180036776",
+          "insn": "cmp rax, qword ptr [rip + 0x2c17c3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036810",
+          "insn_addr": "0x180036826",
+          "insn": "cmp rax, qword ptr [rip + 0x2c1713]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800368c0",
+          "insn_addr": "0x1800368d3",
+          "insn": "mov rax, qword ptr [rip + 0x2c1666]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036980",
+          "insn_addr": "0x180036993",
+          "insn": "mov rax, qword ptr [rip + 0x2c15a6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036ac0",
+          "insn_addr": "0x180036b23",
+          "insn": "mov r8, qword ptr [rip + 0x2c1416]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036ac0",
+          "insn_addr": "0x180036b63",
+          "insn": "mov r8, qword ptr [rip + 0x2c13d6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036ac0",
+          "insn_addr": "0x180036ba5",
+          "insn": "mov r8, qword ptr [rip + 0x2c1394]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036ac0",
+          "insn_addr": "0x180036bcf",
+          "insn": "mov r8, qword ptr [rip + 0x2c136a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036c50",
+          "insn_addr": "0x180036cb0",
+          "insn": "mov rcx, qword ptr [rip + 0x2c1289]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036cca",
+          "insn_addr": "0x180036d63",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c11d5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036cca",
+          "insn_addr": "0x180036d6b",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c11ce]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036cca",
+          "insn_addr": "0x180036ecc",
+          "insn": "cmovae rax, qword ptr [rip + 0x2c106c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036cca",
+          "insn_addr": "0x180036f37",
+          "insn": "cmp r8, qword ptr [rip + 0x2c1002]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036fb0",
+          "insn_addr": "0x18003701e",
+          "insn": "mov rcx, qword ptr [rip + 0x2c0f1b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036fb0",
+          "insn_addr": "0x18003716b",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c0dcd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180036fb0",
+          "insn_addr": "0x1800372b3",
+          "insn": "cmp rax, qword ptr [rip + 0x2c0c86]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800374f0",
+          "insn_addr": "0x180037551",
+          "insn": "mov rax, qword ptr [rip + 0x2c09e8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037669",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c08cf]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x18003769d",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c089c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x1800377d1",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c0767]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037819",
+          "insn": "cmp r8, qword ptr [rip + 0x2c0720]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x18003790e",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c062a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037953",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c05e6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x18003798a",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c05af]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x1800379fd",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c053c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037a9c",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c049c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037ada",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c045f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037b6f",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2c03c9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18003756b",
+          "insn_addr": "0x180037bad",
+          "insn": "cmp rcx, qword ptr [rip + 0x2c038c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037d70",
+          "insn_addr": "0x180037dd0",
+          "insn": "mov rcx, qword ptr [rip + 0x2c0169]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037d70",
+          "insn_addr": "0x180037e56",
+          "insn": "mov rdx, qword ptr [rip + 0x2c00e3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037d70",
+          "insn_addr": "0x180037e91",
+          "insn": "mov rdx, qword ptr [rip + 0x2c00a8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037d70",
+          "insn_addr": "0x180037edf",
+          "insn": "cmovae rdx, qword ptr [rip + 0x2c0059]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037f90",
+          "insn_addr": "0x180037ff9",
+          "insn": "mov rax, qword ptr [rip + 0x2bff40]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180037f90",
+          "insn_addr": "0x180038043",
+          "insn": "mov rdx, qword ptr [rip + 0x2bfef6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180038220",
+          "insn_addr": "0x180038233",
+          "insn": "mov rax, qword ptr [rip + 0x2bfd06]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800382e0",
+          "insn_addr": "0x1800382fa",
+          "insn": "mov rdx, qword ptr [rip + 0x2bfc3f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180038450",
+          "insn_addr": "0x180038476",
+          "insn": "mov rcx, qword ptr [rip + 0x2bfac3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "Reconstructing bytecode of a C Function is not possible."
+          ]
+        },
+        {
+          "func_start": "0x180038550",
+          "insn_addr": "0x18003856e",
+          "insn": "mov rdx, qword ptr [rip + 0x2bf9cb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180052940",
+          "insn_addr": "0x1800529af",
+          "insn": "cmp rax, qword ptr [rip + 0x2a558a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180052aa0",
+          "insn_addr": "0x180052b21",
+          "insn": "cmp rax, qword ptr [rip + 0x2a5418]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180052e00",
+          "insn_addr": "0x180052e72",
+          "insn": "cmp rax, qword ptr [rip + 0x2a50c7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180052f40",
+          "insn_addr": "0x180052fac",
+          "insn": "cmp rax, qword ptr [rip + 0x2a4f8d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180053050",
+          "insn_addr": "0x1800530dd",
+          "insn": "cmp rax, qword ptr [rip + 0x2a4e5c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180053050",
+          "insn_addr": "0x180053144",
+          "insn": "cmp rax, qword ptr [rip + 0x2a4df5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800539c0",
+          "insn_addr": "0x180053a4b",
+          "insn": "mov rcx, qword ptr [rip + 0x2a44ee]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180054320",
+          "insn_addr": "0x1800543bb",
+          "insn": "mov rcx, qword ptr [rip + 0x2a3b7e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180054320",
+          "insn_addr": "0x180054441",
+          "insn": "cmp rcx, qword ptr [rip + 0x2a3af8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180054320",
+          "insn_addr": "0x1800545cb",
+          "insn": "cmp rax, qword ptr [rip + 0x2a396e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800551d0",
+          "insn_addr": "0x180055263",
+          "insn": "mov rcx, qword ptr [rip + 0x2a2cd6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800551d0",
+          "insn_addr": "0x1800552e7",
+          "insn": "cmp rax, qword ptr [rip + 0x2a2c52]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800551d0",
+          "insn_addr": "0x180055472",
+          "insn": "cmp rax, qword ptr [rip + 0x2a2ac7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180055d60",
+          "insn_addr": "0x180055de0",
+          "insn": "cmp rax, qword ptr [rip + 0x2a2159]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180056010",
+          "insn_addr": "0x18005608a",
+          "insn": "cmp rax, qword ptr [rip + 0x2a1eaf]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180056010",
+          "insn_addr": "0x1800560d2",
+          "insn": "cmp rax, qword ptr [rip + 0x2a1e67]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180060390",
+          "insn_addr": "0x1800603d7",
+          "insn": "cmp rax, qword ptr [rip + 0x297b62]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180060390",
+          "insn_addr": "0x18006044d",
+          "insn": "cmp rdx, qword ptr [rip + 0x297aec]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180060ac0",
+          "insn_addr": "0x180060aff",
+          "insn": "cmp rax, qword ptr [rip + 0x29743a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180060ac0",
+          "insn_addr": "0x180060b8e",
+          "insn": "cmp r8, qword ptr [rip + 0x2973ab]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180060ac0",
+          "insn_addr": "0x180060cab",
+          "insn": "cmp rax, qword ptr [rip + 0x29728e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x180061189",
+          "insn": "cmp rax, qword ptr [rip + 0x296db0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x1800611b9",
+          "insn": "cmp rax, qword ptr [rip + 0x296d80]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x18006128d",
+          "insn": "cmp rax, qword ptr [rip + 0x296cac]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x180061728",
+          "insn": "cmp rcx, qword ptr [rip + 0x296811]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x1800617e0",
+          "insn": "mov rdx, qword ptr [rip + 0x296759]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x180061934",
+          "insn": "cmp rcx, qword ptr [rip + 0x296605]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x1800619f0",
+          "insn": "mov rdx, qword ptr [rip + 0x296549]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180061140",
+          "insn_addr": "0x180061b4a",
+          "insn": "cmp rax, qword ptr [rip + 0x2963ef]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800621e0",
+          "insn_addr": "0x18006220b",
+          "insn": "cmp rax, qword ptr [rip + 0x295d2e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800621e0",
+          "insn_addr": "0x180062408",
+          "insn": "cmp rax, qword ptr [rip + 0x295b31]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180068080",
+          "insn_addr": "0x180068115",
+          "insn": "cmovae rcx, qword ptr [rip + 0x28fe23]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180068080",
+          "insn_addr": "0x18006817d",
+          "insn": "cmovae rax, qword ptr [rip + 0x28fdbb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800681d0",
+          "insn_addr": "0x180068265",
+          "insn": "cmovae rcx, qword ptr [rip + 0x28fcd3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800681d0",
+          "insn_addr": "0x1800682cd",
+          "insn": "cmovae rax, qword ptr [rip + 0x28fc6b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180068460",
+          "insn_addr": "0x180068516",
+          "insn": "cmp rcx, qword ptr [rip + 0x28fa23]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180068610",
+          "insn_addr": "0x180068670",
+          "insn": "cmp rax, qword ptr [rip + 0x28f8c9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006872c",
+          "insn_addr": "0x180068776",
+          "insn": "cmovae rax, qword ptr [rip + 0x28f7c2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006872c",
+          "insn_addr": "0x180068f21",
+          "insn": "mov r9, qword ptr [rip + 0x28f018]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006872c",
+          "insn_addr": "0x180068fc6",
+          "insn": "mov r9, qword ptr [rip + 0x28ef73]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180069a90",
+          "insn_addr": "0x180069b01",
+          "insn": "cmp rax, qword ptr [rip + 0x28e438]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180069a90",
+          "insn_addr": "0x180069be7",
+          "insn": "cmp rax, qword ptr [rip + 0x28e352]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180069a90",
+          "insn_addr": "0x180069c68",
+          "insn": "cmp rax, qword ptr [rip + 0x28e2d1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180069a90",
+          "insn_addr": "0x180069d44",
+          "insn": "cmovae rax, qword ptr [rip + 0x28e1f4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180069a90",
+          "insn_addr": "0x180069f5f",
+          "insn": "cmp rax, qword ptr [rip + 0x28dfda]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006a340",
+          "insn_addr": "0x18006a35e",
+          "insn": "cmovae rax, qword ptr [rip + 0x28dbda]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006bb40",
+          "insn_addr": "0x18006bbde",
+          "insn": "cmp rax, qword ptr [rip + 0x28c35b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006bb40",
+          "insn_addr": "0x18006bd04",
+          "insn": "cmovae rax, qword ptr [rip + 0x28c234]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006c4a0",
+          "insn_addr": "0x18006c79b",
+          "insn": "cmp rax, qword ptr [rip + 0x28b79e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006c8e0",
+          "insn_addr": "0x18006ca5a",
+          "insn": "cmp rcx, qword ptr [rip + 0x28b4df]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006cd84",
+          "insn_addr": "0x18006cec4",
+          "insn": "cmp rcx, qword ptr [rip + 0x28b075]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006d3a3",
+          "insn_addr": "0x18006d904",
+          "insn": "cmp rcx, qword ptr [rip + 0x28a635]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006d96e",
+          "insn_addr": "0x18006d96e",
+          "insn": "cmp rcx, qword ptr [rip + 0x28a5cb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006d96e",
+          "insn_addr": "0x18006da46",
+          "insn": "cmp rax, qword ptr [rip + 0x28a4f3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006dac0",
+          "insn_addr": "0x18006db12",
+          "insn": "cmp rax, qword ptr [rip + 0x28a427]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "%s: ScriptContext is not open"
+          ]
+        },
+        {
+          "func_start": "0x18006dac0",
+          "insn_addr": "0x18006db68",
+          "insn": "cmp rax, qword ptr [rip + 0x28a3d1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "%s: ScriptContext is not open"
+          ]
+        },
+        {
+          "func_start": "0x18006dd40",
+          "insn_addr": "0x18006dd97",
+          "insn": "cmp rcx, qword ptr [rip + 0x28a1a2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006df00",
+          "insn_addr": "0x18006df65",
+          "insn": "cmp rax, qword ptr [rip + 0x289fd4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e0a0",
+          "insn_addr": "0x18006e0b8",
+          "insn": "cmp rax, qword ptr [rip + 0x289e81]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e0a0",
+          "insn_addr": "0x18006e133",
+          "insn": "cmp rdx, qword ptr [rip + 0x289e06]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e300",
+          "insn_addr": "0x18006e343",
+          "insn": "cmp rax, qword ptr [rip + 0x289bf6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e300",
+          "insn_addr": "0x18006e375",
+          "insn": "cmp rdx, qword ptr [rip + 0x289bc4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e7e0",
+          "insn_addr": "0x18006e80c",
+          "insn": "cmp rax, qword ptr [rip + 0x28972d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e7e0",
+          "insn_addr": "0x18006e852",
+          "insn": "cmp rax, qword ptr [rip + 0x2896e7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e7e0",
+          "insn_addr": "0x18006e8c5",
+          "insn": "cmovae rcx, qword ptr [rip + 0x289673]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006e919",
+          "insn_addr": "0x18006e932",
+          "insn": "cmp rax, qword ptr [rip + 0x289607]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006eb80",
+          "insn_addr": "0x18006eb97",
+          "insn": "cmp rax, qword ptr [rip + 0x2893a2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006eb80",
+          "insn_addr": "0x18006ebdd",
+          "insn": "cmp rax, qword ptr [rip + 0x28935c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006eb80",
+          "insn_addr": "0x18006ec50",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2892e8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f250",
+          "insn_addr": "0x18006f263",
+          "insn": "cmp rax, qword ptr [rip + 0x288cd6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f250",
+          "insn_addr": "0x18006f28b",
+          "insn": "cmp rax, qword ptr [rip + 0x288cae]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f620",
+          "insn_addr": "0x18006f6ae",
+          "insn": "cmp rdx, qword ptr [rip + 0x28888b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f620",
+          "insn_addr": "0x18006f6d9",
+          "insn": "cmp rdx, qword ptr [rip + 0x288860]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f620",
+          "insn_addr": "0x18006f795",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2887a3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18006f620",
+          "insn_addr": "0x18006f8ad",
+          "insn": "cmovae rax, qword ptr [rip + 0x28868b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070800",
+          "insn_addr": "0x180070838",
+          "insn": "cmp rax, qword ptr [rip + 0x287701]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070800",
+          "insn_addr": "0x1800708c0",
+          "insn": "cmp rax, qword ptr [rip + 0x287679]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070e90",
+          "insn_addr": "0x180070ea7",
+          "insn": "cmp rax, qword ptr [rip + 0x287092]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070e90",
+          "insn_addr": "0x180070eec",
+          "insn": "mov rax, qword ptr [rip + 0x28704d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070e90",
+          "insn_addr": "0x180070f11",
+          "insn": "cmovae rax, qword ptr [rip + 0x287027]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070f60",
+          "insn_addr": "0x180070f71",
+          "insn": "cmp rax, qword ptr [rip + 0x286fc8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180070f60",
+          "insn_addr": "0x180070fae",
+          "insn": "mov rax, qword ptr [rip + 0x286f8b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800710a0",
+          "insn_addr": "0x1800710d3",
+          "insn": "cmp r8, qword ptr [rip + 0x286e66]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180071155",
+          "insn_addr": "0x18007115d",
+          "insn": "cmovae rcx, qword ptr [rip + 0x286ddb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180071b10",
+          "insn_addr": "0x180071b27",
+          "insn": "cmp rax, qword ptr [rip + 0x286412]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180071b10",
+          "insn_addr": "0x180071b70",
+          "insn": "mov rax, qword ptr [rip + 0x2863c9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180071b9a",
+          "insn_addr": "0x180071bb5",
+          "insn": "cmovae rsi, qword ptr [rip + 0x286383]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180074930",
+          "insn_addr": "0x1800749f6",
+          "insn": "cmp rax, qword ptr [rip + 0x283543]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180075210",
+          "insn_addr": "0x180075221",
+          "insn": "mov rcx, qword ptr [rip + 0x282d18]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180075210",
+          "insn_addr": "0x180075255",
+          "insn": "mov rcx, qword ptr [rip + 0x282ce4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18007526d",
+          "insn_addr": "0x18007529f",
+          "insn": "mov rcx, qword ptr [rip + 0x282c9a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180087570",
+          "insn_addr": "0x1800875b8",
+          "insn": "cmp rax, qword ptr [rip + 0x270981]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180087770",
+          "insn_addr": "0x1800877c0",
+          "insn": "cmp rax, qword ptr [rip + 0x270779]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800879b0",
+          "insn_addr": "0x1800879c5",
+          "insn": "mov rax, qword ptr [rip + 0x270574]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180087ab0",
+          "insn_addr": "0x180087ad2",
+          "insn": "cmp rax, qword ptr [rip + 0x270467]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180087ab0",
+          "insn_addr": "0x180087b95",
+          "insn": "mov rax, qword ptr [rip + 0x2703a4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008a520",
+          "insn_addr": "0x18008a581",
+          "insn": "cmp rax, qword ptr [rip + 0x26d9b8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008a520",
+          "insn_addr": "0x18008a643",
+          "insn": "cmovae rax, qword ptr [rip + 0x26d8f5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008a520",
+          "insn_addr": "0x18008aa83",
+          "insn": "cmovae rax, qword ptr [rip + 0x26d4b5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008a520",
+          "insn_addr": "0x18008afd0",
+          "insn": "cmovae rax, qword ptr [rip + 0x26cf68]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008a520",
+          "insn_addr": "0x18008b00f",
+          "insn": "cmovae rax, qword ptr [rip + 0x26cf29]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008b9f0",
+          "insn_addr": "0x18008ba13",
+          "insn": "cmp rax, qword ptr [rip + 0x26c526]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008b9f0",
+          "insn_addr": "0x18008ba5c",
+          "insn": "mov rax, qword ptr [rip + 0x26c4dd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008b9f0",
+          "insn_addr": "0x18008ba81",
+          "insn": "cmovae rcx, qword ptr [rip + 0x26c4b7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008bb70",
+          "insn_addr": "0x18008bb81",
+          "insn": "mov rdx, qword ptr [rip + 0x26c3b8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008bbe0",
+          "insn_addr": "0x18008bbf1",
+          "insn": "mov rdx, qword ptr [rip + 0x26c348]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008e39e",
+          "insn_addr": "0x18008e452",
+          "insn": "cmp rax, qword ptr [rip + 0x269ae7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008e568",
+          "insn_addr": "0x18008e642",
+          "insn": "cmp rax, qword ptr [rip + 0x2698f7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008edf0",
+          "insn_addr": "0x18008ee67",
+          "insn": "cmovae rax, qword ptr [rip + 0x2690d1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008f040",
+          "insn_addr": "0x18008f062",
+          "insn": "cmp rax, qword ptr [rip + 0x268ed7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18008f7dd",
+          "insn_addr": "0x18008f8a2",
+          "insn": "cmp rax, qword ptr [rip + 0x268697]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7860",
+          "insn_addr": "0x1800e787e",
+          "insn": "cmovae rax, qword ptr [rip + 0x2106ba]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7860",
+          "insn_addr": "0x1800e7888",
+          "insn": "cmp rax, qword ptr [rip + 0x2106b1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7860",
+          "insn_addr": "0x1800e78ad",
+          "insn": "cmp rax, qword ptr [rip + 0x21068c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7860",
+          "insn_addr": "0x1800e78c4",
+          "insn": "cmp rax, qword ptr [rip + 0x210675]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7d60",
+          "insn_addr": "0x1800e7d86",
+          "insn": "mov rax, qword ptr [rip + 0x2101b3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7df0",
+          "insn_addr": "0x1800e7e33",
+          "insn": "mov rdx, qword ptr [rip + 0x210106]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7ea0",
+          "insn_addr": "0x1800e7f0a",
+          "insn": "cmovae rax, qword ptr [rip + 0x21002e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7f70",
+          "insn_addr": "0x1800e7fac",
+          "insn": "cmp rax, qword ptr [rip + 0x20ff8d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e7ff0",
+          "insn_addr": "0x1800e8011",
+          "insn": "cmovae rax, qword ptr [rip + 0x20ff27]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8070",
+          "insn_addr": "0x1800e80b1",
+          "insn": "cmp rax, qword ptr [rip + 0x20fe88]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e80e0",
+          "insn_addr": "0x1800e80fe",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fe3a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8140",
+          "insn_addr": "0x1800e8166",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fdd2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e81f0",
+          "insn_addr": "0x1800e8216",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fd22]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e82a0",
+          "insn_addr": "0x1800e82be",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fc7a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8310",
+          "insn_addr": "0x1800e834f",
+          "insn": "cmovae rbx, qword ptr [rip + 0x20fbe9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8310",
+          "insn_addr": "0x1800e840b",
+          "insn": "cmovae rbx, qword ptr [rip + 0x20fb2d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8480",
+          "insn_addr": "0x1800e849e",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fa9a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e84f0",
+          "insn_addr": "0x1800e850e",
+          "insn": "cmovae rax, qword ptr [rip + 0x20fa2a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8580",
+          "insn_addr": "0x1800e859e",
+          "insn": "cmovae rax, qword ptr [rip + 0x20f99a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8d20",
+          "insn_addr": "0x1800e8d9e",
+          "insn": "cmovae rdi, qword ptr [rip + 0x20f19a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e8f00",
+          "insn_addr": "0x1800e8f72",
+          "insn": "cmovae rax, qword ptr [rip + 0x20efc6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e90b0",
+          "insn_addr": "0x1800e911e",
+          "insn": "cmovae rax, qword ptr [rip + 0x20ee1a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e91d0",
+          "insn_addr": "0x1800e923e",
+          "insn": "cmovae rax, qword ptr [rip + 0x20ecfa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e92e0",
+          "insn_addr": "0x1800e931c",
+          "insn": "mov rbx, qword ptr [rip + 0x20ec1d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e93b0",
+          "insn_addr": "0x1800e93de",
+          "insn": "mov rdi, qword ptr [rip + 0x20eb5b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e9418",
+          "insn_addr": "0x1800e9435",
+          "insn": "cmp rax, qword ptr [rip + 0x20eb04]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e94d0",
+          "insn_addr": "0x1800e9504",
+          "insn": "mov rdi, qword ptr [rip + 0x20ea35]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e95c0",
+          "insn_addr": "0x1800e95e8",
+          "insn": "mov r8, qword ptr [rip + 0x20e951]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e96d0",
+          "insn_addr": "0x1800e9701",
+          "insn": "mov r8, qword ptr [rip + 0x20e838]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e9a49",
+          "insn_addr": "0x1800e9a64",
+          "insn": "cmovae rsi, qword ptr [rip + 0x20e4d4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e9b70",
+          "insn_addr": "0x1800e9bda",
+          "insn": "cmovae rax, qword ptr [rip + 0x20e35e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800e9c50",
+          "insn_addr": "0x1800e9cc6",
+          "insn": "cmovae rax, qword ptr [rip + 0x20e272]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ea190",
+          "insn_addr": "0x1800ea206",
+          "insn": "cmovae rax, qword ptr [rip + 0x20dd32]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ea560",
+          "insn_addr": "0x1800ea591",
+          "insn": "cmovae rbx, qword ptr [rip + 0x20d9a7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ea9d0",
+          "insn_addr": "0x1800ea9fa",
+          "insn": "cmp rax, qword ptr [rip + 0x20d53f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eaae0",
+          "insn_addr": "0x1800eaafd",
+          "insn": "cmovae rbx, qword ptr [rip + 0x20d43b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eaae0",
+          "insn_addr": "0x1800eab4d",
+          "insn": "mov rax, qword ptr [rip + 0x20d3ec]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eab90",
+          "insn_addr": "0x1800eabdb",
+          "insn": "cmp rax, qword ptr [rip + 0x20d35e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eac10",
+          "insn_addr": "0x1800eac56",
+          "insn": "cmp rax, qword ptr [rip + 0x20d2e3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eacc0",
+          "insn_addr": "0x1800ead38",
+          "insn": "cmp rax, qword ptr [rip + 0x20d201]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ead90",
+          "insn_addr": "0x1800eadba",
+          "insn": "cmovae rax, qword ptr [rip + 0x20d17e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eae40",
+          "insn_addr": "0x1800eae8c",
+          "insn": "mov rdx, qword ptr [rip + 0x20d0ad]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eaf20",
+          "insn_addr": "0x1800eaf4a",
+          "insn": "cmovae rax, qword ptr [rip + 0x20cfee]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eafd0",
+          "insn_addr": "0x1800eb021",
+          "insn": "cmp rax, qword ptr [rip + 0x20cf18]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eb040",
+          "insn_addr": "0x1800eb06a",
+          "insn": "cmovae rax, qword ptr [rip + 0x20cece]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eb114",
+          "insn_addr": "0x1800eb1b2",
+          "insn": "cmp rax, qword ptr [rip + 0x20cd87]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eb240",
+          "insn_addr": "0x1800eb2be",
+          "insn": "cmp rax, qword ptr [rip + 0x20cc7b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eb420",
+          "insn_addr": "0x1800eb4ce",
+          "insn": "mov rcx, qword ptr [rip + 0x20ca6b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ebce0",
+          "insn_addr": "0x1800ebd3e",
+          "insn": "mov rdx, qword ptr [rip + 0x20c1fb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec080",
+          "insn_addr": "0x1800ec130",
+          "insn": "cmp rax, qword ptr [rip + 0x20be09]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec080",
+          "insn_addr": "0x1800ec16b",
+          "insn": "mov rdx, qword ptr [rip + 0x20bdce]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec080",
+          "insn_addr": "0x1800ec200",
+          "insn": "mov rdx, qword ptr [rip + 0x20bd39]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec680",
+          "insn_addr": "0x1800ec6b8",
+          "insn": "mov rax, qword ptr [rip + 0x20b881]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec680",
+          "insn_addr": "0x1800ec7d4",
+          "insn": "mov rax, qword ptr [rip + 0x20b765]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec680",
+          "insn_addr": "0x1800ec84f",
+          "insn": "mov rax, qword ptr [rip + 0x20b6ea]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ec9d0",
+          "insn_addr": "0x1800ec9ee",
+          "insn": "cmp rax, qword ptr [rip + 0x20b54b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eca75",
+          "insn_addr": "0x1800ecacf",
+          "insn": "cmp rax, qword ptr [rip + 0x20b46a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ecb60",
+          "insn_addr": "0x1800ecb6d",
+          "insn": "mov rdx, qword ptr [rip + 0x20b3cc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ecbd0",
+          "insn_addr": "0x1800ecc28",
+          "insn": "cmp rax, qword ptr [rip + 0x20b311]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eccd0",
+          "insn_addr": "0x1800eccf6",
+          "insn": "mov r8, qword ptr [rip + 0x20b243]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eccd0",
+          "insn_addr": "0x1800ecd2a",
+          "insn": "mov r8, qword ptr [rip + 0x20b20f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eccd0",
+          "insn_addr": "0x1800ecd58",
+          "insn": "mov r8, qword ptr [rip + 0x20b1e1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ecd7b",
+          "insn_addr": "0x1800ecdd7",
+          "insn": "cmp rax, qword ptr [rip + 0x20b162]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ecfc0",
+          "insn_addr": "0x1800ecfdb",
+          "insn": "cmp rax, qword ptr [rip + 0x20af5e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ecfc0",
+          "insn_addr": "0x1800ed051",
+          "insn": "cmovae rcx, qword ptr [rip + 0x20aee7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed180",
+          "insn_addr": "0x1800ed19a",
+          "insn": "mov rax, qword ptr [rip + 0x20ad9f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed270",
+          "insn_addr": "0x1800ed28a",
+          "insn": "mov rcx, qword ptr [rip + 0x20acaf]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed270",
+          "insn_addr": "0x1800ed2e5",
+          "insn": "cmovae rcx, qword ptr [rip + 0x20ac53]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed340",
+          "insn_addr": "0x1800ed356",
+          "insn": "mov rcx, qword ptr [rip + 0x20abe3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed400",
+          "insn_addr": "0x1800ed426",
+          "insn": "cmp rcx, qword ptr [rip + 0x20ab13]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed590",
+          "insn_addr": "0x1800ed5ae",
+          "insn": "cmp rax, qword ptr [rip + 0x20a98b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed680",
+          "insn_addr": "0x1800ed69e",
+          "insn": "mov rax, qword ptr [rip + 0x20a89b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed770",
+          "insn_addr": "0x1800ed787",
+          "insn": "cmp rax, qword ptr [rip + 0x20a7b2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed770",
+          "insn_addr": "0x1800ed7fa",
+          "insn": "cmovae rdx, qword ptr [rip + 0x20a73e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed8a0",
+          "insn_addr": "0x1800ed8b9",
+          "insn": "cmp rax, qword ptr [rip + 0x20a680]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ed8d4",
+          "insn_addr": "0x1800ed9b5",
+          "insn": "cmovae rcx, qword ptr [rip + 0x20a583]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eda40",
+          "insn_addr": "0x1800eda6f",
+          "insn": "cmp rcx, qword ptr [rip + 0x20a4ca]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eda90",
+          "insn_addr": "0x1800edb26",
+          "insn": "cmovae rcx, qword ptr [rip + 0x20a412]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eda90",
+          "insn_addr": "0x1800edb4c",
+          "insn": "cmp rcx, qword ptr [rip + 0x20a3ed]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800edba0",
+          "insn_addr": "0x1800edbb9",
+          "insn": "cmp rax, qword ptr [rip + 0x20a380]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800edbd4",
+          "insn_addr": "0x1800edcb5",
+          "insn": "cmovae rcx, qword ptr [rip + 0x20a283]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800edd50",
+          "insn_addr": "0x1800edd66",
+          "insn": "cmp rdx, qword ptr [rip + 0x20a1d3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800edde0",
+          "insn_addr": "0x1800ede0b",
+          "insn": "cmp rcx, qword ptr [rip + 0x20a12e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800edef0",
+          "insn_addr": "0x1800edf01",
+          "insn": "cmp rax, qword ptr [rip + 0x20a038]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee010",
+          "insn_addr": "0x1800ee02b",
+          "insn": "cmp rax, qword ptr [rip + 0x209f0e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee046",
+          "insn_addr": "0x1800ee0a1",
+          "insn": "cmovae rcx, qword ptr [rip + 0x209e97]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee046",
+          "insn_addr": "0x1800ee109",
+          "insn": "cmovae rcx, qword ptr [rip + 0x209e2f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee046",
+          "insn_addr": "0x1800ee144",
+          "insn": "cmovae rcx, qword ptr [rip + 0x209df4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee046",
+          "insn_addr": "0x1800ee194",
+          "insn": "cmovae rcx, qword ptr [rip + 0x209da4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee290",
+          "insn_addr": "0x1800ee29e",
+          "insn": "cmp rax, qword ptr [rip + 0x209c9b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee2e0",
+          "insn_addr": "0x1800ee2f3",
+          "insn": "cmp rax, qword ptr [rip + 0x209c46]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee2e0",
+          "insn_addr": "0x1800ee30b",
+          "insn": "mov rax, qword ptr [rip + 0x209c2e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ee390",
+          "insn_addr": "0x1800ee471",
+          "insn": "cmp rax, qword ptr [rip + 0x209ac8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "Luau"
+          ]
+        },
+        {
+          "func_start": "0x1800ee390",
+          "insn_addr": "0x1800ee683",
+          "insn": "cmp rax, qword ptr [rip + 0x2098b6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "Luau"
+          ]
+        },
+        {
+          "func_start": "0x1800ee390",
+          "insn_addr": "0x1800ee6dd",
+          "insn": "cmp rcx, qword ptr [rip + 0x20985c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "Luau"
+          ]
+        },
+        {
+          "func_start": "0x1800eec60",
+          "insn_addr": "0x1800eec9b",
+          "insn": "cmp rax, qword ptr [rip + 0x20929e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eed40",
+          "insn_addr": "0x1800eed8f",
+          "insn": "cmp rax, qword ptr [rip + 0x2091aa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800eefc0",
+          "insn_addr": "0x1800ef032",
+          "insn": "cmp rax, qword ptr [rip + 0x208f07]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef3f0",
+          "insn_addr": "0x1800ef3fc",
+          "insn": "cmovae rax, qword ptr [rip + 0x208b3c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef440",
+          "insn_addr": "0x1800ef45a",
+          "insn": "cmovae rax, qword ptr [rip + 0x208ade]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef510",
+          "insn_addr": "0x1800ef524",
+          "insn": "cmovae rax, qword ptr [rip + 0x208a14]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef54a",
+          "insn_addr": "0x1800ef592",
+          "insn": "cmp rax, qword ptr [rip + 0x2089a7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef650",
+          "insn_addr": "0x1800ef668",
+          "insn": "cmovae rax, qword ptr [rip + 0x2088d0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef710",
+          "insn_addr": "0x1800ef724",
+          "insn": "cmovae rax, qword ptr [rip + 0x208814]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef74a",
+          "insn_addr": "0x1800ef76b",
+          "insn": "mov rdx, qword ptr [rip + 0x2087ce]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef74a",
+          "insn_addr": "0x1800ef7c3",
+          "insn": "mov rdx, qword ptr [rip + 0x208776]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef880",
+          "insn_addr": "0x1800ef89a",
+          "insn": "cmovae rax, qword ptr [rip + 0x20869e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef8bf",
+          "insn_addr": "0x1800ef8f8",
+          "insn": "cmp rcx, qword ptr [rip + 0x208641]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ef980",
+          "insn_addr": "0x1800ef9a3",
+          "insn": "cmovae rax, qword ptr [rip + 0x208595]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800efae0",
+          "insn_addr": "0x1800efb03",
+          "insn": "cmovae rax, qword ptr [rip + 0x208435]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800efc70",
+          "insn_addr": "0x1800efce2",
+          "insn": "cmp rax, qword ptr [rip + 0x208257]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800efeb0",
+          "insn_addr": "0x1800efecf",
+          "insn": "cmovae rax, qword ptr [rip + 0x208069]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800effb0",
+          "insn_addr": "0x1800effcf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207f69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f00b0",
+          "insn_addr": "0x1800f00cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207e69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f01b0",
+          "insn_addr": "0x1800f01cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207d69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f02b0",
+          "insn_addr": "0x1800f02cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207c69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f03b0",
+          "insn_addr": "0x1800f03cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207b69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f04b0",
+          "insn_addr": "0x1800f04cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207a69]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f05b0",
+          "insn_addr": "0x1800f05cf",
+          "insn": "cmovae rax, qword ptr [rip + 0x207969]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f06b0",
+          "insn_addr": "0x1800f06ca",
+          "insn": "cmovae rax, qword ptr [rip + 0x20786e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0750",
+          "insn_addr": "0x1800f076a",
+          "insn": "cmovae rax, qword ptr [rip + 0x2077ce]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f07f0",
+          "insn_addr": "0x1800f080a",
+          "insn": "cmovae rax, qword ptr [rip + 0x20772e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0890",
+          "insn_addr": "0x1800f08aa",
+          "insn": "cmovae rax, qword ptr [rip + 0x20768e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0940",
+          "insn_addr": "0x1800f095a",
+          "insn": "cmovae rax, qword ptr [rip + 0x2075de]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f09f0",
+          "insn_addr": "0x1800f0a0a",
+          "insn": "cmovae rax, qword ptr [rip + 0x20752e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0aa0",
+          "insn_addr": "0x1800f0aba",
+          "insn": "cmovae rax, qword ptr [rip + 0x20747e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0b40",
+          "insn_addr": "0x1800f0b5a",
+          "insn": "cmovae rax, qword ptr [rip + 0x2073de]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0b40",
+          "insn_addr": "0x1800f0b90",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2073a8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0c20",
+          "insn_addr": "0x1800f0c3a",
+          "insn": "cmovae rax, qword ptr [rip + 0x2072fe]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f0c20",
+          "insn_addr": "0x1800f0c70",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2072c8]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f2230",
+          "insn_addr": "0x1800f22d2",
+          "insn": "cmp rax, qword ptr [rip + 0x205c67]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f27e5",
+          "insn_addr": "0x1800f2832",
+          "insn": "mov rax, qword ptr [rip + 0x205707]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f3d00",
+          "insn_addr": "0x1800f3d92",
+          "insn": "cmp rax, qword ptr [rip + 0x2041a7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f3f20",
+          "insn_addr": "0x1800f3fdb",
+          "insn": "mov r10, qword ptr [rip + 0x203f5e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f42e0",
+          "insn_addr": "0x1800f42fa",
+          "insn": "mov rdx, qword ptr [rip + 0x203c3f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4430",
+          "insn_addr": "0x1800f444e",
+          "insn": "mov r9, qword ptr [rip + 0x203aeb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4540",
+          "insn_addr": "0x1800f4554",
+          "insn": "cmovae rcx, qword ptr [rip + 0x2039e4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4670",
+          "insn_addr": "0x1800f4682",
+          "insn": "cmovae rax, qword ptr [rip + 0x2038b6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f46c0",
+          "insn_addr": "0x1800f4793",
+          "insn": "cmovae rdi, qword ptr [rip + 0x2037a5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4da0",
+          "insn_addr": "0x1800f4db7",
+          "insn": "cmp rax, qword ptr [rip + 0x203182]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4dca",
+          "insn_addr": "0x1800f4e28",
+          "insn": "cmovae rdx, qword ptr [rip + 0x203110]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4e70",
+          "insn_addr": "0x1800f4e87",
+          "insn": "cmp rax, qword ptr [rip + 0x2030b2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f4e9e",
+          "insn_addr": "0x1800f4f04",
+          "insn": "cmovae rdx, qword ptr [rip + 0x203034]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f50c0",
+          "insn_addr": "0x1800f50d8",
+          "insn": "cmovae rdi, qword ptr [rip + 0x202e60]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f53a0",
+          "insn_addr": "0x1800f53af",
+          "insn": "mov r9, qword ptr [rip + 0x202b8a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f5da0",
+          "insn_addr": "0x1800f5dd3",
+          "insn": "cmp rax, qword ptr [rip + 0x202166]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f5da0",
+          "insn_addr": "0x1800f5ea3",
+          "insn": "cmp rax, qword ptr [rip + 0x202096]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f6250",
+          "insn_addr": "0x1800f626f",
+          "insn": "mov rdx, qword ptr [rip + 0x201cca]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f6250",
+          "insn_addr": "0x1800f62da",
+          "insn": "mov rdx, qword ptr [rip + 0x201c5f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f7240",
+          "insn_addr": "0x1800f7343",
+          "insn": "cmovae rcx, qword ptr [rip + 0x200bf5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f7240",
+          "insn_addr": "0x1800f73ad",
+          "insn": "cmovae rcx, qword ptr [rip + 0x200b8b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f952d",
+          "insn": "mov rax, qword ptr [rip + 0x1fea0c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f95bc",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe97d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f964b",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe8ee]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f96db",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe85e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f976b",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe7ce]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f97fb",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe73e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800f94a0",
+          "insn_addr": "0x1800f988b",
+          "insn": "mov rdx, qword ptr [rip + 0x1fe6ae]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fba10",
+          "insn_addr": "0x1800fba2e",
+          "insn": "cmp rax, qword ptr [rip + 0x1fc50b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fc80b",
+          "insn_addr": "0x1800fc81a",
+          "insn": "cmovae rax, qword ptr [rip + 0x1fb71e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fc80b",
+          "insn_addr": "0x1800fc88e",
+          "insn": "cmovae rax, qword ptr [rip + 0x1fb6aa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fc80b",
+          "insn_addr": "0x1800fc8f2",
+          "insn": "cmovae rax, qword ptr [rip + 0x1fb646]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fc94e",
+          "insn_addr": "0x1800fc960",
+          "insn": "cmp rax, qword ptr [rip + 0x1fb5d9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fc98a",
+          "insn_addr": "0x1800fc99c",
+          "insn": "cmp rax, qword ptr [rip + 0x1fb59d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800fd050",
+          "insn_addr": "0x1800fd115",
+          "insn": "cmp rax, qword ptr [rip + 0x1fae24]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ff990",
+          "insn_addr": "0x1800ff9bb",
+          "insn": "mov rcx, qword ptr [rip + 0x1f857e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ff990",
+          "insn_addr": "0x1800ff9ef",
+          "insn": "mov rcx, qword ptr [rip + 0x1f854a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1800ffdd0",
+          "insn_addr": "0x1800ffdf8",
+          "insn": "cmp rax, qword ptr [rip + 0x1f8141]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180100180",
+          "insn_addr": "0x18010019c",
+          "insn": "cmp rax, qword ptr [rip + 0x1f7d9d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180100eb9",
+          "insn_addr": "0x180100eec",
+          "insn": "cmp rax, qword ptr [rip + 0x1f704d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801016b4",
+          "insn_addr": "0x1801016d1",
+          "insn": "cmp rax, qword ptr [rip + 0x1f6868]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801016b4",
+          "insn_addr": "0x180101714",
+          "insn": "cmp rax, qword ptr [rip + 0x1f6825]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180102415",
+          "insn_addr": "0x180102464",
+          "insn": "cmp rax, qword ptr [rip + 0x1f5ad5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180102415",
+          "insn_addr": "0x1801024c2",
+          "insn": "cmovae rax, qword ptr [rip + 0x1f5a76]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180102df0",
+          "insn_addr": "0x180102e9b",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1f509d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180102df0",
+          "insn_addr": "0x180102f81",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1f4fb7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180102df0",
+          "insn_addr": "0x180102fae",
+          "insn": "cmp rcx, qword ptr [rip + 0x1f4f8b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180103070",
+          "insn_addr": "0x1801030fa",
+          "insn": "mov rcx, qword ptr [rip + 0x1f4e3f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180103ffd",
+          "insn_addr": "0x18010400d",
+          "insn": "cmp rax, qword ptr [rip + 0x1f3f2c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801058f1",
+          "insn_addr": "0x180105935",
+          "insn": "cmp rax, qword ptr [rip + 0x1f2604]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180105fc0",
+          "insn_addr": "0x180106032",
+          "insn": "cmp rax, qword ptr [rip + 0x1f1f07]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180106380",
+          "insn_addr": "0x18010639f",
+          "insn": "mov r11, qword ptr [rip + 0x1f1b9a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107590",
+          "insn_addr": "0x1801075bd",
+          "insn": "mov rax, qword ptr [rip + 0x1f097c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107590",
+          "insn_addr": "0x18010761a",
+          "insn": "mov rcx, qword ptr [rip + 0x1f091f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107590",
+          "insn_addr": "0x180107703",
+          "insn": "mov r9, qword ptr [rip + 0x1f0836]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180107590",
+          "insn_addr": "0x18010787c",
+          "insn": "mov r8, qword ptr [rip + 0x1f06bd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801079c0",
+          "insn_addr": "0x180107a01",
+          "insn": "cmp rax, qword ptr [rip + 0x1f0538]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108b00",
+          "insn_addr": "0x180108b1a",
+          "insn": "mov rdx, qword ptr [rip + 0x1ef41f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108b57",
+          "insn_addr": "0x180108bc8",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1ef370]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108b57",
+          "insn_addr": "0x180108c6f",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1ef2c9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108b57",
+          "insn_addr": "0x180108cac",
+          "insn": "cmp rax, qword ptr [rip + 0x1ef28d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108d30",
+          "insn_addr": "0x180108d4a",
+          "insn": "mov rcx, qword ptr [rip + 0x1ef1ef]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108d30",
+          "insn_addr": "0x180108e09",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1ef12f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108d30",
+          "insn_addr": "0x180108e84",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1ef0b4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108d30",
+          "insn_addr": "0x180108f5c",
+          "insn": "cmp rax, qword ptr [rip + 0x1eefdd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180108fe0",
+          "insn_addr": "0x180109006",
+          "insn": "cmp rax, qword ptr [rip + 0x1eef33]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109260",
+          "insn_addr": "0x180109277",
+          "insn": "cmp rcx, qword ptr [rip + 0x1eecc2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109320",
+          "insn_addr": "0x180109507",
+          "insn": "cmp rcx, qword ptr [rip + 0x1eea32]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109320",
+          "insn_addr": "0x180109647",
+          "insn": "cmp rcx, qword ptr [rip + 0x1ee8f2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109820",
+          "insn_addr": "0x180109837",
+          "insn": "cmp rcx, qword ptr [rip + 0x1ee702]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109900",
+          "insn_addr": "0x180109917",
+          "insn": "cmp rcx, qword ptr [rip + 0x1ee622]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109931",
+          "insn_addr": "0x180109950",
+          "insn": "cmp rcx, qword ptr [rip + 0x1ee5e9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109931",
+          "insn_addr": "0x1801099d4",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1ee564]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109ab0",
+          "insn_addr": "0x180109ac9",
+          "insn": "cmp rax, qword ptr [rip + 0x1ee470]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109ae0",
+          "insn_addr": "0x180109b23",
+          "insn": "mov rdx, qword ptr [rip + 0x1ee416]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109d30",
+          "insn_addr": "0x180109e05",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1ee133]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109e90",
+          "insn_addr": "0x180109eb7",
+          "insn": "mov rax, qword ptr [rip + 0x1ee082]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109e90",
+          "insn_addr": "0x180109efd",
+          "insn": "mov rax, qword ptr [rip + 0x1ee03c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180109f33",
+          "insn_addr": "0x180109f6e",
+          "insn": "mov rax, qword ptr [rip + 0x1edfcb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010a1a0",
+          "insn_addr": "0x18010a233",
+          "insn": "cmp rax, qword ptr [rip + 0x1edd06]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010a2a0",
+          "insn_addr": "0x18010a2ba",
+          "insn": "mov rcx, qword ptr [rip + 0x1edc7f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010a2d4",
+          "insn_addr": "0x18010a30c",
+          "insn": "mov rcx, qword ptr [rip + 0x1edc2d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010a394",
+          "insn_addr": "0x18010a452",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1edae6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010a394",
+          "insn_addr": "0x18010a4c3",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1eda75]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ab90",
+          "insn_addr": "0x18010aba7",
+          "insn": "cmp rax, qword ptr [rip + 0x1ed392]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010abbe",
+          "insn_addr": "0x18010abf9",
+          "insn": "cmp rax, qword ptr [rip + 0x1ed340]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ac90",
+          "insn_addr": "0x18010acc0",
+          "insn": "cmp rax, qword ptr [rip + 0x1ed279]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ad50",
+          "insn_addr": "0x18010ad6e",
+          "insn": "mov r9, qword ptr [rip + 0x1ed1cb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b050",
+          "insn_addr": "0x18010b05e",
+          "insn": "cmp rax, qword ptr [rip + 0x1ecedb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b0a0",
+          "insn_addr": "0x18010b0b7",
+          "insn": "cmp rax, qword ptr [rip + 0x1ece82]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b0ef",
+          "insn_addr": "0x18010b147",
+          "insn": "cmp rax, qword ptr [rip + 0x1ecdf2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b154",
+          "insn_addr": "0x18010b174",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1ecdc4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b154",
+          "insn_addr": "0x18010b1d4",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1ecd64]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b270",
+          "insn_addr": "0x18010b286",
+          "insn": "cmp rax, qword ptr [rip + 0x1eccb3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b320",
+          "insn_addr": "0x18010b337",
+          "insn": "cmp rax, qword ptr [rip + 0x1ecc02]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b362",
+          "insn_addr": "0x18010b3ba",
+          "insn": "cmp rax, qword ptr [rip + 0x1ecb7f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b4a0",
+          "insn_addr": "0x18010b512",
+          "insn": "cmp rax, qword ptr [rip + 0x1eca27]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b6c0",
+          "insn_addr": "0x18010b753",
+          "insn": "mov rax, qword ptr [rip + 0x1ec7e6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b911",
+          "insn_addr": "0x18010b929",
+          "insn": "cmp rax, qword ptr [rip + 0x1ec610]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010b911",
+          "insn_addr": "0x18010b976",
+          "insn": "cmp rax, qword ptr [rip + 0x1ec5c3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010bbfe",
+          "insn_addr": "0x18010bc1b",
+          "insn": "cmp rax, qword ptr [rip + 0x1ec31e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010bbfe",
+          "insn_addr": "0x18010bc69",
+          "insn": "cmp rax, qword ptr [rip + 0x1ec2d0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010c188",
+          "insn_addr": "0x18010c1c8",
+          "insn": "cmp rax, qword ptr [rip + 0x1ebd71]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010c5d2",
+          "insn_addr": "0x18010c64e",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1eb8ea]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010c7c0",
+          "insn_addr": "0x18010c7d8",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eb760]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010c8b0",
+          "insn_addr": "0x18010c8c1",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eb677]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010c990",
+          "insn_addr": "0x18010c99f",
+          "insn": "mov r11, qword ptr [rip + 0x1eb59a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ca60",
+          "insn_addr": "0x18010ca74",
+          "insn": "mov r10, qword ptr [rip + 0x1eb4c5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010cb70",
+          "insn_addr": "0x18010cb82",
+          "insn": "mov r8, qword ptr [rip + 0x1eb3b7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ce10",
+          "insn_addr": "0x18010ce25",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eb113]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010ceb0",
+          "insn_addr": "0x18010cec5",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eb073]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010cf50",
+          "insn_addr": "0x18010cf5c",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eafdc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010cfc0",
+          "insn_addr": "0x18010cfcc",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eaf6c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d080",
+          "insn_addr": "0x18010d092",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eaea6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d080",
+          "insn_addr": "0x18010d0ba",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eae7e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d080",
+          "insn_addr": "0x18010d0da",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eae5e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d1c0",
+          "insn_addr": "0x18010d1dc",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1ead5c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d290",
+          "insn_addr": "0x18010d2ac",
+          "insn": "cmovae rdx, qword ptr [rip + 0x1eac8c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d360",
+          "insn_addr": "0x18010d375",
+          "insn": "cmovae rax, qword ptr [rip + 0x1eabc3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d480",
+          "insn_addr": "0x18010d48f",
+          "insn": "mov r8, qword ptr [rip + 0x1eaaaa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010d590",
+          "insn_addr": "0x18010d602",
+          "insn": "cmp rax, qword ptr [rip + 0x1ea937]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010dd10",
+          "insn_addr": "0x18010ddba",
+          "insn": "cmp rax, qword ptr [rip + 0x1ea17f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010ebb6",
+          "insn": "cmp rax, qword ptr [rip + 0x1e9383]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010ecd5",
+          "insn": "cmp rax, qword ptr [rip + 0x1e9264]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010ed7b",
+          "insn": "cmp rax, qword ptr [rip + 0x1e91be]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f142",
+          "insn": "cmp rax, qword ptr [rip + 0x1e8df7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f212",
+          "insn": "cmp rax, qword ptr [rip + 0x1e8d27]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180110de0",
+          "insn_addr": "0x180110e2a",
+          "insn": "cmp rax, qword ptr [rip + 0x1e710f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180110fe0",
+          "insn_addr": "0x1801110f0",
+          "insn": "cmp r15, qword ptr [rip + 0x1e6e49]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801612e0",
+          "insn_addr": "0x180161376",
+          "insn": "cmp rcx, qword ptr [rip + 0x196bc3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163190",
+          "insn_addr": "0x1801631c1",
+          "insn": "cmp rax, qword ptr [rip + 0x194d78]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x1801632dd",
+          "insn": "cmovae rdx, qword ptr [rip + 0x194c5b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x180163323",
+          "insn": "mov rax, qword ptr [rip + 0x194c16]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x18016334e",
+          "insn": "mov rdx, qword ptr [rip + 0x194beb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x1801634ad",
+          "insn": "mov rcx, qword ptr [rip + 0x194a8c]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x1801634db",
+          "insn": "mov rcx, qword ptr [rip + 0x194a5e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x1801631df",
+          "insn_addr": "0x180163554",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1949e4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x180163872",
+          "insn_addr": "0x1801638b7",
+          "insn": "mov r10, qword ptr [rip + 0x194682]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163872",
+          "insn_addr": "0x1801638ea",
+          "insn": "mov r10, qword ptr [rip + 0x19464f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163bbf",
+          "insn_addr": "0x180163c32",
+          "insn": "mov r10, qword ptr [rip + 0x194307]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163bbf",
+          "insn_addr": "0x180163c8e",
+          "insn": "mov r10, qword ptr [rip + 0x1942ab]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163bbf",
+          "insn_addr": "0x180163ccc",
+          "insn": "mov r10, qword ptr [rip + 0x19426d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163e20",
+          "insn_addr": "0x180163e7d",
+          "insn": "cmp rax, qword ptr [rip + 0x1940bc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180163e20",
+          "insn_addr": "0x180163f85",
+          "insn": "cmovae rcx, qword ptr [rip + 0x193fb3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164670",
+          "insn_addr": "0x18016468f",
+          "insn": "mov rdx, qword ptr [rip + 0x1938aa]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164670",
+          "insn_addr": "0x1801646fa",
+          "insn": "mov rdx, qword ptr [rip + 0x19383f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164790",
+          "insn_addr": "0x1801648d2",
+          "insn": "cmovae rcx, qword ptr [rip + 0x193666]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164920",
+          "insn_addr": "0x180164a62",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1934d6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164de0",
+          "insn_addr": "0x180164e38",
+          "insn": "mov rax, qword ptr [rip + 0x193101]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180164de0",
+          "insn_addr": "0x180164e83",
+          "insn": "mov rdx, qword ptr [rip + 0x1930b6]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165010",
+          "insn_addr": "0x180165036",
+          "insn": "cmp rax, qword ptr [rip + 0x192f03]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165010",
+          "insn_addr": "0x1801650da",
+          "insn": "cmovae rcx, qword ptr [rip + 0x192e5e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165010",
+          "insn_addr": "0x1801651a3",
+          "insn": "cmovae rcx, qword ptr [rip + 0x192d95]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x180165257",
+          "insn": "mov rax, qword ptr [rip + 0x192ce2]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x18016529c",
+          "insn": "mov rcx, qword ptr [rip + 0x192c9d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x1801654c9",
+          "insn": "mov rdx, qword ptr [rip + 0x192a70]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x1801654f8",
+          "insn": "mov rdx, qword ptr [rip + 0x192a41]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x180165594",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1929a4]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x1801655cc",
+          "insn": "cmp rdx, qword ptr [rip + 0x19296d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165210",
+          "insn_addr": "0x180165667",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1928d1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801657b2",
+          "insn_addr": "0x1801657f8",
+          "insn": "mov rcx, qword ptr [rip + 0x192741]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165949",
+          "insn": "cmp rcx, qword ptr [rip + 0x1925f0]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x1801659ce",
+          "insn": "cmp rax, qword ptr [rip + 0x19256b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165a10",
+          "insn": "mov rdx, qword ptr [rip + 0x192529]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165b33",
+          "insn": "cmp rax, qword ptr [rip + 0x192406]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165b80",
+          "insn": "mov rdx, qword ptr [rip + 0x1923b9]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165cc3",
+          "insn": "mov rdx, qword ptr [rip + 0x192276]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165d88",
+          "insn": "mov rdx, qword ptr [rip + 0x1921b1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165e4d",
+          "insn": "mov rdx, qword ptr [rip + 0x1920ec]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165f12",
+          "insn": "mov rdx, qword ptr [rip + 0x192027]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180165fd7",
+          "insn": "mov rdx, qword ptr [rip + 0x191f62]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x18016609c",
+          "insn": "cmp rax, qword ptr [rip + 0x191e9d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x1801660cf",
+          "insn": "mov rdx, qword ptr [rip + 0x191e6a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180165880",
+          "insn_addr": "0x180166194",
+          "insn": "mov rdx, qword ptr [rip + 0x191da5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180167fa0",
+          "insn_addr": "0x180167fb7",
+          "insn": "cmp rax, qword ptr [rip + 0x18ff82]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168050",
+          "insn_addr": "0x18016806a",
+          "insn": "mov rcx, qword ptr [rip + 0x18fecf]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168050",
+          "insn_addr": "0x1801680ef",
+          "insn": "cmovae rdx, qword ptr [rip + 0x18fe49]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168050",
+          "insn_addr": "0x18016816b",
+          "insn": "cmovae rdx, qword ptr [rip + 0x18fdcd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801681c0",
+          "insn_addr": "0x1801681d1",
+          "insn": "mov r8, qword ptr [rip + 0x18fd68]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168260",
+          "insn_addr": "0x18016826e",
+          "insn": "cmp rdx, qword ptr [rip + 0x18fccb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801682a0",
+          "insn_addr": "0x1801682ae",
+          "insn": "cmp rdx, qword ptr [rip + 0x18fc8b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801682e0",
+          "insn_addr": "0x1801682f6",
+          "insn": "cmp rax, qword ptr [rip + 0x18fc43]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168390",
+          "insn_addr": "0x1801683a6",
+          "insn": "cmp rax, qword ptr [rip + 0x18fb93]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168530",
+          "insn_addr": "0x18016853e",
+          "insn": "mov rdx, qword ptr [rip + 0x18f9fb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168780",
+          "insn_addr": "0x1801687ab",
+          "insn": "cmp rax, qword ptr [rip + 0x18f78e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168ab0",
+          "insn_addr": "0x180168ad7",
+          "insn": "cmp rcx, qword ptr [rip + 0x18f462]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168ab0",
+          "insn_addr": "0x180168b84",
+          "insn": "cmp rcx, qword ptr [rip + 0x18f3b5]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168c00",
+          "insn_addr": "0x180168c2e",
+          "insn": "cmp rcx, qword ptr [rip + 0x18f30b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168c00",
+          "insn_addr": "0x180168ce2",
+          "insn": "cmp rdx, qword ptr [rip + 0x18f257]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180168c00",
+          "insn_addr": "0x180168cf1",
+          "insn": "cmp r8, qword ptr [rip + 0x18f248]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801691e0",
+          "insn_addr": "0x180169228",
+          "insn": "mov rbp, qword ptr [rip + 0x18ed11]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x1801695bf",
+          "insn": "mov rcx, qword ptr [rip + 0x18e97a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x18016971e",
+          "insn": "cmp rax, qword ptr [rip + 0x18e81b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x18016978d",
+          "insn": "cmp rcx, qword ptr [rip + 0x18e7ac]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x1801697d7",
+          "insn": "cmp rax, qword ptr [rip + 0x18e762]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x18016983b",
+          "insn": "mov rdx, qword ptr [rip + 0x18e6fe]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x18016992b",
+          "insn": "cmp rax, qword ptr [rip + 0x18e60e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180169560",
+          "insn_addr": "0x180169a13",
+          "insn": "mov rdx, qword ptr [rip + 0x18e526]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016a0d0",
+          "insn_addr": "0x18016a0ed",
+          "insn": "cmovae rax, qword ptr [rip + 0x18de4b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016a410",
+          "insn_addr": "0x18016a45b",
+          "insn": "cmp rax, qword ptr [rip + 0x18dade]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016a410",
+          "insn_addr": "0x18016a4be",
+          "insn": "cmp rax, qword ptr [rip + 0x18da7b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016a660",
+          "insn_addr": "0x18016a69b",
+          "insn": "cmp rax, qword ptr [rip + 0x18d89e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x18016a660",
+          "insn_addr": "0x18016a910",
+          "insn": "cmp r14, qword ptr [rip + 0x18d629]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "CoreGui"
+          ]
+        },
+        {
+          "func_start": "0x18016b100",
+          "insn_addr": "0x18016b23c",
+          "insn": "cmovae rcx, qword ptr [rip + 0x18ccfc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "getscriptclosure: no bytecode"
+          ]
+        },
+        {
+          "func_start": "0x18016b100",
+          "insn_addr": "0x18016b30b",
+          "insn": "cmp rax, qword ptr [rip + 0x18cc2e]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "getscriptclosure: no bytecode"
+          ]
+        },
+        {
+          "func_start": "0x18016b410",
+          "insn_addr": "0x18016b510",
+          "insn": "cmp rax, qword ptr [rip + 0x18ca29]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "getscripthash: no bytecode"
+          ]
+        },
+        {
+          "func_start": "0x18016b690",
+          "insn_addr": "0x18016b911",
+          "insn": "cmp rax, qword ptr [rip + 0x18c628]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "ModuleScript",
+            "expected a ModuleScript"
+          ]
+        },
+        {
+          "func_start": "0x18016b690",
+          "insn_addr": "0x18016b9ac",
+          "insn": "cmp rcx, qword ptr [rip + 0x18c58d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "ModuleScript",
+            "expected a ModuleScript"
+          ]
+        },
+        {
+          "func_start": "0x18016b690",
+          "insn_addr": "0x18016ba7c",
+          "insn": "cmp rdx, qword ptr [rip + 0x18c4bd]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "ModuleScript",
+            "expected a ModuleScript"
+          ]
+        },
+        {
+          "func_start": "0x18016b690",
+          "insn_addr": "0x18016bb15",
+          "insn": "cmp rcx, qword ptr [rip + 0x18c424]",
+          "global_va": "0x1802f7f40",
+          "func_strings": [
+            "ModuleScript",
+            "expected a ModuleScript"
+          ]
+        },
+        {
+          "func_start": "0x18016c100",
+          "insn_addr": "0x18016c11a",
+          "insn": "cmp rax, qword ptr [rip + 0x18be1f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016c100",
+          "insn_addr": "0x18016c17e",
+          "insn": "cmovae rax, qword ptr [rip + 0x18bdba]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016c230",
+          "insn_addr": "0x18016c40e",
+          "insn": "cmp r15, qword ptr [rip + 0x18bb2b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d110",
+          "insn_addr": "0x18016d123",
+          "insn": "cmp rax, qword ptr [rip + 0x18ae16]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d170",
+          "insn_addr": "0x18016d1b5",
+          "insn": "mov rcx, qword ptr [rip + 0x18ad84]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d170",
+          "insn_addr": "0x18016d2a3",
+          "insn": "mov rax, qword ptr [rip + 0x18ac96]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d5b0",
+          "insn_addr": "0x18016d5d6",
+          "insn": "cmp rax, qword ptr [rip + 0x18a963]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801726e0",
+          "insn_addr": "0x180172722",
+          "insn": "cmovae rax, qword ptr [rip + 0x185816]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180172a00",
+          "insn_addr": "0x180172a86",
+          "insn": "mov rdx, qword ptr [rip + 0x1854b3]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180172a00",
+          "insn_addr": "0x180172cdb",
+          "insn": "cmovae rax, qword ptr [rip + 0x18525d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801757b0",
+          "insn_addr": "0x1801757dc",
+          "insn": "cmp rax, qword ptr [rip + 0x18275d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180175d73",
+          "insn_addr": "0x180175d78",
+          "insn": "cmp rax, qword ptr [rip + 0x1821c1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180176bc0",
+          "insn_addr": "0x180176bf8",
+          "insn": "cmovae rax, qword ptr [rip + 0x181340]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180176bc0",
+          "insn_addr": "0x180176c20",
+          "insn": "cmp rax, qword ptr [rip + 0x181319]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f430",
+          "insn_addr": "0x18019f492",
+          "insn": "cmp rax, qword ptr [rip + 0x158aa7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f430",
+          "insn_addr": "0x18019f537",
+          "insn": "cmp rax, qword ptr [rip + 0x158a02]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f430",
+          "insn_addr": "0x18019f5ec",
+          "insn": "cmp rax, qword ptr [rip + 0x15894d]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f430",
+          "insn_addr": "0x18019f61f",
+          "insn": "cmp rcx, qword ptr [rip + 0x15891a]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f6c0",
+          "insn_addr": "0x18019f6ea",
+          "insn": "cmp rax, qword ptr [rip + 0x15884f]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f7b0",
+          "insn_addr": "0x18019f7be",
+          "insn": "cmp rax, qword ptr [rip + 0x15877b]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18019f810",
+          "insn_addr": "0x18019f96e",
+          "insn": "cmp rax, qword ptr [rip + 0x1585cb]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a001a",
+          "insn_addr": "0x1801a00f9",
+          "insn": "cmp rcx, qword ptr [rip + 0x157e40]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a0200",
+          "insn_addr": "0x1801a0220",
+          "insn": "cmp rax, qword ptr [rip + 0x157d19]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a0200",
+          "insn_addr": "0x1801a0297",
+          "insn": "cmovae rcx, qword ptr [rip + 0x157ca1]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a03a0",
+          "insn_addr": "0x1801a03d2",
+          "insn": "cmp rax, qword ptr [rip + 0x157b67]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a03a0",
+          "insn_addr": "0x1801a04b2",
+          "insn": "mov rcx, qword ptr [rip + 0x157a87]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a05e0",
+          "insn_addr": "0x1801a0605",
+          "insn": "cmp rax, qword ptr [rip + 0x157934]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a05e0",
+          "insn_addr": "0x1801a067e",
+          "insn": "cmovae rcx, qword ptr [rip + 0x1578ba]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a1520",
+          "insn_addr": "0x1801a1533",
+          "insn": "cmp rax, qword ptr [rip + 0x156a06]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a1750",
+          "insn_addr": "0x1801a1782",
+          "insn": "cmp rax, qword ptr [rip + 0x1567b7]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x1801a1a3e",
+          "insn_addr": "0x1801a1a6d",
+          "insn": "cmp rax, qword ptr [rip + 0x1564cc]",
+          "global_va": "0x1802f7f40",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x744fdf0",
+      "globals": [
+        "0x1802f7fc0"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801a337a",
+          "insn_addr": "0x1801a3389",
+          "insn": "mov r14, qword ptr [rip + 0x154c30]",
+          "global_va": "0x1802f7fc0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x7533430",
+      "globals": [
+        "0x1802f7ff0"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801a325c",
+          "insn_addr": "0x1801a3303",
+          "insn": "cmp rcx, qword ptr [rip + 0x154ce6]",
+          "global_va": "0x1802f7ff0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x76a9b20",
+      "globals": [
+        "0x1802f7f50"
+      ],
+      "xref_count": 5,
+      "xrefs": [
+        {
+          "func_start": "0x180012bbe",
+          "insn_addr": "0x180012c3b",
+          "insn": "mov rcx, qword ptr [rip + 0x2e530e]",
+          "global_va": "0x1802f7f50",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f39f",
+          "insn": "mov r8, qword ptr [rip + 0x1e8baa]",
+          "global_va": "0x1802f7f50",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f461",
+          "insn": "mov r8, qword ptr [rip + 0x1e8ae8]",
+          "global_va": "0x1802f7f50",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f476",
+          "insn": "mov r8, qword ptr [rip + 0x1e8ad3]",
+          "global_va": "0x1802f7f50",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x180175480",
+          "insn_addr": "0x18017548a",
+          "insn": "mov rbx, qword ptr [rip + 0x182abf]",
+          "global_va": "0x1802f7f50",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x76acfa0",
+      "globals": [
+        "0x1802f7f58"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x1800f74c0",
+          "insn_addr": "0x1800f7620",
+          "insn": "mov rax, qword ptr [rip + 0x200931]",
+          "global_va": "0x1802f7f58",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18010e530",
+          "insn_addr": "0x18010f3b3",
+          "insn": "mov rax, qword ptr [rip + 0x1e8b9e]",
+          "global_va": "0x1802f7f58",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x8920778",
+      "globals": [
+        "0x1802f7f68"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801754e0",
+          "insn_addr": "0x180175545",
+          "insn": "mov rcx, qword ptr [rip + 0x182a1c]",
+          "global_va": "0x1802f7f68",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x8975cf8",
+      "globals": [
+        "0x1802f8038"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180176a50",
+          "insn_addr": "0x180176a93",
+          "insn": "mov rax, qword ptr [rip + 0x18159e]",
+          "global_va": "0x1802f8038",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x897eb28",
+      "globals": [
+        "0x1802f7fd0"
+      ],
+      "xref_count": 2,
+      "xrefs": [
+        {
+          "func_start": "0x18016d170",
+          "insn_addr": "0x18016d256",
+          "insn": "mov rax, qword ptr [rip + 0x18ad73]",
+          "global_va": "0x1802f7fd0",
+          "func_strings": []
+        },
+        {
+          "func_start": "0x18016d5b0",
+          "insn_addr": "0x18016d673",
+          "insn": "mov rcx, qword ptr [rip + 0x18a956]",
+          "global_va": "0x1802f7fd0",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x99c3990",
+      "globals": [
+        "0x1802f7f78",
+        "0x1802f80b8"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x1801705b0",
+          "insn_addr": "0x180170d4c",
+          "insn": "mov rax, qword ptr [rip + 0x187365]",
+          "global_va": "0x1802f80b8",
+          "func_strings": []
+        }
+      ]
+    },
+    {
+      "rva": "0x9aae938",
+      "globals": [
+        "0x1802f8048",
+        "0x1802f8138"
+      ],
+      "xref_count": 1,
+      "xrefs": [
+        {
+          "func_start": "0x180179980",
+          "insn_addr": "0x1801799b6",
+          "insn": "mov rsi, qword ptr [rip + 0x17e77b]",
+          "global_va": "0x1802f8138",
+          "func_strings": [
+            "WaitingHybridScriptsJob"
+          ]
+        }
+      ]
+    }
+  ],
+  "string_xrefs_count": 125,
+  "string_xrefs": [
+    {
+      "func_start": "0x180002ad0",
+      "insn_addr": "0x180002af4",
+      "insn": "lea rdx, [rip + 0x24238d]",
+      "str_va": "0x180244e88",
+      "string": "LuauExportValueSyntax"
+    },
+    {
+      "func_start": "0x180002ad0",
+      "insn_addr": "0x180002b24",
+      "insn": "lea rdx, [rip + 0x24235d]",
+      "str_va": "0x180244e88",
+      "string": "LuauExportValueSyntax"
+    },
+    {
+      "func_start": "0x180002bb0",
+      "insn_addr": "0x180002bd4",
+      "insn": "lea rdx, [rip + 0x24234d]",
+      "str_va": "0x180244f28",
+      "string": "LuauExperimentalIfLocalSyntax"
+    },
+    {
+      "func_start": "0x180002bb0",
+      "insn_addr": "0x180002c04",
+      "insn": "lea rdx, [rip + 0x24231d]",
+      "str_va": "0x180244f28",
+      "string": "LuauExperimentalIfLocalSyntax"
+    },
+    {
+      "func_start": "0x1800038d0",
+      "insn_addr": "0x1800038f4",
+      "insn": "lea rdx, [rip + 0x244405]",
+      "str_va": "0x180247d00",
+      "string": "LuauExportedTypesParticipateInScc"
+    },
+    {
+      "func_start": "0x1800038d0",
+      "insn_addr": "0x180003924",
+      "insn": "lea rdx, [rip + 0x2443d5]",
+      "str_va": "0x180247d00",
+      "string": "LuauExportedTypesParticipateInScc"
+    },
+    {
+      "func_start": "0x180003b60",
+      "insn_addr": "0x180003b84",
+      "insn": "lea rdx, [rip + 0x24719d]",
+      "str_va": "0x18024ad28",
+      "string": "LuauGcTraceUdata"
+    },
+    {
+      "func_start": "0x180003b60",
+      "insn_addr": "0x180003bb4",
+      "insn": "lea rdx, [rip + 0x24716d]",
+      "str_va": "0x18024ad28",
+      "string": "LuauGcTraceUdata"
+    },
+    {
+      "func_start": "0x180003c20",
+      "insn_addr": "0x180003c44",
+      "insn": "lea rdx, [rip + 0x24710d]",
+      "str_va": "0x18024ad58",
+      "string": "LuauRuntimeFeedback"
+    },
+    {
+      "func_start": "0x180003c20",
+      "insn_addr": "0x180003c74",
+      "insn": "lea rdx, [rip + 0x2470dd]",
+      "str_va": "0x18024ad58",
+      "string": "LuauRuntimeFeedback"
+    },
+    {
+      "func_start": "0x180004a80",
+      "insn_addr": "0x180004ccf",
+      "insn": "lea rdx, [rip + 0x227f62]",
+      "str_va": "0x18022cc38",
+      "string": "identity"
+    },
+    {
+      "func_start": "0x180015da0",
+      "insn_addr": "0x180015dcc",
+      "insn": "lea r8, [rip + 0x22a1f5]",
+      "str_va": "0x18023ffc8",
+      "string": "getgenv"
+    },
+    {
+      "func_start": "0x1800290c0",
+      "insn_addr": "0x180029146",
+      "insn": "lea rdx, [rip + 0x217a83]",
+      "str_va": "0x180240bd0",
+      "string": "CoreGui"
+    },
+    {
+      "func_start": "0x18002e750",
+      "insn_addr": "0x18002e7f2",
+      "insn": "lea rax, [rip + 0x212767]",
+      "str_va": "0x180240f60",
+      "string": "RunService"
+    },
+    {
+      "func_start": "0x180031360",
+      "insn_addr": "0x1800314a0",
+      "insn": "lea rdx, [rip + 0x20fba1]",
+      "str_va": "0x180241048",
+      "string": "local userFn = ... task.spawn(userFn, select(2, ...))"
+    },
+    {
+      "func_start": "0x180038450",
+      "insn_addr": "0x18003852b",
+      "insn": "lea rdx, [rip + 0x209096]",
+      "str_va": "0x1802415c8",
+      "string": "Reconstructing bytecode of a C Function is not possible."
+    },
+    {
+      "func_start": "0x180038850",
+      "insn_addr": "0x1800389f8",
+      "insn": "lea r8, [rip + 0x208da1]",
+      "str_va": "0x1802417a0",
+      "string": "hookmetamethod"
+    },
+    {
+      "func_start": "0x18006a920",
+      "insn_addr": "0x18006a9d9",
+      "insn": "lea rdx, [rip + 0x1d6580]",
+      "str_va": "0x180240f60",
+      "string": "RunService"
+    },
+    {
+      "func_start": "0x18006d1d0",
+      "insn_addr": "0x18006d1d3",
+      "insn": "lea rdx, [rip + 0x1d5586]",
+      "str_va": "0x180242760",
+      "string": "%s: ScriptContext is not open"
+    },
+    {
+      "func_start": "0x18006dac0",
+      "insn_addr": "0x18006dd01",
+      "insn": "lea rdx, [rip + 0x1d4a58]",
+      "str_va": "0x180242760",
+      "string": "%s: ScriptContext is not open"
+    },
+    {
+      "func_start": "0x180071350",
+      "insn_addr": "0x18007144d",
+      "insn": "lea r8, [rip + 0x1d1800]",
+      "str_va": "0x180242c54",
+      "string": "spawn"
+    },
+    {
+      "func_start": "0x1800ee390",
+      "insn_addr": "0x1800ee58a",
+      "insn": "lea rdx, [rip + 0x15bfaf]",
+      "str_va": "0x18024a540",
+      "string": "Luau"
+    },
+    {
+      "func_start": "0x18010e390",
+      "insn_addr": "0x18010e46a",
+      "insn": "lea rdx, [rip + 0x13d627]",
+      "str_va": "0x18024ba98",
+      "string": "%s: bytecode version mismatch (expected [%d..%d], got %d)"
+    },
+    {
+      "func_start": "0x18010e390",
+      "insn_addr": "0x18010e4da",
+      "insn": "lea rdx, [rip + 0x13d577]",
+      "str_va": "0x18024ba58",
+      "string": "%s: bytecode type version mismatch (expected [%d..%d], got %d)"
+    },
+    {
+      "func_start": "0x180112390",
+      "insn_addr": "0x1801123e4",
+      "insn": "lea rcx, [rip + 0x13974d]",
+      "str_va": "0x18024bb38",
+      "string": "RenderJob"
+    },
+    {
+      "func_start": "0x18015c510",
+      "insn_addr": "0x18015c704",
+      "insn": "lea rdx, [rip + 0x14e3b5]",
+      "str_va": "0x1802aaac0",
+      "string": "XInputGetCapabilities"
+    },
+    {
+      "func_start": "0x1801631df",
+      "insn_addr": "0x18016339b",
+      "insn": "lea rdx, [rip + 0xdd82e]",
+      "str_va": "0x180240bd0",
+      "string": "CoreGui"
+    },
+    {
+      "func_start": "0x18016a660",
+      "insn_addr": "0x18016a700",
+      "insn": "lea rax, [rip + 0xd64c9]",
+      "str_va": "0x180240bd0",
+      "string": "CoreGui"
+    },
+    {
+      "func_start": "0x18016aaa0",
+      "insn_addr": "0x18016ab87",
+      "insn": "lea rdx, [rip + 0xd5faa]",
+      "str_va": "0x180240b38",
+      "string": "LocalScript"
+    },
+    {
+      "func_start": "0x18016aaa0",
+      "insn_addr": "0x18016ae27",
+      "insn": "lea r8, [rip + 0x14036a]",
+      "str_va": "0x1802ab198",
+      "string": "expected a LocalScript, ModuleScript or Script"
+    },
+    {
+      "func_start": "0x18016aee0",
+      "insn_addr": "0x18016af92",
+      "insn": "lea rdx, [rip + 0x14028f]",
+      "str_va": "0x1802ab228",
+      "string": "getscriptbytecode: no bytecode"
+    },
+    {
+      "func_start": "0x18016afa0",
+      "insn_addr": "0x18016b0e1",
+      "insn": "lea rdx, [rip + 0x140100]",
+      "str_va": "0x1802ab1e8",
+      "string": "Bytecode was empty"
+    },
+    {
+      "func_start": "0x18016b100",
+      "insn_addr": "0x18016b3fe",
+      "insn": "lea rdx, [rip + 0x13fdfb]",
+      "str_va": "0x1802ab200",
+      "string": "getscriptclosure: no bytecode"
+    },
+    {
+      "func_start": "0x18016b410",
+      "insn_addr": "0x18016b58a",
+      "insn": "lea rdx, [rip + 0x13fcf7]",
+      "str_va": "0x1802ab288",
+      "string": "getscripthash: no bytecode"
+    },
+    {
+      "func_start": "0x18016b690",
+      "insn_addr": "0x18016b791",
+      "insn": "lea rdx, [rip + 0xd53b0]",
+      "str_va": "0x180240b48",
+      "string": "ModuleScript"
+    },
+    {
+      "func_start": "0x18016b690",
+      "insn_addr": "0x18016bbef",
+      "insn": "lea r8, [rip + 0x13f652]",
+      "str_va": "0x1802ab248",
+      "string": "expected a ModuleScript"
+    },
+    {
+      "func_start": "0x18016bca0",
+      "insn_addr": "0x18016bd8f",
+      "insn": "lea rdx, [rip + 0xd4da2]",
+      "str_va": "0x180240b38",
+      "string": "LocalScript"
+    },
+    {
+      "func_start": "0x18016bca0",
+      "insn_addr": "0x18016bdae",
+      "insn": "lea rdx, [rip + 0xd4d93]",
+      "str_va": "0x180240b48",
+      "string": "ModuleScript"
+    },
+    {
+      "func_start": "0x18016bca0",
+      "insn_addr": "0x18016bffd",
+      "insn": "lea r8, [rip + 0x13f194]",
+      "str_va": "0x1802ab198",
+      "string": "expected a LocalScript, ModuleScript or Script"
+    },
+    {
+      "func_start": "0x18016c6b0",
+      "insn_addr": "0x18016c7b6",
+      "insn": "lea r8, [rip + 0x13eb53]",
+      "str_va": "0x1802ab310",
+      "string": "getscriptbytecode"
+    },
+    {
+      "func_start": "0x18016daa0",
+      "insn_addr": "0x18016dace",
+      "insn": "lea r8, [rip + 0x13d9eb]",
+      "str_va": "0x1802ab4c0",
+      "string": "getidentity"
+    },
+    {
+      "func_start": "0x18016daa0",
+      "insn_addr": "0x18016db3a",
+      "insn": "lea r8, [rip + 0x13d957]",
+      "str_va": "0x1802ab498",
+      "string": "getthreadidentity"
+    },
+    {
+      "func_start": "0x18016daa0",
+      "insn_addr": "0x18016db70",
+      "insn": "lea r8, [rip + 0x13d939]",
+      "str_va": "0x1802ab4b0",
+      "string": "setidentity"
+    },
+    {
+      "func_start": "0x18016daa0",
+      "insn_addr": "0x18016dbdc",
+      "insn": "lea r8, [rip + 0x13d93d]",
+      "str_va": "0x1802ab520",
+      "string": "setthreadidentity"
+    },
+    {
+      "func_start": "0x1801721c0",
+      "insn_addr": "0x18017221f",
+      "insn": "lea rdx, [rip + 0x1395e2]",
+      "str_va": "0x1802ab808",
+      "string": "\\\\.\\pipe\\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_"
+    },
+    {
+      "func_start": "0x180175fe0",
+      "insn_addr": "0x180176107",
+      "insn": "lea rdx, [rip + 0x135d02]",
+      "str_va": "0x1802abe10",
+      "string": "ScriptContext"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x18017708a",
+      "insn": "lea r8, [rip + 0xd4aa7]",
+      "str_va": "0x18024bb38",
+      "string": "RenderJob"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x1801770b0",
+      "insn": "lea r8, [rip + 0x134da1]",
+      "str_va": "0x1802abe58",
+      "string": "Renderjob"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x18017717c",
+      "insn": "lea r8, [rip + 0x134cf5]",
+      "str_va": "0x1802abe78",
+      "string": "PreRenderJob"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x1801771a2",
+      "insn": "lea r8, [rip + 0x134cbf]",
+      "str_va": "0x1802abe68",
+      "string": "Prerenderjob"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x1801772c6",
+      "insn": "lea r8, [rip + 0x134bab]",
+      "str_va": "0x1802abe78",
+      "string": "PreRenderJob"
+    },
+    {
+      "func_start": "0x180176f80",
+      "insn_addr": "0x1801772f0",
+      "insn": "lea r8, [rip + 0x134b71]",
+      "str_va": "0x1802abe68",
+      "string": "Prerenderjob"
+    },
+    {
+      "func_start": "0x180179980",
+      "insn_addr": "0x180179a09",
+      "insn": "lea rax, [rip + 0x132508]",
+      "str_va": "0x1802abf18",
+      "string": "WaitingHybridScriptsJob"
+    },
+    {
+      "func_start": "0x180179ba0",
+      "insn_addr": "0x180179d00",
+      "insn": "lea rdx, [rip + 0x1321f9]",
+      "str_va": "0x1802abf00",
+      "string": "TaskScheduler shutdown"
+    },
+    {
+      "func_start": "0x180179ed0",
+      "insn_addr": "0x18017a189",
+      "insn": "lea rdx, [rip + 0x131da0]",
+      "str_va": "0x1802abf30",
+      "string": "TaskScheduler not initialized"
+    },
+    {
+      "func_start": "0x18017bed0",
+      "insn_addr": "0x18017bfb8",
+      "insn": "lea rax, [rip + 0xc4fa1]",
+      "str_va": "0x180240f60",
+      "string": "RunService"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183dcb",
+      "insn": "lea rdx, [rip + 0x12839e]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183dfb",
+      "insn": "lea rdx, [rip + 0x12831e]",
+      "str_va": "0x1802ac120",
+      "string": "unsupported bytecode version "
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183e29",
+      "insn": "lea rdx, [rip + 0x128340]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183e4a",
+      "insn": "lea rdx, [rip + 0x1282ef]",
+      "str_va": "0x1802ac140",
+      "string": "bytecode blob is an error message, not a chunk"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183e6b",
+      "insn": "lea rdx, [rip + 0x1282fe]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183e8c",
+      "insn": "lea rdx, [rip + 0x1282dd]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183ead",
+      "insn": "lea rdx, [rip + 0x1282bc]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183eef",
+      "insn": "lea rdx, [rip + 0x12827a]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183f10",
+      "insn": "lea rdx, [rip + 0x128259]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183f52",
+      "insn": "lea rdx, [rip + 0x128217]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183f94",
+      "insn": "lea rdx, [rip + 0x1281d5]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183fb5",
+      "insn": "lea rdx, [rip + 0x1281b4]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180183ff7",
+      "insn": "lea rdx, [rip + 0x128172]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184018",
+      "insn": "lea rdx, [rip + 0x128151]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184039",
+      "insn": "lea rdx, [rip + 0x128130]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018405a",
+      "insn": "lea rdx, [rip + 0x12810f]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018407b",
+      "insn": "lea rdx, [rip + 0x1280ee]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801840bd",
+      "insn": "lea rdx, [rip + 0x1280ac]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801840de",
+      "insn": "lea rdx, [rip + 0x12808b]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184120",
+      "insn": "lea rdx, [rip + 0x128049]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184162",
+      "insn": "lea rdx, [rip + 0x128007]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184183",
+      "insn": "lea rdx, [rip + 0x127fe6]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801841c5",
+      "insn": "lea rdx, [rip + 0x127fa4]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184207",
+      "insn": "lea rdx, [rip + 0x127f62]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184249",
+      "insn": "lea rdx, [rip + 0x127f20]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018426a",
+      "insn": "lea rdx, [rip + 0x127eff]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018428b",
+      "insn": "lea rdx, [rip + 0x127ede]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801842cd",
+      "insn": "lea rdx, [rip + 0x127e9c]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801842ee",
+      "insn": "lea rdx, [rip + 0x127e7b]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184330",
+      "insn": "lea rdx, [rip + 0x127e39]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184372",
+      "insn": "lea rdx, [rip + 0x127df7]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801843b4",
+      "insn": "lea rdx, [rip + 0x127db5]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801843f6",
+      "insn": "lea rdx, [rip + 0x127d73]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018448b",
+      "insn": "lea rdx, [rip + 0x127cde]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801844cd",
+      "insn": "lea rdx, [rip + 0x127c9c]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801844ee",
+      "insn": "lea rdx, [rip + 0x127c7b]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184515",
+      "insn": "lea rdx, [rip + 0x127c54]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184536",
+      "insn": "lea rdx, [rip + 0x127c33]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184557",
+      "insn": "lea rdx, [rip + 0x127c12]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184599",
+      "insn": "lea rdx, [rip + 0x127bd0]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801845db",
+      "insn": "lea rdx, [rip + 0x127b8e]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018461d",
+      "insn": "lea rdx, [rip + 0x127b4c]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018465f",
+      "insn": "lea rdx, [rip + 0x127b0a]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801846a1",
+      "insn": "lea rdx, [rip + 0x127ac8]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801846e3",
+      "insn": "lea rdx, [rip + 0x127a86]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184725",
+      "insn": "lea rdx, [rip + 0x127a44]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184746",
+      "insn": "lea rdx, [rip + 0x127a23]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184788",
+      "insn": "lea rdx, [rip + 0x1279e1]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801847ca",
+      "insn": "lea rdx, [rip + 0x12799f]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801847eb",
+      "insn": "lea rdx, [rip + 0x12797e]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x18018485f",
+      "insn": "lea rdx, [rip + 0x12790a]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184880",
+      "insn": "lea rdx, [rip + 0x1278e9]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801848c2",
+      "insn": "lea rdx, [rip + 0x1278a7]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184904",
+      "insn": "lea rdx, [rip + 0x127865]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184946",
+      "insn": "lea rdx, [rip + 0x127823]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184988",
+      "insn": "lea rdx, [rip + 0x1277e1]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801849ca",
+      "insn": "lea rdx, [rip + 0x12779f]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x1801849eb",
+      "insn": "lea rdx, [rip + 0x12777e]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184a0c",
+      "insn": "lea rdx, [rip + 0x12775d]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184a2d",
+      "insn": "lea rdx, [rip + 0x12773c]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184a4e",
+      "insn": "lea rdx, [rip + 0x12771b]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184ab1",
+      "insn": "lea rdx, [rip + 0x1276b8]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180182810",
+      "insn_addr": "0x180184af3",
+      "insn": "lea rdx, [rip + 0x127676]",
+      "str_va": "0x1802ac170",
+      "string": "unexpected end of bytecode"
+    },
+    {
+      "func_start": "0x180187810",
+      "insn_addr": "0x1801887a3",
+      "insn": "lea rcx, [rip + 0x123ade]",
+      "str_va": "0x1802ac288",
+      "string": "LUAUDEC_DIAG"
+    },
+    {
+      "func_start": "0x1801982e0",
+      "insn_addr": "0x1801983c6",
+      "insn": "lea rdx, [rip + 0x9486b]",
+      "str_va": "0x18022cc38",
+      "string": "identity"
+    },
+    {
+      "func_start": "0x1801982e0",
+      "insn_addr": "0x180198670",
+      "insn": "lea rdx, [rip + 0x113d81]",
+      "str_va": "0x1802ac3f8",
+      "string": "-- no bytecode supplied"
+    },
+    {
+      "func_start": "0x18019d680",
+      "insn_addr": "0x18019d6d4",
+      "insn": "lea rdx, [rip + 0x8f55d]",
+      "str_va": "0x18022cc38",
+      "string": "identity"
+    },
+    {
+      "func_start": "0x18019d680",
+      "insn_addr": "0x18019d7b2",
+      "insn": "lea rdx, [rip + 0x8f47f]",
+      "str_va": "0x18022cc38",
+      "string": "identity"
+    },
+    {
+      "func_start": "0x18019d8b0",
+      "insn_addr": "0x18019d91f",
+      "insn": "lea rdx, [rip + 0x8f312]",
+      "str_va": "0x18022cc38",
+      "string": "identity"
+    }
+  ]
+}

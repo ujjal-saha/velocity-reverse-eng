@@ -1,0 +1,1330 @@
+{
+  "target": "D:\\challange\\Velocity\\Bin\\erto3e4rortoergn.exe",
+  "live_image_base": "0x140000000",
+  "unpacked_detected": true,
+  "exit_code": 1,
+  "terminated_by_timeout": true,
+  "decoy_pid": 23388,
+  "decoy_still_alive_at_end": false,
+  "stdout": "",
+  "stderr": "",
+  "child_processes": [
+    {
+      "t_ms": 0.0,
+      "pid": 19324,
+      "name": "conhost.exe",
+      "cmdline": [
+        "\\??\\C:\\Windows\\system32\\conhost.exe",
+        "0x4"
+      ]
+    }
+  ],
+  "network_connections": [],
+  "file_diffs": {
+    "Velocity_Bin": {
+      "added": [],
+      "removed": [],
+      "modified": []
+    },
+    "TEMP": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "D:\\remotion-tmp\\297d9bf6-5890-4b9d-a7f4-09944be1fdbb.tmp"
+      ]
+    },
+    "APPDATA": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "C:\\Users\\ujjal\\AppData\\Roaming\\Antigravity\\logs\\language_server.log"
+      ]
+    }
+  },
+  "run_key_diffs": {
+    "added": {},
+    "removed": {},
+    "modified": {}
+  },
+  "dumped_snapshots": {
+    "erto_early": 269,
+    "erto_unpacked": 548,
+    "erto_late": 527,
+    "erto_final": 527
+  },
+  "decoy_new_regions_dumped": [],
+  "target_and_private_ram_strings_count": 12034,
+  "new_ram_strings_count": 273135,
+  "disasm_regions": [
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140001000_40000_IMAGE_RX.bin",
+      "va": "0x0000000140001000",
+      "size": 262144,
+      "type": "IMAGE",
+      "protect": "RX",
+      "disasm_insn_count": 72231,
+      "first_5_insns": [
+        "0x140001000: lea rcx, [rip + 0x3fbb9]",
+        "0x140001007: jmp 0x14001f410",
+        "0x14000100c: int3 ",
+        "0x14000100d: int3 ",
+        "0x14000100e: int3 "
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140370000_d000_IMAGE_RWX.bin",
+      "va": "0x0000000140370000",
+      "size": 53248,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 5,
+      "first_5_insns": [
+        "0x140370000: dec al",
+        "0x140370002: cmp bl, byte ptr [rax + 0x2ff86756]",
+        "0x140370008: add bh, bh",
+        "0x14037000a: enter 0x21c7, -0x69",
+        "0x14037000e: sbb dword ptr [rax + 0x53], esp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014037d000_5000_IMAGE_XWC.bin",
+      "va": "0x000000014037d000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14037d002: add rbx, 4",
+        "0x14037d009: sub r15, 0x97",
+        "0x14037d010: movzx rbx, word ptr [rbx]",
+        "0x14037d014: and r12, 0x2b",
+        "0x14037d01b: add rbx, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140382000_8000_IMAGE_RWX.bin",
+      "va": "0x0000000140382000",
+      "size": 32768,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140382000: clc ",
+        "0x140382001: sub r12, r8",
+        "0x140382004: mov qword ptr [rcx], rdi",
+        "0x140382007: cmp bl, 1",
+        "0x14038200a: jne 0x140382027"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014038a000_1000_IMAGE_XWC.bin",
+      "va": "0x000000014038a000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14038a001: or r14, rax",
+        "0x14038a004: mov r10, rbp",
+        "0x14038a007: sub r8, 0x2b",
+        "0x14038a00e: mov rsi, 0",
+        "0x14038a015: add r10, 0x1a9"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014038b000_1000_IMAGE_RWX.bin",
+      "va": "0x000000014038b000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14038b000: xor eax, 0x78",
+        "0x14038b006: or r11, 0x66",
+        "0x14038b00d: mov r11, r13",
+        "0x14038b010: add r8, 0xc5",
+        "0x14038b017: add r11, 0x28"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014038c000_2000_IMAGE_XWC.bin",
+      "va": "0x000000014038c000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14038c002: add rsi, rdx",
+        "0x14038c005: mov r14, qword ptr [r13]",
+        "0x14038c009: xor rsi, r15",
+        "0x14038c00c: mov r11, rbp",
+        "0x14038c00f: add r11, 0x68"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014038e000_6000_IMAGE_RWX.bin",
+      "va": "0x000000014038e000",
+      "size": 24576,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14038e002: mov rax, 0",
+        "0x14038e009: xor rax, 0xc5",
+        "0x14038e00f: add r8, rdi",
+        "0x14038e012: and r11, rdi",
+        "0x14038e015: xor r11, r10"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140397000_5000_IMAGE_XWC.bin",
+      "va": "0x0000000140397000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140397002: sub r12, 0x78",
+        "0x140397009: add r12, 0x3b",
+        "0x140397010: add r11, 0x1e3",
+        "0x140397017: or rsi, r10",
+        "0x14039701a: add rdi, qword ptr [r11]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014039c000_1000_IMAGE_RWX.bin",
+      "va": "0x000000014039c000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14039c000: rol dword ptr [rax], 4",
+        "0x14039c003: add byte ptr [rax], al",
+        "0x14039c005: and r15, 0x43",
+        "0x14039c00c: mov r8, rcx",
+        "0x14039c00f: and r8, rax"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014039d000_1000_IMAGE_XWC.bin",
+      "va": "0x000000014039d000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14039d000: add r8, 0xfe",
+        "0x14039d007: mov rbx, qword ptr [rax]",
+        "0x14039d00a: sub r15, 0x78",
+        "0x14039d011: sub r8, 0x90",
+        "0x14039d018: add r8, 0x43"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014039e000_9000_IMAGE_RWX.bin",
+      "va": "0x000000014039e000",
+      "size": 36864,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14039e001: add al, byte ptr [rax]",
+        "0x14039e003: add byte ptr [rcx + 0x31], cl",
+        "0x14039e006: int3 ",
+        "0x14039e007: and r15, rdi",
+        "0x14039e00a: add rdi, 0"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403a7000_5000_IMAGE_XWC.bin",
+      "va": "0x00000001403a7000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403a7000: fimul dword ptr [rcx - 0x7f]",
+        "0x1403a7003: add al, 0",
+        "0x1403a7006: add byte ptr [rax], al",
+        "0x1403a7008: sub r15, 0xf1",
+        "0x1403a700f: mov rsi, qword ptr [rdx]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403be000_3000_IMAGE_XWC.bin",
+      "va": "0x00000001403be000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403be001: and r12, 0x62",
+        "0x1403be008: add r13, 4",
+        "0x1403be00f: add r8, 0xf0",
+        "0x1403be016: mov bx, word ptr [r13]",
+        "0x1403be01b: and r10, 0x60"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403c2000_3000_IMAGE_XWC.bin",
+      "va": "0x00000001403c2000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 1,
+      "first_5_insns": [
+        "0x1403c2000: cmp ebp, dword ptr [rcx]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403c8000_5000_IMAGE_XWC.bin",
+      "va": "0x00000001403c8000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403c8000: cmp r9b, 3",
+        "0x1403c8004: jne 0x1403c8053",
+        "0x1403c800a: add rbx, r9",
+        "0x1403c800d: add rbx, r8",
+        "0x1403c8010: add rbx, 0xe"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403cd000_3000_IMAGE_RWX.bin",
+      "va": "0x00000001403cd000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403cd000: mov edi, ebp",
+        "0x1403cd002: or r9, r9",
+        "0x1403cd005: sub rbx, 0x66",
+        "0x1403cd00c: add r15, 0x1eb",
+        "0x1403cd013: add r9, 0xc1"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403d0000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001403d0000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403d0000: insd dword ptr [rdi], dx",
+        "0x1403d0001: add byte ptr [rsi + 0x41], ah",
+        "0x1403d0004: xor ebp, 0xf4d2abc",
+        "0x1403d000a: mov bh, 0xed",
+        "0x1403d000c: add r13, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403d1000_3000_IMAGE_RWX.bin",
+      "va": "0x00000001403d1000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403d1001: add al, 0",
+        "0x1403d1003: add byte ptr [rcx - 0x78], al",
+        "0x1403d1006: and rcx, r14",
+        "0x1403d100a: add rbx, 0xe0",
+        "0x1403d1011: sub rcx, rax"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403d4000_1a000_IMAGE_XWC.bin",
+      "va": "0x00000001403d4000",
+      "size": 106496,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403d4003: xor rdi, rdx",
+        "0x1403d4006: mov rcx, rbp",
+        "0x1403d4009: and r8, 0x43",
+        "0x1403d4010: and r8, 4",
+        "0x1403d4017: xor rdx, 0xe0"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403ee000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001403ee000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1403ee003: and rdx, rdx",
+        "0x1403ee006: mov r12, rbp",
+        "0x1403ee009: add rdx, 0x43",
+        "0x1403ee010: add r12, 0",
+        "0x1403ee017: add rdx, 0x62"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001403ef000_25000_IMAGE_XWC.bin",
+      "va": "0x00000001403ef000",
+      "size": 151552,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 1,
+      "first_5_insns": [
+        "0x1403ef000: test byte ptr [rcx - 0x80], 0xe7"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014041f000_1000_IMAGE_RWX.bin",
+      "va": "0x000000014041f000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14041f002: mov r15, rbp",
+        "0x14041f005: add r15, 0x1e3",
+        "0x14041f00c: sub rdi, qword ptr [r15]",
+        "0x14041f00f: mov r15, rbp",
+        "0x14041f012: add r15, 0x151"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140420000_1000_IMAGE_XWC.bin",
+      "va": "0x0000000140420000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140420000: add esp, 0x90",
+        "0x140420006: mov r8d, dword ptr [rdi]",
+        "0x140420009: xor rcx, 0x7fffffff",
+        "0x140420010: sub rcx, rcx",
+        "0x140420013: sub r12, rcx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140421000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140421000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 1,
+      "first_5_insns": [
+        "0x140421000: jae 0x140421001"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140422000_45000_IMAGE_XWC.bin",
+      "va": "0x0000000140422000",
+      "size": 282624,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140422000: mov r12b, r11b",
+        "0x140422003: and r11b, 0xf0",
+        "0x140422007: add r13, rdi",
+        "0x14042200a: xor r13, rax",
+        "0x14042200d: or r13, 0x400"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140467000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140467000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 11,
+      "first_5_insns": [
+        "0x140467000: push rsp",
+        "0x140467001: xor dword ptr [rbp + rdi - 0x78724629], edx",
+        "0x140467008: mov ebx, 0x20976054",
+        "0x14046700d: je 0x140466fca",
+        "0x14046700f: mov edi, 0xccc64128"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140468000_14000_IMAGE_XWC.bin",
+      "va": "0x0000000140468000",
+      "size": 81920,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140468000: add r15, 0x1ad",
+        "0x140468007: sub r11, 0x31",
+        "0x14046800e: mov r9b, byte ptr [r15]",
+        "0x140468011: and rbx, r9",
+        "0x140468014: xor rbx, rbx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014047c000_6000_IMAGE_RWX.bin",
+      "va": "0x000000014047c000",
+      "size": 24576,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14047c000: add rdi, 0x171",
+        "0x14047c007: mov r14b, byte ptr [rdi]",
+        "0x14047c00a: xor rdx, 0x2b",
+        "0x14047c011: xor rdx, 4",
+        "0x14047c018: and rdx, rbx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140482000_20000_IMAGE_XWC.bin",
+      "va": "0x0000000140482000",
+      "size": 131072,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140482000: mov r15, 0x400",
+        "0x140482007: and rbx, 0x30",
+        "0x14048200e: mov byte ptr [rax], cl",
+        "0x140482010: mov rax, 0x200",
+        "0x140482017: sub rax, 0x31"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404a2000_5000_IMAGE_RWX.bin",
+      "va": "0x00000001404a2000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404a2000: mov cl, byte ptr [rdx]",
+        "0x1404a2002: cmp cl, 0",
+        "0x1404a2005: je 0x1404a2034",
+        "0x1404a200b: mov rdx, rbp",
+        "0x1404a200e: add rdx, 0x1bf"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404a7000_13000_IMAGE_XWC.bin",
+      "va": "0x00000001404a7000",
+      "size": 77824,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404a7000: mov r13, rbp",
+        "0x1404a7003: mov rdx, 0x400",
+        "0x1404a700a: and rbx, 0x3b",
+        "0x1404a7011: add r13, 0x188",
+        "0x1404a7018: and rdx, r13"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404ba000_4000_IMAGE_RWX.bin",
+      "va": "0x00000001404ba000",
+      "size": 16384,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404ba000: add eax, 0x7fffffff",
+        "0x1404ba006: add r10, 0",
+        "0x1404ba00d: or r8, 0xfe",
+        "0x1404ba014: xor r14, 0xf1",
+        "0x1404ba01b: sub r9, qword ptr [r10]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404be000_2000_IMAGE_XWC.bin",
+      "va": "0x00000001404be000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404be001: mov rbx, rbp",
+        "0x1404be004: and rsi, rbx",
+        "0x1404be007: or rsi, rcx",
+        "0x1404be00a: add rdx, 0x65",
+        "0x1404be011: add rbx, 0"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404c0000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001404c0000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404c0000: and al, 8",
+        "0x1404c0002: jmp 0x1404bff4d",
+        "0x1404c0007: push qword ptr [rsp]",
+        "0x1404c000a: push qword ptr [rsp]",
+        "0x1404c000d: mov r8, qword ptr [rsp]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404c1000_c000_IMAGE_XWC.bin",
+      "va": "0x00000001404c1000",
+      "size": 49152,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404c1000: and r13, 0xffff",
+        "0x1404c1007: shl r13, 3",
+        "0x1404c100b: add rcx, r13",
+        "0x1404c100e: mov r13, qword ptr [rcx]",
+        "0x1404c1011: mov rdi, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404cd000_2000_IMAGE_RWX.bin",
+      "va": "0x00000001404cd000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404cd5fd: mov r12, rbp",
+        "0x1404cd600: add r12, 0x137",
+        "0x1404cd607: mov r12, qword ptr [r12]",
+        "0x1404cd60b: add r12, 6",
+        "0x1404cd612: movzx r10, word ptr [r12]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404cf000_2000_IMAGE_XWC.bin",
+      "va": "0x00000001404cf000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404cf000: loop 0x1404cf002",
+        "0x1404cf002: or byte ptr [rax], al",
+        "0x1404cf004: add byte ptr [rcx - 0x77], cl",
+        "0x1404cf007: jmp 0x1a1387155",
+        "0x1404cf00c: add byte ptr [rax], al"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404d1000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001404d1000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404d1000: mov esp, 0xeb894935",
+        "0x1404d1005: or r15, 0x66",
+        "0x1404d100c: xor r15, r11",
+        "0x1404d100f: xor r9, 0x90",
+        "0x1404d1016: add r11, 0x174"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404d2000_a000_IMAGE_XWC.bin",
+      "va": "0x00000001404d2000",
+      "size": 40960,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404d2000: mov eax, ebp",
+        "0x1404d2002: xor r14, rcx",
+        "0x1404d2005: add r8, 0x68",
+        "0x1404d200c: mov r8, qword ptr [r8]",
+        "0x1404d200f: or rsi, r15"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404dc000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001404dc000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 24,
+      "first_5_insns": [
+        "0x1404dc9c9: lea rsi, [rbp + 0x30e99]",
+        "0x1404dc9d0: jmp 0x1407385fe",
+        "0x1404dc9d5: lea rsi, [rbp + 0x31fce]",
+        "0x1404dc9dc: jmp 0x14066e0ef",
+        "0x1404dc9e1: push qword ptr [rsp]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404dd000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001404dd000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 8,
+      "first_5_insns": [
+        "0x1404dd000: and al, 0xb8",
+        "0x1404dd002: in eax, dx",
+        "0x1404dd003: mov ecx, 0x5c8e75bf",
+        "0x1404dd009: pop r15",
+        "0x1404dd00b: adc byte ptr [r11], cl"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404de000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001404de000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404de000: ror dword ptr [rax + rax], 0",
+        "0x1404de004: add byte ptr [rdx + 0xfa8011], cl",
+        "0x1404de00a: je 0x1404de034",
+        "0x1404de010: mov rcx, rbp",
+        "0x1404de013: add rcx, 0x137"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404df000_1e000_IMAGE_XWC.bin",
+      "va": "0x00000001404df000",
+      "size": 122880,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404df001: mov r11, rbp",
+        "0x1404df004: xor rax, 0x97",
+        "0x1404df00a: add r15, 0x53",
+        "0x1404df011: add r15, 0x400",
+        "0x1404df018: xor rax, r15"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404fd000_2000_IMAGE_RWX.bin",
+      "va": "0x00000001404fd000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404fd002: xor r9, 0xf",
+        "0x1404fd009: mov rax, rbp",
+        "0x1404fd00c: xor r9, 0x800",
+        "0x1404fd013: and r9, rax",
+        "0x1404fd016: add r9, r8"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001404ff000_15000_IMAGE_XWC.bin",
+      "va": "0x00000001404ff000",
+      "size": 86016,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1404ff002: mov rbx, rbp",
+        "0x1404ff005: add rbx, 0x68",
+        "0x1404ff00c: mov rbx, qword ptr [rbx]",
+        "0x1404ff00f: add rbx, 4",
+        "0x1404ff016: mov si, word ptr [rbx]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140514000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140514000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140514002: cmp r9b, 1",
+        "0x140514006: jne 0x140514026",
+        "0x14051400c: mov r15, 0x400",
+        "0x140514013: add r15, 0x30",
+        "0x14051401a: popfq "
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140515000_10000_IMAGE_XWC.bin",
+      "va": "0x0000000140515000",
+      "size": 65536,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140515000: hlt ",
+        "0x140515001: xor r10, r8",
+        "0x140515005: sub r10, r10",
+        "0x140515008: xor r10, 0xe",
+        "0x14051500f: or r14, r14"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140526000_36000_IMAGE_XWC.bin",
+      "va": "0x0000000140526000",
+      "size": 221184,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140526000: ret 0x17a",
+        "0x140526003: add byte ptr [rax], al",
+        "0x140526005: movzx rdx, word ptr [rdx]",
+        "0x140526009: add dx, 0xe887",
+        "0x14052600e: add rbx, 0x19"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014055c000_4000_IMAGE_RWX.bin",
+      "va": "0x000000014055c000",
+      "size": 16384,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 100,
+      "first_5_insns": [
+        "0x14055cbbf: mov r15, rbp",
+        "0x14055cbc2: add r15, 0x137",
+        "0x14055cbc9: mov r15, qword ptr [r15]",
+        "0x14055cbcc: add r15, 0",
+        "0x14055cbd3: movzx r13, word ptr [r15]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140573000_d000_IMAGE_XWC.bin",
+      "va": "0x0000000140573000",
+      "size": 53248,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140573002: xor rax, 0xac",
+        "0x140573008: or r9, r13",
+        "0x14057300b: xor r9, 0x80",
+        "0x140573012: add r14, r14",
+        "0x140573015: add r14, 0xf1"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140580000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140580000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140580000: sti ",
+        "0x140580001: add byte ptr [rax], al",
+        "0x140580003: add byte ptr [rax - 0x7f], cl",
+        "0x140580006: jmp 0x140580051",
+        "0x140580008: add byte ptr [rax], al"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140598000_2000_IMAGE_RWX.bin",
+      "va": "0x0000000140598000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140598484: mov r13, rbp",
+        "0x140598487: add r13, 0x137",
+        "0x14059848e: mov r13, qword ptr [r13]",
+        "0x140598492: add r13, 8",
+        "0x140598499: movzx r10, word ptr [r13]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014059a000_14000_IMAGE_XWC.bin",
+      "va": "0x000000014059a000",
+      "size": 81920,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14059a000: in al, dx",
+        "0x14059a001: lock add byte ptr [rax], al",
+        "0x14059a004: add byte ptr [rax - 0x7f], cl",
+        "0x14059a007: mov dword ptr [rax], 0x48000000",
+        "0x14059a00d: add ecx, 0x80000000"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405ae000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001405ae000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 11,
+      "first_5_insns": [
+        "0x1405ae000: mov dword ptr [rcx + rax - 0x65], ebp",
+        "0x1405ae004: popfq ",
+        "0x1405ae005: adc ebx, eax",
+        "0x1405ae007: std ",
+        "0x1405ae008: push 0x3a6184f"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405af000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405af000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405af000: add ebx, dword ptr [rsi]",
+        "0x1405af002: mov rsi, rbp",
+        "0x1405af005: add rsi, 0x105",
+        "0x1405af00c: xor dword ptr [rsi], ebx",
+        "0x1405af00e: and rbx, 0xffff"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405b0000_5000_IMAGE_RWX.bin",
+      "va": "0x00000001405b0000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 6,
+      "first_5_insns": [
+        "0x1405b0000: jmp 0x1409ecf8c",
+        "0x1405b0005: jmp 0x1409aabc7",
+        "0x1405b000a: xchg ecx, eax",
+        "0x1405b000b: mov ecx, 0xea82cb6f",
+        "0x1405b0010: scasd eax, dword ptr [rdi]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405b5000_4000_IMAGE_XWC.bin",
+      "va": "0x00000001405b5000",
+      "size": 16384,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405b5000: jmp 0x1405b504b",
+        "0x1405b5002: add ebx, 0x105",
+        "0x1405b5008: and dword ptr [r11], edi",
+        "0x1405b500b: mov rdx, rbp",
+        "0x1405b500e: add rdx, 0x10f"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405b9000_2000_IMAGE_RWX.bin",
+      "va": "0x00000001405b9000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405b9000: mov edi, ebp",
+        "0x1405b9002: add r11, 0x137",
+        "0x1405b9009: add r15, 0x62",
+        "0x1405b9010: mov r15, qword ptr [r15]",
+        "0x1405b9013: mov r11, qword ptr [r11]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405bb000_c000_IMAGE_XWC.bin",
+      "va": "0x00000001405bb000",
+      "size": 49152,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405bb002: mov rax, 0x400",
+        "0x1405bb009: sub rax, 0x65",
+        "0x1405bb00f: mov rcx, rbp",
+        "0x1405bb012: sub rax, 0x97",
+        "0x1405bb018: and r11, 0x30"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405c7000_7000_IMAGE_RWX.bin",
+      "va": "0x00000001405c7000",
+      "size": 28672,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405c7000: mov rbx, rbp",
+        "0x1405c7003: add rbx, 0x10f",
+        "0x1405c700a: mov r10, rbp",
+        "0x1405c700d: add r10, 0x105",
+        "0x1405c7014: mov r11, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405ce000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405ce000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 84,
+      "first_5_insns": [
+        "0x1405ce000: add edx, 0x62",
+        "0x1405ce006: mov rbx, rbp",
+        "0x1405ce009: add rbx, 0x137",
+        "0x1405ce010: mov rbx, qword ptr [rbx]",
+        "0x1405ce013: add rbx, 0"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405cf000_5000_IMAGE_RWX.bin",
+      "va": "0x00000001405cf000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405cf002: xor word ptr [r8], r13w",
+        "0x1405cf006: mov r14, rbp",
+        "0x1405cf009: add r14, 0x137",
+        "0x1405cf010: mov r14, qword ptr [r14]",
+        "0x1405cf013: add r14, 8"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405d6000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001405d6000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 3,
+      "first_5_insns": [
+        "0x1405d60e6: push rbx",
+        "0x1405d60e7: outsd dx, dword ptr [rsi]",
+        "0x1405d60e8: je 0x1405d6162"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405d7000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405d7000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405d7000: push rbp",
+        "0x1405d7001: add dword ptr [rsp], 0x5d1cd2f3",
+        "0x1405d7008: pop rdx",
+        "0x1405d7009: sub edx, 0x5d1cd2f3",
+        "0x1405d700f: mov rbp, qword ptr [rsp]"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405d8000_5000_IMAGE_RWX.bin",
+      "va": "0x00000001405d8000",
+      "size": 20480,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 8,
+      "first_5_insns": [
+        "0x1405d8a68: cmp byte ptr [rbp + 0x4ab75], 0",
+        "0x1405d8a6f: jmp 0x140ac0d64",
+        "0x1405d8a74: cmp byte ptr [rbp + 0x271cc3], 0",
+        "0x1405d8a7b: jmp 0x1405d8a8b",
+        "0x1405d8a80: je 0x1405eaa92"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405dd000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405dd000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405dd001: sub word ptr [rax], bx",
+        "0x1405dd004: mov rdi, rbp",
+        "0x1405dd007: add rdi, 0x137",
+        "0x1405dd00e: mov rdi, qword ptr [rdi]",
+        "0x1405dd011: add rdi, 9"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405de000_1000_IMAGE_RWX.bin",
+      "va": "0x00000001405de000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405de000: add r8, 0x137",
+        "0x1405de007: mov r8, qword ptr [r8]",
+        "0x1405de00a: add r8, 0xa",
+        "0x1405de011: mov r13w, word ptr [r8]",
+        "0x1405de015: mov rsi, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405e0000_8000_IMAGE_RWX.bin",
+      "va": "0x00000001405e0000",
+      "size": 32768,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405e0000: mov r12d, 0x6abd3902",
+        "0x1405e0006: xor dword ptr [rsp + 8], r12d",
+        "0x1405e000b: pop r12",
+        "0x1405e000d: push qword ptr [rsp]",
+        "0x1405e0010: pop rdx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405e8000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405e8000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405e8000: ror dword ptr [rbp + 0xf], cl",
+        "0x1405e8003: mov bh, 0xdb",
+        "0x1405e8005: mov r9, rbp",
+        "0x1405e8008: add r11, rbp",
+        "0x1405e800b: add r9, 0x19"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405e9000_2000_IMAGE_RWX.bin",
+      "va": "0x00000001405e9000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 52,
+      "first_5_insns": [
+        "0x1405e9000: add eax, 0x66000000",
+        "0x1405e9005: mov r8d, dword ptr [r14]",
+        "0x1405e9008: add r8, rbp",
+        "0x1405e900b: pop rdi",
+        "0x1405e900c: mov qword ptr [r8], rdi"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405eb000_1000_IMAGE_XWC.bin",
+      "va": "0x00000001405eb000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405eb000: add esp, 8",
+        "0x1405eb003: jmp 0x1405eaf8f",
+        "0x1405eb008: shl eax, 1",
+        "0x1405eb00b: jmp 0x1405eb010",
+        "0x1405eb010: jmp 0x14068ae46"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405ec000_8000_IMAGE_RWX.bin",
+      "va": "0x00000001405ec000",
+      "size": 32768,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405ec000: cmp cl, byte ptr [rax - 0x77]",
+        "0x1405ec003: call 0x14089c550",
+        "0x1405ec008: add byte ptr [rax], al",
+        "0x1405ec00a: sub dword ptr [rax], edi",
+        "0x1405ec00c: mov r10, rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405f4000_3000_IMAGE_XWC.bin",
+      "va": "0x00000001405f4000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 1,
+      "first_5_insns": [
+        "0x1405f4000: sub al, 0x24"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405f7000_3000_IMAGE_RWX.bin",
+      "va": "0x00000001405f7000",
+      "size": 12288,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 3,
+      "first_5_insns": [
+        "0x1405f70fb: adc byte ptr [r15], r14b",
+        "0x1405f70fe: add dword ptr [rax], eax",
+        "0x1405f7101: add byte ptr [rax], al"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_00000001405fa000_8000_IMAGE_XWC.bin",
+      "va": "0x00000001405fa000",
+      "size": 32768,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x1405fa000: outsb dx, byte ptr [rsi]",
+        "0x1405fa001: push rbp",
+        "0x1405fa002: pop qword ptr [rsp]",
+        "0x1405fa005: pop qword ptr [rsp]",
+        "0x1405fa008: push 0x3fd94f2a"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140602000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140602000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 66,
+      "first_5_insns": [
+        "0x140602002: push 0x3bf81213",
+        "0x140602007: mov qword ptr [rsp], rbx",
+        "0x14060200b: sub dword ptr [rsp], 0x7f579ea5",
+        "0x140602012: push qword ptr [rsp]",
+        "0x140602015: pop rbx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140603000_2000_IMAGE_XWC.bin",
+      "va": "0x0000000140603000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140603000: xor ebx, ebx",
+        "0x140603002: pop r11",
+        "0x140603004: jmp 0x140602fc7",
+        "0x140603009: push 0x7fd74bcf",
+        "0x14060300e: mov qword ptr [rsp], rbx"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140605000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140605000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140605000: sub esi, 0x7e3c315d",
+        "0x140605006: sub eax, 0x7dbe6d53",
+        "0x14060500b: add eax, esi",
+        "0x14060500d: add eax, 0x7dbe6d53",
+        "0x140605012: pop rsi"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140606000_10000_IMAGE_XWC.bin",
+      "va": "0x0000000140606000",
+      "size": 65536,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 49,
+      "first_5_insns": [
+        "0x140606000: in al, dx",
+        "0x140606001: or byte ptr [rax], al",
+        "0x140606003: add byte ptr [rax], al",
+        "0x140606005: mov qword ptr [rsp], rsi",
+        "0x140606009: mov esi, 0x7f9bffc7"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140616000_1000_IMAGE_RWX.bin",
+      "va": "0x0000000140616000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140616000: mov r11d, 0x75dd57be",
+        "0x140616006: sub r11d, 0x2f4bd73e",
+        "0x14061600d: xor r11d, 0x3964869c",
+        "0x140616014: mov r15d, r11d",
+        "0x140616017: pop r11"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140617000_4000_IMAGE_XWC.bin",
+      "va": "0x0000000140617000",
+      "size": 16384,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 86,
+      "first_5_insns": [
+        "0x140618f3a: jmp 0x140618f8f",
+        "0x140618f3f: jmp 0x140618f8f",
+        "0x140618f44: push 0x76786a51",
+        "0x140618f49: mov qword ptr [rsp], rax",
+        "0x140618f4d: push r10"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014061b000_1000_IMAGE_RWX.bin",
+      "va": "0x000000014061b000",
+      "size": 4096,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14061b000: add al, 0x24",
+        "0x14061b002: ret ",
+        "0x14061b003: jmp 0x140c1a690",
+        "0x14061b008: jno 0x14061b026",
+        "0x14061b00b: cld "
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_000000014061c000_6000_IMAGE_XWC.bin",
+      "va": "0x000000014061c000",
+      "size": 24576,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x14061c000: add al, 0x24",
+        "0x14061c002: push 0x7fdff689",
+        "0x14061c007: sub rsp, 8",
+        "0x14061c00e: push 0x5efcabe5",
+        "0x14061c013: mov qword ptr [rsp], rbp"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140622000_2000_IMAGE_RWX.bin",
+      "va": "0x0000000140622000",
+      "size": 8192,
+      "type": "IMAGE",
+      "protect": "RWX",
+      "disasm_insn_count": 65,
+      "first_5_insns": [
+        "0x140622000: add al, 0x24",
+        "0x140622002: add rsp, 8",
+        "0x140622006: mov rbx, qword ptr [rsp]",
+        "0x14062200a: add rsp, 8",
+        "0x14062200e: sub ebx, 0x5fbbdf1a"
+      ]
+    },
+    {
+      "file": "ram_dump\\erto_unpacked\\erto_0000000140624000_67a000_IMAGE_XWC.bin",
+      "va": "0x0000000140624000",
+      "size": 6791168,
+      "type": "IMAGE",
+      "protect": "XWC",
+      "disasm_insn_count": 120,
+      "first_5_insns": [
+        "0x140624000: sub esp, 8",
+        "0x140624006: mov qword ptr [rsp], rbp",
+        "0x14062400a: pop qword ptr [rsp]",
+        "0x14062400d: pop qword ptr [rsp]",
+        "0x140624010: sub rsp, 8"
+      ]
+    }
+  ]
+}

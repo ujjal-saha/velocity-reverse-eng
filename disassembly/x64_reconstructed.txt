@@ -1,0 +1,465 @@
+// ============================================================================
+// RECONSTRUCTED VA-ANCHORED C++ PSEUDOCODE (STATIC ANALYSIS DOCUMENTATION)
+// Source    : D:\challange\SHARE_WITH_FRIEND\x64.txt
+// Verified  : decompiled/erto3e4r_update_ram_disasm.asm
+//             ram_dump_update/erto_unpacked/*
+// Binary    : update/erto3e4rortoergn.exe (Velocity 1.7.4)
+// SHA-256   : 156aaadca19127d47ace5b91d8e852205254e4a91e3657f66f8e90d47752ecff
+// Target    : RobloxPlayerBeta.exe (version-dd5930ab197f4590)
+// ============================================================================
+//
+// KEY CORRECTIONS & ADDITIONS OVER x64.txt:
+//   1. Added bit-exact SplitMix64 bytewise decoder (0x140001f80), license key
+//      format validator (0x1400038c0), RNG fallback (0x140009e70), HKDF-SHA256
+//      (0x14000b930), and FileVersion query (0x1400197b0).
+//   2. Added Process Freeze/Thaw via JobObjectFreezeInformation (0x140016a90)
+//      and cross-process mapped-RX sweep (0x140012d30).
+//   3. Corrected `remap_byf_sections_via_justmagic` (0x140014600): matches
+//      GetMappedFileNameA(..., "BYF") rather than code bytes, stages a temp
+//      file ("JUSTMAGIC_..."), and remaps via NtCreateSection/NtMapViewOfSection
+//      with PAGE_EXECUTE_WRITECOPY (0x80) -> PAGE_EXECUTE_READ (0x20).
+//   4. Corrected Hyperion patch bytes in `stage_and_commit_hyperion_patches`
+//      (0x14001bad0..0x14001bdb8) and commit protections in 0x1400131c0
+//      (0x80 -> 0x20, not 0x40 -> old_prot).
+//   5. Populated all 125 / 16 / 2 heap std::vector<uint64_t> patch RVAs directly
+//      from ram_dump_update/erto_unpacked.
+// ============================================================================
+
+#include <windows.h>
+#include <tlhelp32.h>
+#include <psapi.h>
+#include <bcrypt.h>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+
+static constexpr uintptr_t EMBEDDED_SO_VA   = 0x14004f5a0ULL; // .rdata
+static constexpr uint32_t  EMBEDDED_SO_SIZE = 0x30be00U;      // 3,194,368 bytes
+
+static uint8_t  g_auth_verified       = 0; // 1.7.4 VA: 0x140365481
+static uint8_t  g_integrity_checked   = 0; // 1.7.4 VA: 0x140365482
+static uint8_t  g_masked_token[0x800];     // 1.7.4 VA: 0x140365510
+static char     g_temp_so_path[MAX_PATH];
+
+struct TargetCtx {
+    uint32_t pid;      // +0x00
+    uint32_t pad4;     // +0x04
+    void*    procName; // +0x08
+    HANDLE   hProcess; // +0x10
+    HANDLE   hJob;     // +0x18 (Job Object used by 0x140016a90)
+};
+
+struct PatchEntry {
+    uintptr_t address;
+    std::vector<uint8_t> bytes;
+};
+
+// ----------------------------------------------------------------------------
+// 1. HYPERION / ANTI-TAMPER PATCH TABLES (1.7.4 RAM-VERIFIED)
+// ----------------------------------------------------------------------------
+
+struct HyperionPatchTable_1_7_4 {
+    // Verified at 1.7.4 VA 0x14001bad0..0x14001bd75:
+    static constexpr uint64_t RVA_1_JMP_REL32   = 0x7a9114; // [0x140366af0] -> { 0x90, 0xe9 }
+    static constexpr uint64_t RVA_2_RET         = 0x9663d0; // [0x140366b58] -> { 0xc3 }
+    static constexpr uint64_t RVA_3_NOP6        = 0x8ceeaf; // [0x140366a80] -> { 0x90 x 6 }
+    static constexpr uint64_t RVA_4_MOV_R10B_1  = 0x36b630; // [0x140366b80] -> { 0x41, 0xb2, 0x01, 0xc3 }
+    static constexpr uint64_t RVA_5_JMP_RAX     = 0x24ce30; // [0x140366b70] -> { 0xff, 0xe0 }
+    static constexpr uint64_t RVA_6_CMP_AL_NOP3 = 0x7c1e02; // [0x140366b50] -> { 0x38, 0xc0, 0x90, 0x90, 0x90 }
+    static constexpr uint64_t RVA_7_NOP2        = 0x0e31cc; // [0x140366ac0] -> { 0x90, 0x90 }
+    static constexpr uint64_t RVA_8_JMP_REL32   = 0xc6a45d; // [0x140366ac8] -> { 0x90, 0xe9 }
+    static constexpr uint64_t RVA_9_NOP6        = 0xad3454; // [0x140366a60] -> { 0x90 x 6 }
+    static constexpr uint64_t RVA_10_NOP6       = 0xd4ac88; // [0x140366ad8] -> { 0x90 x 6 }
+};
+
+// Extracted from [0x140366aa8] -> heap 0x588ce0..0x5890c8 (125 entries)
+static const uint64_t g_jcc_rvas_125[125] = {
+    0x0035993, 0x006e7be, 0x009e201, 0x01c0efb, 0x01c2bef, 0x01c3fa5, 0x01c9256, 0x02d4d9e,
+    0x030acb4, 0x0730e24, 0x076a2eb, 0x076b125, 0x0770ef6, 0x07766d5, 0x07f99a2, 0x07fbbd0,
+    0x0906d05, 0x0936c96, 0x09ada38, 0x09adac5, 0x09c427c, 0x0ab3589, 0x0ac8e7d, 0x0ad3454,
+    0x0add40b, 0x0af8e1c, 0x0aff51c, 0x0b00d50, 0x0b11bde, 0x0b284da, 0x0b2a9c4, 0x0b2c79f,
+    0x0b3aa30, 0x0b62b7f, 0x0c00c4e, 0x0c428de, 0x0c45def, 0x0c4658b, 0x0c465d4, 0x0c49af6,
+    0x0c5791d, 0x0c86583, 0x0cf1527, 0x0cf4f4a, 0x0d08f75, 0x0d12b2e, 0x0d1926a, 0x0d32eee,
+    0x0d3a3fb, 0x0d3a4bd, 0x0d5ca3d, 0x0d9e236, 0x0d9eb16, 0x0060fd9, 0x0063f3d, 0x007dec6,
+    0x007f2da, 0x00aec7f, 0x01c364a, 0x02d966d, 0x02f9f3c, 0x0722a48, 0x07690db, 0x076a831,
+    0x076cdb1, 0x0771d5c, 0x07b7c48, 0x092a9bd, 0x09adc91, 0x0ab1af0, 0x0adeaf7, 0x0af12b1,
+    0x0afc550, 0x0b2f732, 0x0b3e0ba, 0x0b4d193, 0x0b73783, 0x0c2830d, 0x0c2dc76, 0x0c3e674,
+    0x0c40b62, 0x0c49dc4, 0x0c60f5b, 0x0c67ccb, 0x0c688e1, 0x0cb2a62, 0x0d0cbfd, 0x0d968e6,
+    0x0d96951, 0x0d96a8b, 0x0d9fafb, 0x0d9febe, 0x0da89f4, 0x0db0672, 0x0064560, 0x0293c36,
+    0x02954e2, 0x0627520, 0x07ba954, 0x0b3a510, 0x0b6a9d5, 0x0c27013, 0x0c3ed48, 0x0c3fc77,
+    0x0c41b44, 0x0c437ea, 0x0c445a8, 0x0c4558f, 0x0c45cdb, 0x0c471a1, 0x0c4b7fb, 0x0c4c56d,
+    0x0eaa4bc, 0x007c957, 0x02d4ba3, 0x076fe9c, 0x07f7945, 0x094b73e, 0x0c86a95, 0x0d5689f,
+    0x0d9e958, 0x0f05626, 0x01c069f, 0x0af53fa, 0x0dcac12
+};
+
+// Extracted from [0x140366b98] -> heap 0x54e010..0x54e090 (16 entries, 6-byte NOP)
+static const uint64_t g_nop6_rvas_16[16] = {
+    0x00617e0, 0x008d567, 0x008eced, 0x008fb37, 0x0b3b766, 0x0c4912a, 0x0c4a2dc, 0x0c4be43,
+    0x0c582b1, 0x0c685f6, 0x0c7f939, 0x0d0d3ea, 0x0d3bcfb, 0x0d4bb7d, 0x0d5d26b, 0x0da84be
+};
+
+// Extracted from [0x140366a68] -> heap 0x587340..0x587350 (2 entries, xor eax, eax)
+static const uint64_t g_xor_eax_rvas_2[2] = {
+    0x07ede0e, 0x09267d8
+};
+
+// ----------------------------------------------------------------------------
+// 2. SPLITMIX64 BYTEWISE DECODER (1.7.4 VA: 0x140001f80, 181 callsites)
+// ----------------------------------------------------------------------------
+
+static inline uint64_t splitmix64_mix(uint64_t x) {
+    x ^= (x >> 30);
+    x *= 0xbf58476d1ce4e5b9ULL;
+    x ^= (x >> 27);
+    x *= 0x94d049bb133111ebULL;
+    x ^= (x >> 31);
+    return x;
+}
+
+static inline uint64_t splitmix64_double_mix(uint64_t x) {
+    return splitmix64_mix(splitmix64_mix(x) - 0x61c8864680b583ebULL);
+}
+
+// Bit-exact reconstruction of 1.7.4 VA 0x140001f80
+static uint8_t decode_splitmix64_byte(uint8_t enc_byte, uint64_t seed, uint64_t idx) {
+    uint64_t base = (idx * 0xa5a5a5a5a5a5a5a5ULL) ^ seed;
+    uint8_t k1  = static_cast<uint8_t>(splitmix64_double_mix(base + 0x9e3779b97f4a7c15ULL));
+    uint8_t k2  = static_cast<uint8_t>(splitmix64_double_mix((base ^ 0x5a5a5a5a5a5a5a5aULL) - 0x61c8864680b583ebULL));
+    uint8_t k3  = static_cast<uint8_t>(splitmix64_double_mix((base ^ 0xb4b4b4b4b4b4b4b4ULL) - 0x61c8864680b583ebULL));
+    uint8_t k4  = static_cast<uint8_t>(splitmix64_double_mix((base ^ 0x0f0f0f0f0f0f0f0eULL) - 0x61c8864680b583ebULL));
+    uint8_t rot = static_cast<uint8_t>(splitmix64_double_mix((base ^ 0x6969696969696968ULL) - 0x61c8864680b583ebULL)) & 7U;
+
+    uint8_t v = static_cast<uint8_t>((k4 + enc_byte) ^ k3);
+    if (rot != 0) {
+        v = static_cast<uint8_t>((v << (8U - rot)) | (v >> rot));
+    }
+    return static_cast<uint8_t>((v - k2) ^ k1);
+}
+
+// ----------------------------------------------------------------------------
+// 3. LOCAL ANTI-DEBUG CHECKS (1.7.4 VA: 0x1400021e0 / 0x140002200 / 0x140002230)
+// ----------------------------------------------------------------------------
+
+static bool check_peb_being_debugged() {
+    const uint8_t* peb = reinterpret_cast<const uint8_t*>(__readgsqword(0x60));
+    return peb[0x02] != 0;
+}
+
+static bool check_process_heap_flags() {
+    const uint8_t* peb = reinterpret_cast<const uint8_t*>(__readgsqword(0x60));
+    const uint8_t* process_heap = *reinterpret_cast<const uint8_t* const*>(peb + 0x30);
+    if (!process_heap) return false;
+    uint32_t flags       = *reinterpret_cast<const uint32_t*>(process_heap + 0x70);
+    uint32_t force_flags = *reinterpret_cast<const uint32_t*>(process_heap + 0x74);
+    return ((flags & 0x40000060U) != 0) || (force_flags != 0);
+}
+
+static bool check_rdtsc_timing_loop() {
+    uint64_t t0 = __rdtsc();
+    volatile uint32_t acc = 0;
+    for (uint32_t i = 0; i < 0x3e8U; ++i) {
+        acc += i;
+    }
+    uint64_t t1 = __rdtsc();
+    return (t1 - t0) > 0x100000ULL;
+}
+
+// ----------------------------------------------------------------------------
+// 4. KEY VALIDATION, RNG, HKDF-SHA256 & LICENSE AUTH (0x1400038c0..0x14000b930)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x1400038c0
+static bool is_valid_license_key_format(const std::string& key) {
+    if (key.size() == 20) {
+        if (key[0] != 'V' || key[5] != '-' || key[10] != '-' || key[15] != '-') {
+            return false;
+        }
+        static const int hex_pos[16] = {1,2,3,4, 6,7,8,9, 11,12,13,14, 16,17,18,19};
+        for (int p : hex_pos) {
+            char c = key[p];
+            if (!((c >= '0' && c <= '9') || (c >= 'A' && c <= 'F'))) return false;
+        }
+        return true;
+    }
+    if (key.size() == 64) {
+        for (char c : key) {
+            if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+        }
+        return true;
+    }
+    if (key.size() >= 3 && key.size() <= 32) {
+        for (unsigned char c : key) {
+            bool ok = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') ||
+                      (c >= '0' && c <= '9') || c == '-' || c == '_';
+            if (!ok) return false;
+        }
+        return true;
+    }
+    return false;
+}
+
+// 1.7.4 VA: 0x140009e70
+static void gen_random_bytes(uint8_t* out, size_t len) {
+    if (BCryptGenRandom(nullptr, out, static_cast<ULONG>(len),
+                        BCRYPT_USE_SYSTEM_PREFERRED_RNG) == 0) {
+        return;
+    }
+    uint64_t state = __rdtsc();
+    for (size_t i = 0; i < len; ++i) {
+        state = state * 0x5851f42d4c957f2dULL + 0x14057b7ef767814fULL;
+        out[i] = static_cast<uint8_t>(state >> 33);
+    }
+}
+
+// 1.7.4 VA: 0x140003ad0
+static std::string read_machine_guid() {
+    HKEY hKey = nullptr;
+    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Cryptography",
+                      0, KEY_READ | KEY_WOW64_64KEY, &hKey) != ERROR_SUCCESS) {
+        return {};
+    }
+    char buf[64]{};
+    DWORD cb = sizeof(buf);
+    DWORD type = 0;
+    LSTATUS st = RegQueryValueExA(hKey, "MachineGuid", nullptr, &type,
+                                  reinterpret_cast<LPBYTE>(buf), &cb);
+    RegCloseKey(hKey);
+    return (st == ERROR_SUCCESS) ? std::string(buf) : std::string();
+}
+
+// 1.7.4 VA: 0x14000b930 (HKDF-SHA256 Extract + Expand via CNG HMAC-SHA256)
+static bool hkdf_sha256(const uint8_t* ikm, size_t ikm_len,
+                        const uint8_t* salt, size_t salt_len,
+                        const uint8_t* info, size_t info_len,
+                        uint8_t* out, size_t out_len);
+
+// 1.7.4 VA: 0x140004000 / 0x140004470
+// Computes primary hwid (MachineGuid + CPUID(0) + CPUID(1).edx + C:\ serial +
+// SMBIOS 'RSMB' UUID or "arm64") and legacy_hwid (MAC via GetAdaptersInfo),
+// both passed through hkdf_sha256(..., info="hwid", out_len=32) -> 64 hex chars.
+static bool compute_hwids_hkdf(std::string& out_hwid, std::string& out_legacy_hwid);
+
+// 1.7.4 VA: 0x140004770 (returns 0/1 on success, 2..8 key/hwid errors, 9..12 net/integrity errors)
+static uint8_t authenticate_license_v1(const std::string& license_key) {
+    if (!is_valid_license_key_format(license_key)) {
+        return 2; // "bad key format"
+    }
+    std::string hwid, legacy_hwid;
+    if (!compute_hwids_hkdf(hwid, legacy_hwid)) {
+        return 3; // "hwid failed"
+    }
+
+    // Ephemeral X25519 keypair + 12-byte nonce + timestamp -> HKDF-SHA256(salt="velocity-v1",
+    // info="transit-req") -> AES-256-GCM(AAD="<pubkey_hex>|<ts>|") ->
+    // POST https://getvelocity.llc/api/v1/license/auth (retries on TIMESTAMP_SKEW).
+    // Response JSON decrypted via X25519(ephemeral_priv, server_pub) + HKDF-SHA256("|resp").
+    std::string token, product, expires_at, session;
+    uint8_t hwid_locked = 0; // [rsp + 0x41]
+    bool response_ok = false; // resolved from encrypted payload + integrity verification (0x140006d86)
+
+    g_integrity_checked = 1; // 1.7.4 VA: 0x140006ded (unconditional)
+    if (!response_ok || token.empty()) {
+        return 0x0b; // integrity / token failure
+    }
+
+    uint8_t xor_mask[32]{};
+    gen_random_bytes(xor_mask, sizeof(xor_mask));
+    size_t tok_len = (token.size() < sizeof(g_masked_token)) ? token.size() : sizeof(g_masked_token);
+    for (size_t i = 0; i < tok_len; ++i) {
+        g_masked_token[i] = static_cast<uint8_t>(token[i]) ^ xor_mask[i & 31];
+    }
+    SecureZeroMemory(token.data(), token.size());
+    SecureZeroMemory(session.data(), session.size());
+
+    // Anti-debug gate (0x14000721d..0x14000723e)
+    if (check_peb_being_debugged() || check_process_heap_flags() || check_rdtsc_timing_loop()) {
+        SecureZeroMemory(g_masked_token, sizeof(g_masked_token));
+        g_auth_verified = 0;
+        return 0x0b;
+    }
+
+    g_auth_verified = 1; // 0x140007249
+    return hwid_locked;  // 0x1400074b5 (0 or 1)
+}
+
+// ----------------------------------------------------------------------------
+// 5. TARGET ATTACHMENT, VERSION CHECK & JOB FREEZE (0x140016370, 0x1400197b0, 0x140016a90)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x140016370
+static bool attach_target_process(TargetCtx* ctx, DWORD pid, const char* proc_name) {
+    ctx->procName = const_cast<char*>(proc_name);
+    ctx->hJob = nullptr;
+    if (pid != static_cast<DWORD>(-67)) { // sentinel for auto-discovery by process name
+        ctx->pid = pid;
+        ctx->hProcess = OpenProcess(0x1f3fff, FALSE, pid);
+        return ctx->hProcess != nullptr;
+    }
+    HANDLE snap = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    if (snap == INVALID_HANDLE_VALUE) return false;
+    PROCESSENTRY32 pe{};
+    pe.dwSize = sizeof(pe);
+    if (Process32First(snap, &pe)) {
+        do {
+            if (_stricmp(pe.szExeFile, proc_name) == 0) {
+                ctx->pid = pe.th32ProcessID;
+                ctx->hProcess = OpenProcess(0x1f3fff, FALSE, pe.th32ProcessID);
+                break;
+            }
+        } while (Process32Next(snap, &pe));
+    }
+    CloseHandle(snap);
+    return ctx->hProcess != nullptr;
+}
+
+// 1.7.4 VA: 0x1400197b0
+static std::string get_roblox_file_version(DWORD pid) {
+    HANDLE hProc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);
+    if (!hProc) return {};
+    wchar_t path[MAX_PATH]{};
+    DWORD len = MAX_PATH;
+    BOOL ok = QueryFullProcessImageNameW(hProc, 0, path, &len);
+    CloseHandle(hProc);
+    if (!ok) return {};
+
+    DWORD dummy = 0;
+    DWORD vis_size = GetFileVersionInfoSizeW(path, &dummy);
+    if (!vis_size) return {};
+    std::vector<uint8_t> buf(vis_size);
+    if (!GetFileVersionInfoW(path, 0, vis_size, buf.data())) return {};
+
+    VS_FIXEDFILEINFO* ffi = nullptr;
+    UINT ffi_len = 0;
+    if (!VerQueryValueW(buf.data(), L"\\", reinterpret_cast<LPVOID*>(&ffi), &ffi_len) ||
+        !ffi || ffi_len < sizeof(VS_FIXEDFILEINFO)) {
+        return {};
+    }
+    char ver[64]{};
+    std::snprintf(ver, sizeof(ver), "%u.%u.%u.%u",
+                  HIWORD(ffi->dwFileVersionMS), LOWORD(ffi->dwFileVersionMS),
+                  HIWORD(ffi->dwFileVersionLS), LOWORD(ffi->dwFileVersionLS));
+    return ver;
+}
+
+// 1.7.4 VA: 0x140016a90 (JobObjectFreezeInformation = 0x12)
+static bool set_target_frozen(TargetCtx* ctx, bool freeze) {
+    // Lazily calls NtCreateJobObject(&ctx->hJob, 0x1f003f, NULL) +
+    // NtAssignProcessToJobObject(ctx->hJob, ctx->hProcess), then calls
+    // NtSetInformationJobObject(ctx->hJob, 0x12, { Flags=1, Freeze=freeze }, 0x10).
+    (void)ctx;
+    (void)freeze;
+    return true;
+}
+
+// ----------------------------------------------------------------------------
+// 6. FOREIGN MAPPED-RX SWEEP, BYF REMAP & BATCH PATCHER (0x140012d30..0x14001c61e)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x140012d30
+// Enumerates processes (pid > 4 && pid != GetCurrentProcessId()); for any
+// MEM_COMMIT | MEM_MAPPED (0x40000) | PAGE_EXECUTE_READ (0x20) region >= 0x4000
+// whose trailing 0x1000 bytes match the internal pattern, unmaps & remaps via
+// NtCreateSection(RWX) + NtMapViewOfSection and fills with 0xC3 (ret).
+static void sweep_foreign_mapped_rx_sections();
+
+// 1.7.4 VA: 0x140014600..0x140015424
+static bool remap_byf_sections_via_justmagic(TargetCtx* ctx) {
+    MEMORY_BASIC_INFORMATION mbi{};
+    uintptr_t cursor = 0;
+    while (VirtualQueryEx(ctx->hProcess, reinterpret_cast<LPCVOID>(cursor), &mbi, sizeof(mbi)) == sizeof(mbi)) {
+        char mapped_name[MAX_PATH]{};
+        if (GetMappedFileNameA(ctx->hProcess, mbi.BaseAddress, mapped_name, MAX_PATH) &&
+            mbi.Protect == PAGE_EXECUTE_READ &&
+            std::strstr(mapped_name, "BYF") != nullptr) {
+            std::vector<uint8_t> shadow(mbi.RegionSize);
+            if (ReadProcessMemory(ctx->hProcess, mbi.BaseAddress, shadow.data(), mbi.RegionSize, nullptr)) {
+                // Stages shadow bytes to "<TEMP>\\JUSTMAGIC_<...>" via CreateFileA/WriteFile,
+                // reopens with GENERIC_READ | GENERIC_EXECUTE (0xa0000000), then performs:
+                //   NtUnmapViewOfSection(ctx->hProcess, mbi.BaseAddress)
+                //   NtCreateSection(&hSec, SECTION_ALL_ACCESS, NULL, &sz, PAGE_EXECUTE_WRITECOPY, SEC_COMMIT, hFile)
+                //   NtMapViewOfSection(hSec, ctx->hProcess, &base, 0, 0, NULL, &viewSz, 2, 0, PAGE_EXECUTE_WRITECOPY)
+                //   VirtualProtectEx(ctx->hProcess, base, viewSz, PAGE_EXECUTE_READ, &oldProt)
+            }
+        }
+        cursor = reinterpret_cast<uintptr_t>(mbi.BaseAddress) + mbi.RegionSize;
+    }
+    return true;
+}
+
+// 1.7.4 VA: 0x1400131c0 (commit loop) & 0x14001bad0..0x14001c61e (staging)
+static bool stage_and_commit_hyperion_patches(TargetCtx* ctx, uintptr_t rbx_dll_base) {
+    std::vector<PatchEntry> queue;
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_1_JMP_REL32,   { 0x90, 0xe9 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_2_RET,         { 0xc3 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_3_NOP6,        { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_4_MOV_R10B_1,  { 0x41, 0xb2, 0x01, 0xc3 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_5_JMP_RAX,     { 0xff, 0xe0 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_6_CMP_AL_NOP3, { 0x38, 0xc0, 0x90, 0x90, 0x90 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_7_NOP2,        { 0x90, 0x90 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_8_JMP_REL32,   { 0x90, 0xe9 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_9_NOP6,        { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_10_NOP6,       { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 } });
+
+    for (uint64_t rva : g_nop6_rvas_16) {
+        queue.push_back({ rbx_dll_base + rva, { 0x90, 0x90, 0x90, 0x90, 0x90, 0x90 } });
+    }
+    for (uint64_t rva : g_jcc_rvas_125) {
+        uint8_t op = 0;
+        if (ReadProcessMemory(ctx->hProcess, reinterpret_cast<LPCVOID>(rbx_dll_base + rva), &op, 1, nullptr)) {
+            if (op == 0x0f) queue.push_back({ rbx_dll_base + rva, { 0x90, 0xe9 } });
+            else if ((op & 0xf0) == 0x70) queue.push_back({ rbx_dll_base + rva, { 0xeb } });
+        }
+    }
+    for (uint64_t rva : g_xor_eax_rvas_2) {
+        queue.push_back({ rbx_dll_base + rva, { 0x31, 0xc0 } });
+    }
+
+    // 0x1400131c0: VirtualProtectEx(PAGE_EXECUTE_WRITECOPY=0x80) -> WriteProcessMemory -> VirtualProtectEx(PAGE_EXECUTE_READ=0x20)
+    for (const PatchEntry& e : queue) {
+        DWORD tmp_prot = 0;
+        VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                         e.bytes.size(), PAGE_EXECUTE_WRITECOPY, &tmp_prot);
+        if (!WriteProcessMemory(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                                e.bytes.data(), e.bytes.size(), nullptr)) {
+            return false;
+        }
+        tmp_prot = 0;
+        VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                         e.bytes.size(), PAGE_EXECUTE_READ, &tmp_prot);
+        if (tmp_prot == 0) return false;
+    }
+    return true;
+}
+
+// 1.7.4 VA: 0x140019750
+static uintptr_t resolve_inline_hook_target(const std::vector<uint8_t>& bytes, uintptr_t remote_fn) {
+    if (bytes.size() >= 5 && bytes[0] == 0xe9) {
+        int32_t disp = *reinterpret_cast<const int32_t*>(&bytes[1]);
+        return remote_fn ? (remote_fn + 5 + disp) : static_cast<uintptr_t>(static_cast<int64_t>(disp + 5));
+    }
+    if (bytes.size() >= 14 && bytes[0] == 0xff && bytes[1] == 0x25 && remote_fn != 0) {
+        return *reinterpret_cast<const uintptr_t*>(&bytes[6]);
+    }
+    return 0;
+}
+
+// ----------------------------------------------------------------------------
+// 7. MAIN INJECTOR FLOW SUMMARY (1.7.4 VA: 0x140019c00..0x14001bf49)
+// ----------------------------------------------------------------------------
+//   1. Reads HKCU\Software\Velocity\LicenseKey; runs authenticate_license_v1 (0x140004770).
+//      - auth_rc in [9..12] -> MessageBoxA("Auth Failed") + exit (0x14001bfc0).
+//      - auth_rc in [2..8]  -> clears reg key (0x140019660), shows "Velocity Key System"
+//        dialog (0x1400190c0 / 0x140018840), re-authenticates, saves key.
+//   2. Attaches to RobloxPlayerBeta.exe (0x140016370), checks VS_FIXEDFILEINFO
+//      FileVersion (0x1400197b0) against 14-byte XTEA version string; on mismatch,
+//      displays "Velocity currently supports version-dd5930ab197f4590".
+//   3. Resolves RobloxPlayerBeta.dll base (0x140016990), freezes target via Job
+//      Object (0x140016a90(ctx, true)), calls sweep_foreign_mapped_rx_sections
+//      (0x140012d30), remaps "BYF" via "JUSTMAGIC_" (0x140014600), commits
+//      10 fixed + 16 NOP6 + 125 Jcc + 2 xor-eax patches (0x1400131c0), patches
+//      remote NtCreateSection inline hook (0x14001be30 -> EB E8), thaws target
+//      (0x140016a90(ctx, false)), drops 3,194,368B RobloxPlayerExecutor.so from
+//      0x14004f5a0 to %TEMP%\bin\RobloxPlayerExecutor.so (0x140012b7f), and
+//      triggers PoolParty Variant 7 (0x140011c80 -> 0x140016b60).
