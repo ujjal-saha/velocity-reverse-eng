@@ -1,0 +1,5 @@
+VA: 0x609fd6 (offset 0xc9fd6 in ram_dump_update/erto_final/erto_0000000000540000_d9000_PRIVATE_RW.bin)
+server_pub (64 hex): db9e80a4a66640fb8a24445c3e0bfa1985d53a9509f9fea8a91a579bd0f6be33
+server_pub (32B SHA-256): 9937189453928b45fcff09b788aa9b484dfe69ed1d0d0f93a8a11bc384cc70a2
+Captured HTTP 200 JSON line (decompiled/erto3e4r_update_ram_strings.txt:848):
+

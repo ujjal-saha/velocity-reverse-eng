@@ -1,0 +1,75 @@
+================================================================================
+VELOCITY 1.7.4 STATIC AUDIT — REDACTED PROOF-OF-POSSESSION SHEET
+(Screenshot-Safe: Zero Local Paths, Zero Usernames, Zero Usable Keys/Vectors)
+================================================================================
+
+[ITEM 1] Runtime Patch RVA Vectors (143 Total: 125 / 16 / 2)
+  Count / Size : 143 uint64 entries (1,144 raw bytes total; JSON 4,155 B; TXT 1,949 B)
+    - Group A (Jcc)    : 125 entries (1,000 bytes)
+    - Group B (NOP)    :  16 entries (  128 bytes)
+    - Group C (xor-eax):   2 entries (   16 bytes)
+  VA Range     :
+    - Group A: ptr [0x140366aa8..0x140366ab0] -> heap 0x588ce0..0x5890c8
+    - Group B: ptr [0x140366b98..0x140366ba0] -> heap 0x54e010..0x54e090
+    - Group C: ptr [0x140366a68..0x140366a70] -> heap 0x587340..0x587350
+  SHA-256      :
+    - rva_vectors_143.json : 532cf9689d91fa8f3601c72d4aa57cbb35c68b73e5f499838c57ebe8ed6ec89c
+    - rva_vectors_143.txt  : 48ea0842f55a448f53d8df555cb8aa025d656f27a7d2d5b4418360e4133aa1f3
+    - jcc_125.bin          : b2461a4af01f5c0fc4fbb63958c01e55dcaf2d5cbf7f6d04d23b3510edf61971
+    - nop_16.bin           : 697af29e33bdc49c82bf9f59f411e8d55a9db1d6884f8f14bea660781a70487e
+    - xor_eax_2.bin        : 876b98fb30ef42d4c9e357dbf6eb7d37931591bfb838d39e09792321c951409b
+  Redacted Preview :
+    - Group A: 0x35993, 0x6e7be, ... [121 REDACTED] ..., 0xaf53fa, 0xdcac12
+    - Group B: 0x617e0, 0x8d567, ... [ 12 REDACTED] ..., 0xd5d26b, 0xda84be
+    - Group C: 0x7e****, 0x92****
+
+[ITEM 2] Server X25519 Public Key ("server_pub")
+  Count / Size : 32 bytes (64 hex chars; runtime server response key; 0 static key in binary)
+  VA Range     :
+    - Static ref : 0x14004e920 (SplitMix64 @ 0x140005f28) / 0x18022ce48 (.so @ 0x180007d7d)
+    - ECDH site  : 0x140006cd8 -> 0x14000adb0 / 0x18000868a -> 0x18000b860
+    - Live heap  : 0x609fc8..0x60a008
+  SHA-256      :
+    - captured_server_pub_32b.bin : 9937189453928b45fcff09b788aa9b484dfe69ed1d0d0f93a8a11bc384cc70a2
+  Redacted Preview :
+    - Raw 32B  : db 9e ... [28 BYTES REDACTED] ... be 33
+
+[ITEM 3] JSON Auth Envelope & Session KDF / Integrity Gate
+  Count / Size :
+    - erto_auth_0x140004770_0x140008011.asm              : 161,662 B (3,340 instructions/lines)
+    - erto_hkdf_aesgcm_0x14000b840_0x14000c47e.asm       :  41,069 B (  874 instructions/lines)
+    - so_auth_mirror_0x180006b60_and_0x180004a80.asm     : 128,135 B
+  VA Range     :
+    - Injector auth / KDF : 0x140004770..0x140008011 / 0x14000b840..0x14000c47e
+    - Mirror (.so)        : 0x180004a80..0x180005200 / 0x180006b60..0x180008dbe / 0x18000c430..0x18000c7a0
+  SHA-256      :
+    - erto_auth_0x140004770_0x140008011.asm          : 19c5ece766b6599e39cf6145de4b03a0e0b5b06d58fac88b2590c4c99640296f
+    - erto_hkdf_aesgcm_0x14000b840_0x14000c47e.asm   : 16a54da00a09cc7ceafa44adf9d8f92235ea00979b5ea8d335fe3e0a4a781afb
+    - so_auth_mirror_0x180006b60_and_0x180004a80.asm : 3aa398e715e8bd75d1e9468be98dc0e1263b1fe19508def0a849d1a78b35ff10
+  Redacted Preview :
+    - First 2 ASM : 0x140004770: mov rax, rsp | 0x140004773: push rbp
+    - Last  2 ASM : 0x140008010: pop rbx      | 0x140008011: ret
+
+[ITEM 4] HWID & Legacy HWID Derivation (HKDF-SHA256)
+  Count / Size : 5 concatenated fields per identifier (32B HKDF -> 64-hex output)
+    - erto_hwid_0x140003ad0_0x140004765.asm : 40,827 B (857 lines)
+    - so_hwid_0x180005b80_0x180006b58.asm   : 54,259 B
+  VA Range     :
+    - Injector : 0x140003ad0..0x140004765
+    - Mirror   : 0x180005b80..0x180006b58
+  SHA-256      :
+    - erto_hwid_0x140003ad0_0x140004765.asm : 3727d972155e09b31a5d83d8b99fd797f903078a8354b0f7614f9cc1ffc76b33
+    - so_hwid_0x180005b80_0x180006b58.asm   : 6f0d312549233d409369b62228b1069c2408bb779bd6aaf0c3d0b8bf6848e258
+  Redacted Preview :
+    - First 2 ASM : 0x140003ad0: push rbx | 0x140003ad2: push rbp
+    - Last  2 ASM : 0x140004764: pop rbp  | 0x140004765: ret
+
+[ITEM 5] Remote Loader Stub (545 Bytes)
+  Count / Size : 545 bytes (0x221 B) raw stub; 9,668 B disassembly
+  VA Range     : 0x140011a50..0x140011c70 (patcher sites 0x1400123c8, 0x140012401)
+  SHA-256      :
+    - loader_stub_545b.bin        : 1ef7de443e349cbbfd8825e1b30768bfa012f6dd7f6187d87c4ff959c54448a4
+    - loader_stub_545b_disasm.asm : ec5cc9887097823a5c27444efb24fd1847e6508878ecb651924e5e7f66e74288
+  Redacted Preview :
+    - Raw 545B : 49 b8 ... [541 BYTES REDACTED] ... e0 c3
+================================================================================
