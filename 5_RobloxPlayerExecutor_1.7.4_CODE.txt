@@ -1,0 +1,572 @@
+// ============================================================================
+// VA-ANCHORED RECONSTRUCTED C++ PSEUDOCODE (NOT VERBATIM SOURCE)
+// Binary    : update/RobloxPlayerExecutor.so (Velocity 1.7.4)
+// SHA-256   : a8135155d6027ba1bd602517778524c9947dcdd1dc02b91a7e3c5080c4592b5b
+// Size      : 3,194,368 bytes (Unpacked Windows x64 PE DLL, ImageBase 0x180000000)
+// Entry     : _DllMainCRTStartup @ 0x1801c59d0 -> DllMain @ 0x180170e60
+// Target    : RobloxPlayerBeta.exe (version-dd5930ab197f4590)
+// Scan Ref  : reports/phase6_update_so_scan.json (7,470 .pdata functions)
+// ============================================================================
+
+#include <windows.h>
+#include <winhttp.h>
+#include <wininet.h>
+#include <bcrypt.h>
+#include <d3d11.h>
+#include <dxgi.h>
+#include <cstdint>
+#include <cstring>
+#include <string>
+
+// ----------------------------------------------------------------------------
+// 1. ALL 38 VERIFIED 1.7.4 ROBLOXPLAYERBETA.EXE RVAS & STRUCT OFFSETS
+// ----------------------------------------------------------------------------
+// Rebased in .CRT$XCU initializers (0x180001080..0x18000155d) via
+// GetModuleHandleA(NULL) + RVA (stored into .data 0x1802f7f38..0x1802f8158).
+
+namespace Offsets_1_7_4 {
+    // --- All 38 Rebased RobloxPlayerBeta.exe RVAs (with 1.7.3 diff in comments) ---
+    constexpr uintptr_t get_or_alloc_extraspace       = 0x0008840; // 1.7.3: 0x0008840
+    constexpr uintptr_t srwlock_release               = 0x0009a70; // 1.7.3: 0x0009bb0
+    constexpr uintptr_t shared_string_lookup          = 0x08302f0; // 1.7.3: 0x082ff90
+    constexpr uintptr_t instance_lua_bridge           = 0x155f4d0; // 1.7.3: 0x1527330
+    constexpr uintptr_t unused_legacy_slot_0          = 0x1da75d0; // 1.7.3: 0x1d4f3e0
+    constexpr uintptr_t class_descriptor_helper       = 0x1dead50; // 1.7.3: 0x1d8ceb0
+    constexpr uintptr_t identity_to_capabilities      = 0x1dec9e0; // 1.7.3: 0x1d8eb40
+    constexpr uintptr_t replicatesignal_marshal_var   = 0x1f670d0; // 1.7.3: 0x1efbc30 (Lua-stack-to-Variant marshaler)
+    constexpr uintptr_t lua_pushinstance              = 0x1ffd4c0; // 1.7.3: 0x1f91900
+    constexpr uintptr_t luau_load                     = 0x200d0d0; // 1.7.3: 0x1fa1560 (used by getscriptclosure)
+    constexpr uintptr_t modulescript_require_helper   = 0x2053200; // 1.7.3: 0x1fe5540
+    constexpr uintptr_t scriptcontext_get_globalstate = 0x20ac490; // 1.7.3: 0x2044d70
+    constexpr uintptr_t scriptcontext_task_defer      = 0x20e9fd0; // 1.7.3: 0x207bfb0
+    constexpr uintptr_t unused_legacy_slot_1          = 0x24c6e90; // 1.7.3: 0x244a3f0
+    constexpr uintptr_t unused_legacy_slot_2          = 0x24f7560; // 1.7.3: 0x247a490
+    constexpr uintptr_t fflag_registry_singleton      = 0x34f4ea0; // 1.7.3: 0x3080820
+    constexpr uintptr_t fflag_map_lookup              = 0x34f5460; // 1.7.3: 0x3080de0
+    constexpr uintptr_t srwlock_acquire               = 0x394e4b0; // 1.7.3: 0x3523ed0
+    constexpr uintptr_t taskscheduler_lock_acquire    = 0x394ee20; // 1.7.3: 0x3524830
+    constexpr uintptr_t reflection_property_helper    = 0x4f93fa0; // 1.7.3: 0x4ec5090
+    constexpr uintptr_t rbx_signal_node_alloc         = 0x4f94520; // 1.7.3: 0x4ec5610
+    constexpr uintptr_t standardout_print             = 0x4fa7e60; // 1.7.3: 0x4ed9070
+    constexpr uintptr_t rbx_signals_connect           = 0x4fa8650; // 1.7.3: 0x4ed9860
+    constexpr uintptr_t rbx_signals_ensure_list       = 0x4fa9560; // 1.7.3: 0x4eda770
+    constexpr uintptr_t reflection_property_invoke    = 0x4fb47a0; // 1.7.3: 0x4ee59b0
+    constexpr uintptr_t fastvar_write_helper          = 0x4fd1110; // 1.7.3: 0x4f022c0
+    constexpr uintptr_t fastvar_read_set              = 0x4fd1c10; // 1.7.3: 0x4f02dc0
+    constexpr uintptr_t luaH_dummynode                = 0x6c1b180; // 1.7.3: 0x6ae6e70
+    constexpr uintptr_t luaO_nilobject                = 0x6c1b2c8; // 1.7.3: 0x6ae6fb8
+    constexpr uintptr_t raknet_packet_receive_vtable  = 0x75b0a90; // 1.7.3: 0x744fdf0
+    constexpr uintptr_t raknet_client_replicator_vtab = 0x766deb0; // 1.7.3: 0x7533430
+    constexpr uintptr_t luau_opcode_lookup_ptr        = 0x77e8880; // 1.7.3: 0x76a9b20
+    constexpr uintptr_t luau_bytecode_type_desc_ptr   = 0x77ebdf0; // 1.7.3: 0x76acfa0
+    constexpr uintptr_t extraspace_thread_mgr_ptr     = 0x8a92788; // 1.7.3: 0x8920778
+    constexpr uintptr_t fflag_fastlog_singleton_ptr   = 0x8afb488; // 1.7.3: 0x8975cf8
+    constexpr uintptr_t fflag_fastvar_singleton_ptr   = 0x8b03b58; // 1.7.3: 0x897eb28
+    constexpr uintptr_t telemetry_lifecycle_singleton = 0x9b33fb0; // 1.7.3: 0x99c3990
+    constexpr uintptr_t taskscheduler_singleton       = 0x9c22af8; // 1.7.3: 0x9aae938
+
+    // --- Verified 1.7.4 Engine & Luau Struct Offsets ---
+    constexpr uint32_t TaskScheduler_Lock             = 0x90;
+    constexpr uint32_t TaskScheduler_JobsStart        = 0xc8;
+    constexpr uint32_t TaskScheduler_JobsEnd          = 0xd0;  // stride 0x10 (shared_ptr<Job>)
+
+    constexpr uint32_t ScriptContext_GlobalStateArg   = 0x1a0; // 1.7.3: 0x1a0
+    constexpr uint32_t ScriptContext_TaskDeferArg     = 0xa78; // 1.7.3: 0xa60
+    constexpr uint32_t GlobalState_EncryptedLuaState  = 0x118; // 1.7.3: 0x210 (1.7.4 uses split-32 XOR)
+
+    constexpr uint32_t LuaState_ExtraSpace            = 0x10;  // 1.7.3: 0x60
+    constexpr uint32_t LuaState_Top                   = 0x18;  // 1.7.3: 0x38
+    constexpr uint32_t LuaState_Global                = 0x20;  // 1.7.3: 0x18
+    constexpr uint32_t LuaState_Base                  = 0x30;  // 1.7.3: 0x20
+    constexpr uint32_t LuaState_CI                    = 0x40;
+
+    constexpr uint32_t ExtraSpace_Identity            = 0x58;  // 1.7.3: 0x78
+    constexpr uint32_t ExtraSpace_Capabilities        = 0x80;  // 1.7.3: 0x40
+    constexpr uint32_t ExtraSpace_WeakThreadRef       = 0x98;  // 1.7.3: 0x70
+
+    constexpr uint32_t Closure_StackSize              = 0x03;  // 1.7.3: 0x04
+    constexpr uint32_t Closure_Preload                = 0x04;  // 1.7.3: 0x06
+    constexpr uint32_t Closure_IsC                    = 0x05;  // 1.7.3: 0x03
+    constexpr uint32_t Closure_Nupvalues              = 0x06;  // 1.7.3: 0x05
+    constexpr uint32_t Closure_Env                    = 0x10;
+    constexpr uint32_t Closure_LP_Or_DebugName        = 0x18;
+    constexpr uint32_t Closure_Upvals_Or_CF           = 0x20;
+    constexpr uint32_t Closure_C_Cont                 = 0x28;
+    constexpr uint32_t Closure_C_Upvals               = 0x30;
+
+    constexpr uint32_t Proto_StackHiddenMarker        = 0x06;  // 1.7.3: 0x07 (value 0x7f)
+    constexpr uint32_t Proto_ChildProtos              = 0x18;  // 1.7.3: 0x90
+    constexpr uint32_t Proto_SizeP                    = 0xb4;  // 1.7.3: 0x9c
+    constexpr uint32_t Proto_UserdataObf              = 0x70;  // 1.7.3: 0x28
+
+    constexpr uint32_t PropertyDescriptor_Flags       = 0xb4;  // bit 4 (0x10) = isScriptable
+    constexpr uint32_t RenderJob_RenderViewWrapper    = 0x1e0; // -> +0x20 -> +0xd8 -> +0x80 = IDXGISwapChain*
+}
+
+static HMODULE g_hModule = nullptr;            // 1.7.4 VA: 0x1802f7bf8
+static HANDLE  g_hStopEvent = nullptr;         // 1.7.4 VA: 0x1802f7cf8
+static HANDLE  g_hPipe = INVALID_HANDLE_VALUE; // 1.7.4 VA: 0x1802eff40
+static bool    g_pipeRunning = false;
+static bool    g_hasConsole = false;
+
+static uintptr_t rbx_base() {
+    static uintptr_t base = reinterpret_cast<uintptr_t>(GetModuleHandleA(nullptr));
+    return base;
+}
+
+// ----------------------------------------------------------------------------
+// 2. DLLMAIN, INIT-THREAD LICENSE GATE & NAMED PIPE SERVER (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x180005b80 (MachineGuid), 0x1800060b0 (hwid), 0x180006650 (legacy_hwid), 0x180006b60 (auth)
+static bool velocity_v1_authenticate(const std::string& key) {
+    if (key.empty()) {
+        return false;
+    }
+    // 1. Query HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid (0x180005b80)
+    char guid[128]{};
+    DWORD guid_len = sizeof(guid);
+    HKEY hKey = nullptr;
+    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Cryptography", 0, KEY_READ, &hKey) == ERROR_SUCCESS) {
+        RegQueryValueExA(hKey, "MachineGuid", nullptr, nullptr, reinterpret_cast<LPBYTE>(guid), &guid_len);
+        RegCloseKey(hKey);
+    }
+
+    // 2. Derive hwid (MachineGuid + CPUID(0)/(1) + C:\ serial + SMBIOS RSMB UUID or "arm64")
+    //    and legacy_hwid (NIC MAC via GetAdaptersInfo @ 0x180005cb0), via HKDF-SHA256("hwid").
+    std::string hwid = compute_hwid_hkdf(guid);
+    std::string legacy_hwid = compute_legacy_hwid_hkdf(guid);
+
+    // 3. Ephemeral X25519 keypair + 12B BCryptGenRandom nonce + timestamp ->
+    //    HKDF-SHA256(salt="velocity-v1", info="transit-req") -> AES-256-GCM
+    //    -> POST https://getvelocity.llc/api/v1/license/auth (WinINet @ 0x180004a80)
+    return post_velocity_v1_auth_json(key, hwid, legacy_hwid);
+}
+
+// 1.7.4 VA: 0x180172030..0x1801722e8 (uses gs:[0x40] PID)
+static void named_pipe_server_loop() {
+    DWORD pid = static_cast<DWORD>(__readgsqword(0x40)); // TEB.ClientId.UniqueProcess
+    std::string pipe_name = "\\\\.\\pipe\\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_" + std::to_string(pid);
+
+    while (g_pipeRunning) {
+        g_hPipe = CreateNamedPipeA(
+            pipe_name.c_str(),
+            PIPE_ACCESS_INBOUND | FILE_FLAG_OVERLAPPED, // 0x40000001
+            PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_REJECT_REMOTE_CLIENTS,
+            1, 4096, 65536 /* 0x10000 */, 0, nullptr);
+        if (g_hPipe == INVALID_HANDLE_VALUE) {
+            Sleep(1000);
+            continue;
+        }
+        OVERLAPPED ov{};
+        ov.hEvent = CreateEventW(nullptr, TRUE, FALSE, nullptr);
+        BOOL ok = ConnectNamedPipe(g_hPipe, &ov);
+        if (!ok && GetLastError() == ERROR_IO_PENDING) {
+            HANDLE waits[2] = { ov.hEvent, g_hStopEvent };
+            if (WaitForMultipleObjects(2, waits, FALSE, INFINITE) == WAIT_OBJECT_0) {
+                DWORD dummy = 0;
+                ok = GetOverlappedResult(g_hPipe, &ov, &dummy, TRUE);
+            } else {
+                CancelIoEx(g_hPipe, &ov);
+            }
+        }
+        CloseHandle(ov.hEvent);
+        if (ok) {
+            // 0x180171e00 reads Base64 buffer; 0x180172030-branch sets workspace
+            // ("setworkspacefolder: ...") or queues script via 0x180175ae0.
+            dispatch_pipe_payload(g_hPipe);
+            DisconnectNamedPipe(g_hPipe);
+        }
+        CloseHandle(g_hPipe);
+        g_hPipe = INVALID_HANDLE_VALUE;
+    }
+}
+
+// 1.7.4 VA: 0x180170420 (spawned from DllMain @ 0x180170e60 -> 0x180170eac)
+static DWORD WINAPI init_executor_thread(LPVOID) {
+    // 1. Load HKCU\Software\Velocity\LicenseKey; authenticate via 0x180006b60.
+    //    If missing or rejected, RegDeleteValueA("LicenseKey") and show key prompt
+    //    where "Get Key" invokes ShellExecuteA("open", "https://realvelocity.xyz/keysystem") @ 0x18016f4c0.
+    std::string key = reg_read_license_key("Software\\Velocity", "LicenseKey");
+    if (!velocity_v1_authenticate(key)) {
+        reg_delete_value("Software\\Velocity", "LicenseKey");
+        key = show_inproc_keysystem_dialog();
+        if (!velocity_v1_authenticate(key)) {
+            return 0;
+        }
+        reg_write_license_key("Software\\Velocity", "LicenseKey", key);
+    }
+
+    // 2. Shadow-hook Telemetry lifecycle singleton (*(*(RobloxBase + 0x9b33fb0) + 0x18) + 0x10)
+    //    cloning 0x1800 bytes and overwriting vtable[0] -> 0x18019ede0 (0x180170bbc..0x180170c26)
+    uintptr_t** telemetry_obj = *reinterpret_cast<uintptr_t***>(
+        *reinterpret_cast<uintptr_t*>(*reinterpret_cast<uintptr_t*>(rbx_base() + Offsets_1_7_4::telemetry_lifecycle_singleton) + 0x18) + 0x10);
+    void* shadow_vtab = VirtualAlloc(nullptr, 0x1800, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    std::memcpy(shadow_vtab, *telemetry_obj, 0x1800);
+    reinterpret_cast<uintptr_t*>(shadow_vtab)[0] = 0x18019ede0ULL;
+    *telemetry_obj = reinterpret_cast<uintptr_t*>(shadow_vtab);
+
+    // 3. Install engine hooks & start Named Pipe IPC loop
+    install_waiting_hybrid_scripts_hook(); // 0x1801797d0
+    install_runservice_tick_hook();        // 0x18017bd20
+    named_pipe_server_loop();              // 0x180172030
+    return 0;
+}
+
+// 1.7.4 VA: 0x180170e60 (called by _DllMainCRTStartup @ 0x1801c59d0)
+BOOL WINAPI DllMain(HMODULE hModule, DWORD reason, LPVOID) {
+    if (reason == DLL_PROCESS_ATTACH) {
+        DisableThreadLibraryCalls(hModule);
+        g_hModule = hModule; // [0x1802f7bf8]
+        enqueue_worker_thread(init_executor_thread); // 0x18015eff0 -> 0x180170420
+    } else if (reason == DLL_PROCESS_DETACH) {
+        if (g_hStopEvent) SetEvent(g_hStopEvent);
+        if (g_hPipe != INVALID_HANDLE_VALUE) CancelIoEx(g_hPipe, nullptr);
+        for (int i = 0; i < 0x64 && g_pipeRunning; ++i) Sleep(10);
+        if (g_hasConsole) FreeConsole();
+        unhook_subsystems(); // 0x18017bf90
+    }
+    return TRUE;
+}
+
+// ----------------------------------------------------------------------------
+// 3. TASKSCHEDULER, RUNSERVICE, SCRIPTCONTEXT & BYTECODE PIPELINE (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x1801797d0 -> installs Step hook @ 0x18017a6d0
+static void install_waiting_hybrid_scripts_hook() {
+    uintptr_t sched = 0;
+    while ((sched = *reinterpret_cast<uintptr_t*>(rbx_base() + Offsets_1_7_4::taskscheduler_singleton)) == 0) {
+        Sleep(25);
+    }
+    auto acquire_lock = reinterpret_cast<void(*)(void*)>(rbx_base() + Offsets_1_7_4::taskscheduler_lock_acquire);
+    auto release_lock = reinterpret_cast<void(*)(void*)>(rbx_base() + Offsets_1_7_4::srwlock_release);
+
+    acquire_lock(reinterpret_cast<void*>(sched + Offsets_1_7_4::TaskScheduler_Lock));
+    uintptr_t* jobs_start = *reinterpret_cast<uintptr_t**>(sched + Offsets_1_7_4::TaskScheduler_JobsStart);
+    uintptr_t* jobs_end   = *reinterpret_cast<uintptr_t**>(sched + Offsets_1_7_4::TaskScheduler_JobsEnd);
+    for (uintptr_t* it = jobs_start; it < jobs_end; it += 2) {
+        uintptr_t job = *it;
+        if (job && std::strcmp(read_job_name(job), "WaitingHybridScriptsJob") == 0) {
+            void* orig_vtab = *reinterpret_cast<void**>(job);
+            void* shadow_vtab = VirtualAlloc(nullptr, 0x400, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+            std::memcpy(shadow_vtab, orig_vtab, 0x400);
+            reinterpret_cast<uintptr_t*>(shadow_vtab)[1] = 0x18017a6d0ULL; // Step()
+            DWORD old_prot = 0;
+            VirtualProtect(shadow_vtab, 0x400, PAGE_READONLY, &old_prot); // 0x18017994e
+            *reinterpret_cast<void**>(job) = shadow_vtab;
+            break;
+        }
+    }
+    release_lock(reinterpret_cast<void*>(sched + Offsets_1_7_4::TaskScheduler_Lock));
+}
+
+// 1.7.4 VA: 0x18017bd20 -> installs RunService+0x2b8 tick hook @ 0x18017bc20
+static void install_runservice_tick_hook() {
+    uintptr_t run_service = find_datamodel_service("RunService"); // 0x18017be08
+    if (!run_service) return;
+    auto ensure_list = reinterpret_cast<void(*)(uintptr_t)>(rbx_base() + Offsets_1_7_4::rbx_signals_ensure_list);
+    auto sig_connect = reinterpret_cast<void(*)(uintptr_t, void*)>(rbx_base() + Offsets_1_7_4::rbx_signals_connect);
+    ensure_list(run_service + 0x2b8);
+    sig_connect(run_service + 0x2b8, reinterpret_cast<void*>(0x18017bc20ULL));
+}
+
+// 1.7.4 VA: 0x18017bc20 (RunService tick callback)
+static void runservice_tick_callback() {
+    uintptr_t sched = *reinterpret_cast<uintptr_t*>(rbx_base() + Offsets_1_7_4::taskscheduler_singleton);
+    *reinterpret_cast<uint32_t*>(sched + 0x38) = static_cast<uint32_t>(__readgsqword(0x48)); // main TID
+    check_and_attach_script_context(); // 0x18017b760
+}
+
+// 1.7.4 VA: 0x180175e50 (GlobalState + 0x118 XOR decryption verified @ 0x180175fd6..0x18017600c)
+static uintptr_t attach_script_context(uintptr_t script_context, uintptr_t* out_ctx) {
+    auto get_global_state = reinterpret_cast<uintptr_t(*)(uintptr_t, void*, void*)>(
+        rbx_base() + Offsets_1_7_4::scriptcontext_get_globalstate);
+    uint64_t arg1 = 0, arg2 = 0;
+    uintptr_t global_state = get_global_state(
+        script_context + Offsets_1_7_4::ScriptContext_GlobalStateArg, &arg1, &arg2);
+    if (!global_state) return 0;
+
+    uintptr_t p = global_state + Offsets_1_7_4::GlobalState_EncryptedLuaState; // +0x118
+    uint64_t hi32 = (static_cast<uint64_t>(*reinterpret_cast<uint32_t*>(p + 4)) ^ p) << 32;
+    uint64_t lo32 = static_cast<uint64_t>(static_cast<uint32_t>(p) ^ *reinterpret_cast<uint32_t*>(p));
+    uintptr_t L = hi32 | lo32;
+    if (out_ctx && L) {
+        *reinterpret_cast<uintptr_t*>(*out_ctx + 0x68) = L;
+        *reinterpret_cast<uint8_t*>(*out_ctx + 0x50) = 1;
+    }
+    return L;
+}
+
+/* Exact 1.7.4 Disassembly Proof (GlobalState + 0x118 XOR Decryption @ 0x180175fc0..0x18017600c)
+0x180175fc0: 48 8d 8b a0 01 00 00  lea  rcx, [rbx + 0x1a0]       ; ScriptContext + 0x1a0
+0x180175fcf: ff d0                 call rax                       ; getGlobalState (RobloxBase+0x20ac490)
+0x180175fd1: 48 85 c0              test rax, rax
+0x180175fd4: 74 3a                 je   0x180176010
+0x180175fd6: 48 05 18 01 00 00     add  rax, 0x118                ; p = GlobalState + 0x118
+0x180175fdc: 8b 50 04              mov  edx, dword ptr [rax + 4]
+0x180175fdf: 48 33 d0              xor  rdx, rax                   ; hi32 = (*(u32*)(p+4) ^ p) << 32
+0x180175fe2: 48 c1 e2 20           shl  rdx, 0x20
+0x180175fe6: 8b c8                 mov  ecx, eax
+0x180175fe8: 8b 00                 mov  eax, dword ptr [rax]
+0x180175fea: 48 33 c8              xor  rcx, rax                   ; lo32 = ((u32)p ^ *(u32*)p)
+0x180175fed: 48 0b d1              or   rdx, rcx                   ; rdx = L
+0x180175ff0: 48 8b 05 89 1d 18 00  mov  rax, qword ptr [0x1802f7d80]
+0x180175ff7: 48 3b 47 08           cmp  rax, qword ptr [rdi + 8]
+0x180175ffb: 75 13                 jne  0x180176010
+0x180175ffd: 48 8b 07              mov  rax, qword ptr [rdi]
+0x180176000: 48 89 50 68           mov  qword ptr [rax + 0x68], rdx
+0x180176004: 48 85 d2              test rdx, rdx
+0x180176007: 74 07                 je   0x180176010
+0x180176009: 48 8b 07              mov  rax, qword ptr [rdi]
+0x18017600c: c6 40 50 01           mov  byte ptr [rax + 0x50], 1
+*/
+
+// 1.7.4 VA: 0x180175350
+static bool set_thread_identity(uintptr_t L, int32_t identity, bool preserve_bit63) {
+    if (!L || !*reinterpret_cast<uintptr_t*>(L + Offsets_1_7_4::LuaState_ExtraSpace)) return false;
+    if (identity < 0) identity = 0;
+    if (identity > 9) identity = 9;
+    uintptr_t extra = *reinterpret_cast<uintptr_t*>(L + Offsets_1_7_4::LuaState_ExtraSpace);
+    auto id_to_caps = reinterpret_cast<uint64_t(*)(int32_t*)>(rbx_base() + Offsets_1_7_4::identity_to_capabilities);
+    uint64_t caps = id_to_caps(&identity) | 0x3fffffffffff00ULL;
+    if (!preserve_bit63) {
+        caps |= (*reinterpret_cast<uint64_t*>(extra + Offsets_1_7_4::ExtraSpace_Capabilities) & 0x8000000000000000ULL);
+    }
+    *reinterpret_cast<int32_t*>(extra + Offsets_1_7_4::ExtraSpace_Identity)     = identity; // +0x58
+    *reinterpret_cast<uint64_t*>(extra + Offsets_1_7_4::ExtraSpace_Capabilities) = caps;    // +0x80
+    return true;
+}
+
+// 1.7.4 VA: 0x1801752f0 (called from compile_with_encoder @ 0x180175460 -> 0x1800d8bc0)
+static void bytecode_encoder_encode(uint32_t* code, size_t count) {
+    const uint8_t* rbx_op_table = *reinterpret_cast<const uint8_t* const*>(
+        rbx_base() + Offsets_1_7_4::luau_opcode_lookup_ptr);
+    for (size_t i = 0; i < count; ++i) {
+        uint8_t op = static_cast<uint8_t>(code[i] & 0xff);
+        uint8_t mapped = rbx_op_table[(op * 0xe3) & 0xff];
+        code[i] = (code[i] & ~0xffu) | mapped;
+    }
+}
+
+// 1.7.4 VA: 0x180175630 (recursive helper 0x1801755b0)
+static void stamp_proto_capabilities_recursive(uintptr_t proto) {
+    *reinterpret_cast<uint8_t*>(proto + Offsets_1_7_4::Proto_StackHiddenMarker) = 0x7f; // +0x06
+    uintptr_t ud_addr = proto + Offsets_1_7_4::Proto_UserdataObf;                       // +0x70
+    *reinterpret_cast<uintptr_t*>(ud_addr) = ud_addr ^ 0x1802f00f0ULL;
+    int32_t sizep = *reinterpret_cast<int32_t*>(proto + Offsets_1_7_4::Proto_SizeP);    // +0xb4
+    uintptr_t* children = *reinterpret_cast<uintptr_t**>(proto + Offsets_1_7_4::Proto_ChildProtos); // +0x18
+    for (int32_t i = 0; i < sizep; ++i) {
+        stamp_proto_capabilities_recursive(children[i]);
+    }
+}
+
+// ----------------------------------------------------------------------------
+// 4. LOCAL IN-PROCESS "VELOCITY DECOMPILER V1.0.3" (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x18016ae30 -> 0x180160990 -> 0x180198130 (0x180182660 & 0x180197760)
+static int rbx_decompile_local_1_7_4(uintptr_t L) {
+    std::string bytecode = extract_script_bytecode(L); // 0x18016acd0 (uses RSB1 + ZSTD @ 0x180169b10 -> 0x1801a4c10)
+    if (bytecode.empty()) {
+        lua_pushstring(L, "-- no bytecode supplied\n"); // 0x1801984c0
+        return 1;
+    }
+    // 0x180198130 deserializes bytecode (0x180182660), solves shuffled 0x101-byte
+    // Roblox opcode permutation table, lifts CFG/IR -> AST (0x180197760), and
+    // prepends "-- decompiled by Velocity decompiler v1.0.3\n\n" (0x1801978dc).
+    std::string source = lift_luau_bytecode_to_source(bytecode);
+    lua_pushlstring(L, source.data(), source.size());
+    return 1;
+}
+
+// ----------------------------------------------------------------------------
+// 5. DX11 SWAPCHAIN HIJACK, TELEMETRY & RAKNET SHADOW VTABLE HOOKS (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x180112200 (zero d3d11.dll/dxgi.dll static IAT imports)
+static bool install_dx11_swapchain_hijack() {
+    uintptr_t render_job = find_scheduler_job("RenderJob"); // 0x18017a530
+    if (!render_job) return false;
+    uintptr_t rv_wrap  = *reinterpret_cast<uintptr_t*>(render_job + Offsets_1_7_4::RenderJob_RenderViewWrapper);
+    uintptr_t rv       = *reinterpret_cast<uintptr_t*>(rv_wrap + 0x20);
+    uintptr_t dx_wrap  = *reinterpret_cast<uintptr_t*>(rv + 0xd8);
+    IDXGISwapChain* swap_chain = *reinterpret_cast<IDXGISwapChain**>(dx_wrap + 0x80);
+    if (!swap_chain) return false;
+
+    ID3D11Device* dev = nullptr;
+    ID3D11DeviceContext* ctx = nullptr;
+    swap_chain->GetDevice(__uuidof(ID3D11Device), reinterpret_cast<void**>(&dev)); // vtable+0x38
+    dev->GetImmediateContext(&ctx);                                               // vtable+0x140
+    DXGI_SWAP_CHAIN_DESC desc{};
+    swap_chain->GetDesc(&desc);                                                   // vtable+0x60
+    SetWindowLongPtrW(desc.OutputWindow, GWLP_WNDPROC, 0x180112170LL);            // WndProc hook
+
+    void** vtable = *reinterpret_cast<void***>(swap_chain);
+    void** shadow = reinterpret_cast<void**>(VirtualAlloc(nullptr, 0x200, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE));
+    std::memcpy(shadow, vtable, 0x200);
+    shadow[8]  = reinterpret_cast<void*>(0x180112050ULL); // Present (lazy ImGui @ 0x1801119a0 + Drawing @ 0x180111e80)
+    shadow[13] = reinterpret_cast<void*>(0x1801120e0ULL); // ResizeBuffers
+    *reinterpret_cast<void***>(swap_chain) = shadow;
+    return true;
+}
+
+// 1.7.4 VA: 0x18019ede0 (hooked onto Telemetry vtable[0] @ RobloxBase + 0x9b33fb0)
+static void telemetry_lifecycle_hook(void* self, void* arg1, void* arg2, void* event_table) {
+    if (event_table) {
+        std::string event_name;
+        if (extract_event_name(event_table, &event_name) && event_name.size() >= 1 && event_name.size() <= 0x80) {
+            // Enqueues task matching "datamodel_init_begin", "TelemetryProtocol",
+            // or "replicated_first_finished" (0x18019f030) to reset cached DataModel/ScriptContext.
+            enqueue_telemetry_lifecycle_task(event_name); // 0x18015eff0
+        }
+    }
+    call_orig_telemetry_vtable0(self, arg1, arg2, event_table);
+}
+
+// 1.7.4 VA: 0x1801a308c (ClientReplicator) & 0x1801a31aa (Net PacketReceive)
+static void install_raknet_hooks() {
+    uintptr_t client_rep = find_service_child("NetworkClient", "ClientReplicator");
+    if (client_rep && *reinterpret_cast<uintptr_t*>(client_rep) == (rbx_base() + Offsets_1_7_4::raknet_client_replicator_vtab)) {
+        void** shadow = clone_vtable_0x7d0(*reinterpret_cast<void**>(client_rep)); // 0x1801a3000
+        shadow[0x480 / 8] = reinterpret_cast<void*>(0x1801a2d40ULL); // Send hook ("RAKNET!!")
+        *reinterpret_cast<void***>(client_rep) = shadow;
+    }
+    uintptr_t recv_job = find_scheduler_job("Net PacketReceive");
+    if (recv_job) {
+        uintptr_t recv_obj = scan_subobjects_for_vtable(recv_job, rbx_base() + Offsets_1_7_4::raknet_packet_receive_vtable);
+        if (recv_obj) {
+            void** shadow = clone_vtable_0x7d0(*reinterpret_cast<void**>(recv_obj)); // 0x1801a3000
+            shadow[0xa0 / 8] = reinterpret_cast<void*>(0x1801a2550ULL); // Receive hook
+            *reinterpret_cast<void***>(recv_obj) = shadow;
+        }
+    }
+}
+
+/* Exact 1.7.4 Disassembly Proof (DX11 Shadow VTable @ 0x180112493..0x1801124b3)
+0x180112493: 48 8d 05 b6 fb ff ff  lea  rax, [0x180112050]       ; Present hook
+0x18011249a: 49 89 41 40           mov  qword ptr [r9 + 0x40], rax ; Slot 8
+0x18011249e: 48 8d 05 3b fc ff ff  lea  rax, [0x1801120e0]       ; ResizeBuffers hook
+0x1801124a5: 49 89 41 68           mov  qword ptr [r9 + 0x68], rax ; Slot 13
+0x1801124a9: 48 8b 05 40 57 1e 00  mov  rax, qword ptr [0x1802f7bf0]
+0x1801124b0: 4c 89 08              mov  qword ptr [rax], r9        ; swap IDXGISwapChain vtable
+*/
+
+// ----------------------------------------------------------------------------
+// 6. CORE LUAU API IMPLEMENTATIONS (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x180036950 (registered @ 0x180038ab8)
+static bool rbx_checkcaller_1_7_4(uintptr_t L) {
+    uintptr_t extra = *reinterpret_cast<uintptr_t*>(L + Offsets_1_7_4::LuaState_ExtraSpace); // +0x10
+    if (!extra) return true;
+    uintptr_t weak_ref = *reinterpret_cast<uintptr_t*>(extra + Offsets_1_7_4::ExtraSpace_WeakThreadRef); // +0x98
+    if (!weak_ref) return true;
+    return (*reinterpret_cast<int32_t*>(weak_ref + 8) == 0);
+}
+
+// 1.7.4 VA: 0x180037400 (registered @ 0x180038830; LClosure->LClosure @ 0x180037ae0)
+static int rbx_hookfunction_1_7_4(uintptr_t L) {
+    uintptr_t target_cl = lua_toclosure(L, 1);
+    uintptr_t hook_cl   = lua_toclosure(L, 2);
+    uintptr_t orig_clone = clone_closure(L, target_cl); // 0x180036b60
+    register_hook_pair(target_cl, orig_clone);
+
+    uint8_t isC = *reinterpret_cast<uint8_t*>(hook_cl + Offsets_1_7_4::Closure_IsC); // +0x05
+    if (isC == 0) { // LClosure -> LClosure (0x180037ae0..0x180037bd3)
+        *reinterpret_cast<uintptr_t*>(target_cl + Offsets_1_7_4::Closure_Env) =
+            *reinterpret_cast<uintptr_t*>(hook_cl + Offsets_1_7_4::Closure_Env);
+        *reinterpret_cast<uint8_t*>(target_cl + Offsets_1_7_4::Closure_StackSize) =
+            *reinterpret_cast<uint8_t*>(hook_cl + Offsets_1_7_4::Closure_StackSize);
+        *reinterpret_cast<uint8_t*>(target_cl + Offsets_1_7_4::Closure_Preload) =
+            *reinterpret_cast<uint8_t*>(hook_cl + Offsets_1_7_4::Closure_Preload);
+        uint8_t nup = *reinterpret_cast<uint8_t*>(hook_cl + Offsets_1_7_4::Closure_Nupvalues);
+        for (uint8_t i = 0; i < nup; ++i) {
+            copy_tvalue(target_cl + Offsets_1_7_4::Closure_Upvals_Or_CF + i * 0x10,
+                        hook_cl   + Offsets_1_7_4::Closure_Upvals_Or_CF + i * 0x10);
+        }
+        *reinterpret_cast<uint8_t*>(target_cl + Offsets_1_7_4::Closure_Nupvalues) = nup;
+        *reinterpret_cast<uintptr_t*>(target_cl + Offsets_1_7_4::Closure_LP_Or_DebugName) =
+            *reinterpret_cast<uintptr_t*>(hook_cl + Offsets_1_7_4::Closure_LP_Or_DebugName);
+    } else {
+        patch_cclosure_trampoline(L, target_cl, hook_cl); // +0x20 c.f, +0x28 c.cont, +0x30 c.upvals
+    }
+    lua_pushclosure(L, orig_clone);
+    return 1;
+}
+
+// 1.7.4 VA: 0x180168620 -> 0x1800fdc50 (registered @ 0x18016c54e)
+static int rbx_getgc_1_7_4(uintptr_t L) {
+    bool include_tables = lua_toboolean(L, 1);
+    lua_newtable(L);
+    uintptr_t G = *reinterpret_cast<uintptr_t*>(L + Offsets_1_7_4::LuaState_Global); // L + 0x20
+
+    // Walks 10 lua_Page* linked lists (next = *(page + 8)):
+    //   [G + 0x1b8], [G + 0x4b0], and 8 size-class lists [G + 0x2f00 .. G + 0x3830] (stride 0x150)
+    const uint32_t list_offsets[10] = {
+        0x1b8, 0x4b0,
+        0x2f00, 0x3050, 0x31a0, 0x32f0, 0x3440, 0x3590, 0x36e0, 0x3830
+    };
+    for (uint32_t off : list_offsets) {
+        for (uintptr_t page = *reinterpret_cast<uintptr_t*>(G + off);
+             page != 0;
+             page = *reinterpret_cast<uintptr_t*>(page + 8)) {
+            walk_lua_page_push_live_objects(L, G, page, include_tables); // 0x1800fdbb0
+        }
+    }
+    return 1;
+}
+
+// 1.7.4 VA: 0x18002c620 (registered @ 0x18002f0a4)
+static int rbx_sethiddenproperty_1_7_4(uintptr_t L) {
+    uintptr_t inst = lua_checkinstance(L, 1);
+    const char* prop_name = luaL_checkstring(L, 2);
+    uintptr_t prop_desc = lookup_property_descriptor(inst, prop_name);
+    if (!prop_desc) {
+        luaL_error(L, "sethiddenproperty: property '%s' does not exist", prop_name);
+    }
+    // Bit 4 (0x10) of PropertyDescriptor + 0xb4 encodes isScriptable
+    bool is_scriptable = ((*reinterpret_cast<uint32_t*>(prop_desc + Offsets_1_7_4::PropertyDescriptor_Flags) >> 4) & 1) != 0;
+    invoke_property_virtual_setter(inst, prop_desc, L, 3);
+    lua_pushboolean(L, !is_scriptable);
+    return 1;
+}
+
+// 1.7.4 VA: 0x18006e6c0 (firesignal, registered @ 0x1800720a0)
+static int rbx_firesignal_1_7_4(uintptr_t L) {
+    // Unwraps RBXScriptSignal, traverses connection list, invokes each active slot
+    return dispatch_rbx_signal_connections(L, /*deferred=*/false); // 0x18006d9c0
+}
+
+// 1.7.4 VA: 0x18006e200 (replicatesignal, registered @ 0x18007210c)
+static int rbx_replicatesignal_1_7_4(uintptr_t L) {
+    // Validates signal signature and marshals Lua stack args into RBX::Variant
+    // via RobloxBase + 0x1f670d0 (replicatesignal_marshal_var) before engine invoke.
+    return invoke_replicated_signal(L, rbx_base() + Offsets_1_7_4::replicatesignal_marshal_var);
+}
+
+// 1.7.4 VA: 0x18016af80 (getscriptclosure, registered @ 0x18016c6c8)
+static int rbx_getscriptclosure_1_7_4(uintptr_t L) {
+    std::string bc = extract_script_bytecode(L); // 0x18016a930
+    if (bc.empty()) {
+        luaL_error(L, "getscriptclosure: no bytecode");
+    }
+    auto rbx_luau_load = reinterpret_cast<int(*)(uintptr_t, const char*, const char*, size_t, int)>(
+        rbx_base() + Offsets_1_7_4::luau_load); // RobloxBase + 0x200d0d0
+    if (rbx_luau_load(L, "=getscriptclosure", bc.data(), bc.size(), 0) == 0) {
+        stamp_proto_capabilities_recursive(get_top_proto(L)); // 0x1801755b0
+        return 1;
+    }
+    return 0;
+}
+
+/* Exact 1.7.4 Disassembly Proof (getgc 10 lua_Page* Lists @ 0x1800fdc67..0x1800fdd27)
+0x1800fdc67: 48 8b 69 20           mov  rbp, qword ptr [rcx + 0x20] ; G = L->global
+0x1800fdc6e: 48 8b 8d b8 01 00 00  mov  rcx, qword ptr [rbp + 0x1b8] ; list 1
+0x1800fdc8a: e8 21 ff ff ff        call 0x1800fdbb0
+0x1800fdc97: 48 8b 8d b0 04 00 00  mov  rcx, qword ptr [rbp + 0x4b0] ; list 2
+0x1800fdcba: e8 f1 fe ff ff        call 0x1800fdbb0
+0x1800fdcc7: 48 8b 8d 00 2f 00 00  mov  rcx, qword ptr [rbp + 0x2f00] ; size-class 0
+0x1800fdcf7: 48 8b 8d 50 30 00 00  mov  rcx, qword ptr [rbp + 0x3050] ; size-class 1 (+0x150)
+0x1800fdd27: 48 8b 8d a0 31 00 00  mov  rcx, qword ptr [rbp + 0x31a0] ; size-class 2 (+0x150)
+*/
