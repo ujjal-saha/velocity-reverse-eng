@@ -1,0 +1,48 @@
+// ============================================================================
+// RECONSTRUCTED C++ SOURCE & EXACT X64 DISASSEMBLY: Bin\Decompiler.exe
+// File Size : 11,264 bytes
+// SHA-256   : 8424366adc15ddc7556b69cde78b32961eb37add186db364623c368fd0ec3202
+// Format    : Native Windows x64 PE Console Executable (Unpacked, MSVC C++20/14)
+// Status    : Identical across Velocity 1.7.3 and 1.7.4
+// ============================================================================
+//
+// SUMMARY:
+//   Despite its filename, Bin\Decompiler.exe contains NO Luau bytecode
+//   decompiler, NO IPC server, and NO network or filesystem logic.
+//   It is a 5-line dummy placeholder process spawned hidden by VelAPI.cs
+//   (StartCommunication()) and killed on shutdown (StopCommunication()).
+//   All real Luau decompilation ("Velocity decompiler v1.0.3") lives locally
+//   inside RobloxPlayerExecutor.so (1.7.4 VA: 0x18016ae30 -> 0x180198130).
+//
+// ============================================================================
+
+// --- 1. VA-Anchored Reconstructed C++ Source (main @ 0x140001000..0x14000102d) ---
+
+#include <iostream>
+#include <windows.h>
+
+// 1.7.4 VA: 0x140001000 (CRT entry _mainCRTStartup @ 0x1400012d0)
+int main() {
+    if (HWND hwnd = GetConsoleWindow()) {
+        ShowWindow(hwnd, SW_HIDE); // edx = 0 (SW_HIDE)
+    }
+    std::cin.get();                // blocks indefinitely waiting for stdin EOF/byte
+    return 0;
+}
+
+/*
+// --- 2. Exact x64 Disassembly (.text @ 0x140001000..0x14000102d) ---
+
+0x140001000: 48 83 ec 28          sub   rsp, 0x28
+0x140001004: ff 15 f6 0f 00 00    call  qword ptr [rip + 0xff6]    ; KERNEL32.dll!GetConsoleWindow
+0x14000100a: 48 85 c0             test  rax, rax
+0x14000100d: 74 0b                je    0x14000101a
+0x14000100f: 33 d2                xor   edx, edx                   ; SW_HIDE = 0
+0x140001011: 48 8b c8             mov   rcx, rax                   ; hWnd
+0x140001014: ff 15 46 10 00 00    call  qword ptr [rip + 0x1046]   ; USER32.dll!ShowWindow
+0x14000101a: 48 8b 0d 2f 10 00 00 mov   rcx, qword ptr [rip + 0x102f] ; MSVCP140.dll!std::cin
+0x140001021: ff 15 21 10 00 00    call  qword ptr [rip + 0x1021]   ; MSVCP140.dll!std::istream::get
+0x140001027: 33 c0                xor   eax, eax                   ; return 0
+0x140001029: 48 83 c4 28          add   rsp, 0x28
+0x14000102d: c3                   ret
+*/

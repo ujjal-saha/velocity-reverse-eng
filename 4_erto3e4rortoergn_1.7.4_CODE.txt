@@ -1,0 +1,480 @@
+// ============================================================================
+// VA-ANCHORED RECONSTRUCTED C++ PSEUDOCODE (NOT VERBATIM SOURCE)
+// Binary    : update/erto3e4rortoergn.exe (Velocity 1.7.4)
+// SHA-256   : 156aaadca19127d47ace5b91d8e852205254e4a91e3657f66f8e90d47752ecff
+// Size      : 11,442,704 bytes (VMProtect-packed; unpacked in RAM for audit)
+// Target    : RobloxPlayerBeta.exe (version-dd5930ab197f4590)
+// Disasm    : decompiled/erto3e4r_update_ram_disasm.asm
+// ============================================================================
+//
+// AUDIT NOTES:
+//   - erto3e4rortoergn.exe contains ZERO Luau VM or TaskScheduler RVAs.
+//     Its batch patcher only stores Hyperion/anti-tamper patch RVAs inside
+//     runtime heap std::vector<uint64_t> buffers (125 / 16 / 2 in 1.7.4 vs.
+//     133 / 16 / 2 in 1.7.3) plus 10 fixed RVA entries in .data.
+//   - All VAs below are anchored directly to the unpacked 1.7.4 RAM image
+//     (Section 0 .text @ 0x140001000, Section 1 .rdata @ 0x140041000).
+// ============================================================================
+
+#include <windows.h>
+#include <tlhelp32.h>
+#include <wininet.h>
+#include <bcrypt.h>
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+
+// ----------------------------------------------------------------------------
+// 1. DECODED XTEA & SPLITMIX64 STRING / CONFIG TABLE (1.7.4)
+// ----------------------------------------------------------------------------
+// SplitMix64 bytewise keystream decoder: 1.7.4 VA 0x140001f80 (181 callsites)
+// Constants: 0x9e3779b97f4a7c15, 0xbf58476d1ce4e5b9, 0x94d049bb133111eb, 0x61c8864680b583eb
+//
+// Unrolled SSE2 XTEA clusters (8/8 clusters decoded):
+//   - CRT init constants -> .data 0x140366a60..0x140366b80 (fixed patch RVAs)
+//   - Target version prompt : "version-dd5930ab197f4590" (was version-70bb79661b974de9 in 1.7.3)
+//   - Target process / mod  : "RobloxPlayerBeta.exe", "RobloxPlayerBeta.dll"
+//   - Section remap labels  : "BYF", "JUSTMAGIC_"
+//   - Temp DLL drop path    : "%s%sbin\\RobloxPlayerExecutor.so"
+//   - Remote loader target  : "KERNELBASE.dll", "LoadLibraryA"
+//
+// SplitMix64 decoded strings (auth & licensing):
+//   - Auth endpoint         : "https://getvelocity.llc/api/v1/license/auth"
+//   - Protocol tags         : "velocity-v1", "transit-req", "|resp", "hwid"
+//   - Registry storage      : HKCU\Software\Velocity\LicenseKey (0x140366b10 / 0x140366a88)
+//   - HWID source           : HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid
+//   - Response fields       : "token", "product", "expires_at", "hwid_locked",
+//                             "session", "integrity", "server_pub", "TIMESTAMP_SKEW"
+
+// 1.7.4 VA: 0x14004f5a0 (was 0x14004f590 in 1.7.3)
+static constexpr uintptr_t EMBEDDED_SO_VA   = 0x14004f5a0ULL;
+static constexpr uint32_t  EMBEDDED_SO_SIZE = 0x30be00U; // 3,194,368 bytes
+
+// Auth status & encrypted token cache globals (.data)
+static uint8_t  g_auth_verified       = 0; // 1.7.4 VA: 0x140365481
+static uint8_t  g_integrity_checked   = 0; // 1.7.4 VA: 0x140365482
+static uint8_t  g_masked_token[0x800];     // 1.7.4 VA: 0x140365510
+static char     g_temp_so_path[MAX_PATH];  // populated by extract_embedded_so_to_temp
+
+struct TargetCtx {
+    void*  vtable_or_meta; // +0x00
+    void*  reserved_8;     // +0x08
+    HANDLE hProcess;       // +0x10
+};
+
+struct PatchEntry {
+    uintptr_t address;
+    std::vector<uint8_t> bytes;
+};
+
+// Fixed Hyperion/anti-tamper RobloxPlayerBeta.dll RVAs (.data @ 0x140366a60..0x140366b80)
+struct HyperionPatchTable_1_7_4 {
+    // Verified at 1.7.4 VA 0x14001bad0..0x14001bd2e:
+    static constexpr uint64_t RVA_JMP_REL32_1    = 0x7a9114; // [0x140366af0] -> 0xe990 (nop; jmp rel32)
+    static constexpr uint64_t RVA_RET_1          = 0x9663d0; // [0x140366b58] -> 0xc3   (ret)
+    static constexpr uint64_t RVA_RET_2          = 0x8ceeaf; // [0x140366a80] -> 0xc3   (ret)
+    static constexpr uint64_t RVA_MOV_R10B_1_RET = 0x36b630; // [0x140366b80] -> 0xc301b241 (mov r10b, 1; ret)
+    static constexpr uint64_t RVA_JMP_RAX_1      = 0x24ce30; // [0x140366b70] -> 0xe0ff (jmp rax)
+    static constexpr uint64_t RVA_JMP_RAX_2      = 0x7c1e02; // [0x140366b50] -> 0xe0ff (jmp rax)
+    static constexpr uint64_t RVA_NOP_2B         = 0x0e31cc; // [0x140366ac0] -> 0x9090 (nop; nop)
+    static constexpr uint64_t RVA_JMP_REL32_2    = 0xc6a45d; // [0x140366ac8] -> 0xe990 (nop; jmp rel32)
+    static constexpr uint64_t RVA_JMP_REL32_3    = 0xad3454; // [0x140366a60] -> 0xe990 (nop; jmp rel32)
+    static constexpr uint64_t RVA_JMP_REL32_4    = 0xd4ac88; // [0x140366ad8] -> 0xe990 (nop; jmp rel32)
+
+    // Runtime heap std::vector<uint64_t> buffers (1.7.4 counts: 125 / 16 / 2):
+    //   [0x140366aa8..0x140366ab0] -> 125 RVAs (0x588ce0..0x5890c8, e.g. 0x35993..0xdcac12)
+    //   [0x140366b98..0x140366ba0] ->  16 RVAs (0x54e010..0x54e090, e.g. 0x617e0..0xda84be)
+    //   [0x140366a68..0x140366a70] ->   2 RVAs (0x587340..0x587350: 0x7ede0e, 0x9267d8) -> 0xc031 (xor eax, eax)
+};
+
+// ----------------------------------------------------------------------------
+// 2. LOCAL ANTI-DEBUG CHECKS (1.7.4 VA: 0x1400021e0 / 0x140002200 / 0x140002230)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x1400021e0
+static bool check_peb_being_debugged() {
+    const uint8_t* peb = reinterpret_cast<const uint8_t*>(__readgsqword(0x60));
+    return peb[0x02] != 0; // PEB->BeingDebugged
+}
+
+// 1.7.4 VA: 0x140002200
+static bool check_process_heap_flags() {
+    const uint8_t* peb = reinterpret_cast<const uint8_t*>(__readgsqword(0x60));
+    const uint8_t* process_heap = *reinterpret_cast<const uint8_t* const*>(peb + 0x30);
+    if (!process_heap) {
+        return false;
+    }
+    uint32_t flags       = *reinterpret_cast<const uint32_t*>(process_heap + 0x70);
+    uint32_t force_flags = *reinterpret_cast<const uint32_t*>(process_heap + 0x74);
+    return ((flags & 0x40000060U) != 0) || (force_flags != 0);
+}
+
+// 1.7.4 VA: 0x140002230
+static bool check_rdtsc_timing_loop() {
+    uint64_t t0 = __rdtsc();
+    volatile uint32_t acc = 0;
+    for (uint32_t i = 0; i < 0x3e8U; ++i) {
+        acc += i;
+    }
+    uint64_t t1 = __rdtsc();
+    return (t1 - t0) > 0x100000ULL; // flags single-step / instrumentation overhead
+}
+
+/* Exact 1.7.4 Disassembly Proof (Anti-Debug @ 0x1400021e0..0x14000226d)
+0x1400021e0: 65 48 8b 04 25 60 00 00 00   mov  rax, qword ptr gs:[0x60]
+0x1400021e9: 80 78 02 00                  cmp  byte ptr [rax + 2], 0
+0x1400021ed: 0f 95 c0                     setne al
+0x1400021f0: c3                           ret
+---
+0x140002200: 65 48 8b 04 25 60 00 00 00   mov  rax, qword ptr gs:[0x60]
+0x140002209: 48 8b 48 30                  mov  rcx, qword ptr [rax + 0x30]
+0x140002212: f7 41 70 60 00 00 40         test dword ptr [rcx + 0x70], 0x40000060
+0x140002219: 75 09                        jne  0x140002224
+0x14000221b: 83 79 74 00                  cmp  dword ptr [rcx + 0x74], 0
+0x14000221f: 75 03                        jne  0x140002224
+0x140002221: 32 c0                        xor  al, al
+0x140002223: c3                           ret
+*/
+
+// ----------------------------------------------------------------------------
+// 3. VELOCITY-V1 LICENSE AUTHENTICATION & INTEGRITY GATE (1.7.4 VA: 0x140004770)
+// ----------------------------------------------------------------------------
+// Return semantics (verified at callsite 0x140019ed2: cmp al, 2; jb 0x14001a245):
+//   0 = Success (hwid_locked == false)
+//   1 = Success (hwid_locked == true)
+//   2..12 (0x0b = integrity mismatch, 0x0c = network/parse error) = Failure
+
+// 1.7.4 VA: 0x140004770 (14,280 bytes; called from main @ 0x140019ed2)
+static uint8_t authenticate_license_v1(const std::string& license_key) {
+    if (license_key.empty()) {
+        return 2; // "bad key format"
+    }
+
+    // 1. Build hwid & legacy_hwid via HKDF-SHA256(info="hwid") over:
+    //    MachineGuid + CPUID(0) + CPUID(1).edx + C:\ serial + SMBIOS RSMB UUID (or MAC).
+    std::string hwid, legacy_hwid;
+    if (!compute_hwids_hkdf(hwid, legacy_hwid)) {
+        return 3; // "hwid failed"
+    }
+
+    // 2. Ephemeral X25519 keypair + 12-byte BCryptGenRandom nonce + timestamp ->
+    //    HKDF-SHA256(salt="velocity-v1", info="transit-req") -> AES-256-GCM
+    //    AAD = "<pubkey_hex>|<ts>|" -> POST https://getvelocity.llc/api/v1/license/auth
+    std::string resp_json;
+    if (!post_encrypted_auth_json(license_key, hwid, legacy_hwid, resp_json)) {
+        return 0x0c;
+    }
+
+    // 3. Extract {token, product, expires_at, hwid_locked, session};
+    //    Verify server integrity HMAC binding (1.7.4 VA: 0x140006d86 -> 0x14000b930).
+    std::string token, product, expires_at, session;
+    uint8_t hwid_locked = 0; // stored at [rsp + 0x41]
+    bool integrity_ok = verify_server_integrity_hmac(
+        resp_json, token, product, expires_at, &hwid_locked, session);
+
+    // 1.7.4 VA: 0x140006ded -> unconditionally marks integrity check executed
+    g_integrity_checked = 1; // [0x140365482] = 1
+    if (!integrity_ok || token.empty()) {
+        // 1.7.4 VA: 0x140006e58 decodes "integrity" via SplitMix64 (0x140001f80)
+        return 0x0b; // integrity failure
+    }
+
+    // 4. Generate 32-byte random XOR mask (0x140009e70) and mask session token
+    uint8_t xor_mask[32];
+    gen_random_bytes(xor_mask, sizeof(xor_mask));
+    size_t tok_len = (token.size() < sizeof(g_masked_token)) ? token.size() : sizeof(g_masked_token);
+    for (size_t i = 0; i < tok_len; ++i) {
+        g_masked_token[i] = static_cast<uint8_t>(token[i]) ^ xor_mask[i & 31];
+    }
+    SecureZeroMemory(token.data(), token.size());
+    SecureZeroMemory(session.data(), session.size());
+
+    // 5. Local anti-debug verification gate (1.7.4 VA: 0x14000721d..0x14000723e)
+    if (check_peb_being_debugged() || check_process_heap_flags() || check_rdtsc_timing_loop()) {
+        // 1.7.4 VA: 0x1400074c0 -> wipe cached token and clear auth globals
+        SecureZeroMemory(g_masked_token, sizeof(g_masked_token));
+        g_auth_verified = 0;
+        return 0x0b;
+    }
+
+    g_auth_verified = 1; // 1.7.4 VA: 0x140007249 -> xchg [0x140365481], al
+    return hwid_locked;  // 1.7.4 VA: 0x1400074b5 -> movzx eax, byte ptr [rsp + 0x41] (0 or 1)
+}
+
+/* Exact 1.7.4 Disassembly Proof (Post-Auth Integrity & Anti-Debug @ 0x140006d86..0x1400074ba)
+0x140006d86: e8 a5 4b 00 00         call  0x14000b930             ; verify integrity HMAC
+0x140006ded: c6 05 8e e6 35 00 01   mov   byte ptr [0x140365482], 1
+0x140006dfe: 0f 85 1c 03 00 00      jne   0x140007120             ; branch on integrity OK
+...
+0x14000721d: e8 be af ff ff         call  0x1400021e0             ; PEB.BeingDebugged
+0x140007224: 0f 85 96 02 00 00      jne   0x1400074c0             ; wipe token cache
+0x14000722a: e8 d1 af ff ff         call  0x140002200             ; ProcessHeap Flags/ForceFlags
+0x140007231: 0f 85 89 02 00 00      jne   0x1400074c0
+0x140007237: e8 f4 af ff ff         call  0x140002230             ; rdtsc timing loop
+0x14000723e: 0f 85 7c 02 00 00      jne   0x1400074c0
+0x140007244: b8 01 00 00 00         mov   eax, 1
+0x140007249: 86 05 32 e2 35 00      xchg  byte ptr [0x140365481], al
+...
+0x1400074b5: 0f b6 44 24 41         movzx eax, byte ptr [rsp + 0x41] ; return hwid_locked (0 or 1)
+0x1400074ba: e9 be 09 00 00         jmp   0x140007e7d
+*/
+
+// ----------------------------------------------------------------------------
+// 4. "VELOCITY KEY SYSTEM" WIN32 DIALOG (1.7.4 VA: 0x140018840)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x140018840
+static INT_PTR prompt_velocity_key_dialog(std::string& out_key) {
+    // Constructs an in-memory DLGTEMPLATE titled "Velocity Key System",
+    // subclasses child controls with property "VcyCtrl" for hover animation timers,
+    // and runs DialogBoxIndirectParamW. "Get Key" (WM_COMMAND) invokes ShellExecuteA
+    // on "https://realvelocity.xyz/keysystem". On submit, writes out_key and closes.
+    DLGTEMPLATE dlg{};
+    dlg.style = WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_CENTER;
+    return DialogBoxIndirectParamW(GetModuleHandleW(nullptr), &dlg, nullptr, nullptr,
+                                   reinterpret_cast<LPARAM>(&out_key));
+}
+
+// ----------------------------------------------------------------------------
+// 5. SECTION REMAPPING, BATCH PATCHER, PAYLOAD WRITER & POOLPARTY (1.7.4)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x140014600..0x1400156e0
+static bool remap_byf_sections_via_justmagic(TargetCtx* ctx, uintptr_t rbx_dll_base) {
+    MEMORY_BASIC_INFORMATION mbi{};
+    uintptr_t cursor = rbx_dll_base;
+    while (VirtualQueryEx(ctx->hProcess, reinterpret_cast<LPCVOID>(cursor), &mbi, sizeof(mbi)) == sizeof(mbi)) {
+        // Matches committed PAGE_EXECUTE_READ regions carrying Hyperion's XTEA-decrypted "BYF" marker
+        if (mbi.State == MEM_COMMIT && (mbi.Protect & PAGE_EXECUTE_READ)) {
+            std::vector<uint8_t> shadow_copy(mbi.RegionSize);
+            SIZE_T bytes_read = 0;
+            if (ReadProcessMemory(ctx->hProcess, mbi.BaseAddress, shadow_copy.data(),
+                                  mbi.RegionSize, &bytes_read) &&
+                bytes_read >= 4 && std::memcmp(shadow_copy.data(), "BYF", 3) == 0) {
+                // Allocates an NtCreateSection backed by "JUSTMAGIC_<id>", copies region bytes,
+                // calls NtUnmapViewOfSection on mbi.BaseAddress, and remaps via NtMapViewOfSection
+                // with PAGE_EXECUTE_READWRITE so Hyperion's view becomes writable.
+                HANDLE hSection = nullptr;
+                if (create_named_section_for_region("JUSTMAGIC_", shadow_copy, &hSection)) {
+                    unmap_and_remap_view(ctx->hProcess, mbi.BaseAddress, hSection);
+                }
+            }
+        }
+        cursor = reinterpret_cast<uintptr_t>(mbi.BaseAddress) + mbi.RegionSize;
+    }
+    return true;
+}
+
+// 1.7.4 VA: 0x14001c460..0x14001c61e (conditional branch loop) -> 0x1400131c0 (commit)
+static bool stage_and_commit_hyperion_patches(TargetCtx* ctx, uintptr_t rbx_dll_base) {
+    std::vector<PatchEntry> queue;
+
+    // 1. Stage 10 fixed RobloxPlayerBeta.dll RVA patches (0x14001bad0..0x14001bd2e)
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_REL32_1,    { 0x90, 0xe9 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_RET_1,          { 0xc3 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_RET_2,          { 0xc3 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_MOV_R10B_1_RET, { 0x41, 0xb2, 0x01, 0xc3 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_RAX_1,      { 0xff, 0xe0 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_RAX_2,      { 0xff, 0xe0 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_NOP_2B,         { 0x90, 0x90 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_REL32_2,    { 0x90, 0xe9 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_REL32_3,    { 0x90, 0xe9 } });
+    queue.push_back({ rbx_dll_base + HyperionPatchTable_1_7_4::RVA_JMP_REL32_4,    { 0x90, 0xe9 } });
+
+    // 2. Iterate 125-entry heap std::vector<uint64_t> ([0x140366aa8..0x140366ab0]):
+    //    Reads opcode byte at rbx_dll_base + rva; rewrites Jcc (0x0f 0x8x -> 0x90 0xe9; 0x7x -> 0xeb)
+    extern const std::vector<uint64_t> g_jcc_rvas_125;
+    for (uint64_t rva : g_jcc_rvas_125) {
+        uint8_t opcode = 0;
+        if (ReadProcessMemory(ctx->hProcess, reinterpret_cast<LPCVOID>(rbx_dll_base + rva), &opcode, 1, nullptr)) {
+            if (opcode == 0x0f) {
+                queue.push_back({ rbx_dll_base + rva, { 0x90, 0xe9 } });
+            } else if ((opcode & 0xf0) == 0x70) {
+                queue.push_back({ rbx_dll_base + rva, { 0xeb } });
+            }
+        }
+    }
+
+    // 3. Iterate 16-entry NOP vector ([0x140366b98]) and 2-entry zero-return vector ([0x140366a68])
+    extern const std::vector<uint64_t> g_nop_rvas_16;
+    extern const std::vector<uint64_t> g_xor_eax_rvas_2; // { 0x7ede0e, 0x9267d8 }
+    for (uint64_t rva : g_nop_rvas_16) {
+        queue.push_back({ rbx_dll_base + rva, { 0x90, 0x90 } });
+    }
+    for (uint64_t rva : g_xor_eax_rvas_2) {
+        queue.push_back({ rbx_dll_base + rva, { 0x31, 0xc0 } }); // xor eax, eax
+    }
+
+    // 4. Commit via 0x1400131c0: VirtualProtectEx(RWX=0x40) -> WriteProcessMemory -> VirtualProtectEx(old)
+    for (const PatchEntry& e : queue) {
+        DWORD old_prot = 0;
+        if (!VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                              e.bytes.size(), PAGE_EXECUTE_READWRITE, &old_prot)) {
+            return false;
+        }
+        BOOL ok = WriteProcessMemory(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                                     e.bytes.data(), e.bytes.size(), nullptr);
+        VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(e.address),
+                         e.bytes.size(), old_prot, &old_prot);
+        if (!ok) return false;
+    }
+    return true;
+}
+
+// 1.7.4 VA: 0x14001be30..0x14001beea (inline hook target resolved via 0x140019750)
+static bool patch_remote_ntcreatesection(TargetCtx* ctx, DWORD pid) {
+    HMODULE local_nt = GetModuleHandleA("ntdll.dll");
+    uintptr_t local_fn = reinterpret_cast<uintptr_t>(GetProcAddress(local_nt, "NtCreateSection"));
+    uintptr_t remote_nt = find_remote_module_base(pid, "ntdll.dll");
+    uintptr_t remote_fn = remote_nt + (local_fn - reinterpret_cast<uintptr_t>(local_nt));
+
+    uint8_t prologue[16]{};
+    if (!ReadProcessMemory(ctx->hProcess, reinterpret_cast<LPCVOID>(remote_fn), prologue, 5, nullptr)) {
+        return false;
+    }
+    // 0x140019750 follows E9 rel32 or FF 25 [mem] inline hook jump to target `rdi`
+    uintptr_t hook_target = resolve_inline_hook_target(ctx->hProcess, remote_fn, prologue);
+    if (!hook_target) {
+        return true; // unhooked
+    }
+
+    const uint16_t jmp_short_neg18 = 0xe8eb; // EB E8 = jmp short -0x18 (never restored)
+    DWORD old_prot = 0;
+    VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(hook_target & ~0xfffULL),
+                     0x1000, PAGE_EXECUTE_READWRITE, &old_prot);
+    WriteProcessMemory(ctx->hProcess, reinterpret_cast<LPVOID>(hook_target),
+                       &jmp_short_neg18, sizeof(jmp_short_neg18), nullptr);
+    VirtualProtectEx(ctx->hProcess, reinterpret_cast<LPVOID>(hook_target & ~0xfffULL),
+                     0x1000, old_prot, &old_prot);
+    return true;
+}
+
+// 1.7.4 VA: 0x1400129ed..0x140012de0 (actual CreateFileA/WriteFile @ 0x140012b7f..0x140012c0a)
+static const char* extract_embedded_so_to_temp() {
+    char temp_dir[MAX_PATH]{};
+    DWORD n = GetTempPathA(MAX_PATH, temp_dir);
+    if (n == 0 || n >= MAX_PATH - 32) {
+        return nullptr;
+    }
+    const char* sep = (temp_dir[n - 1] == '\\') ? "" : "\\";
+    std::snprintf(g_temp_so_path, sizeof(g_temp_so_path),
+                  "%s%sbin\\RobloxPlayerExecutor.so", temp_dir, sep); // XTEA-decrypted format
+    ensure_bin_subdir(temp_dir);
+
+    HANDLE hFile = CreateFileA(g_temp_so_path, GENERIC_WRITE, 0, nullptr,
+                               CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (hFile == INVALID_HANDLE_VALUE) {
+        return g_temp_so_path;
+    }
+    DWORD written = 0;
+    BOOL ok = WriteFile(hFile, reinterpret_cast<LPCVOID>(EMBEDDED_SO_VA),
+                        EMBEDDED_SO_SIZE, &written, nullptr);
+    CloseHandle(hFile);
+    if (!ok || written != EMBEDDED_SO_SIZE) {
+        DeleteFileA(g_temp_so_path);
+    }
+    return g_temp_so_path;
+}
+
+/* Exact 1.7.4 Disassembly Proof (Extract SO @ 0x140012b86..0x140012be5)
+0x140012ba1: ff 15 e1 e4 02 00      call  qword ptr [KERNEL32!CreateFileA]
+0x140012baa: 48 83 f8 ff            cmp   rax, -1
+0x140012bae: 74 5a                  je    0x140012c0a
+0x140012bbe: 41 b8 00 be 30 00      mov   r8d, 0x30be00           ; 3,194,368 bytes
+0x140012bc4: 48 8d 15 d5 c9 03 00   lea   rdx, [0x14004f5a0]      ; embedded .so in .rdata
+0x140012bce: ff 15 a4 e4 02 00      call  qword ptr [KERNEL32!WriteFile]
+0x140012bd8: 81 7c 24 40 00 be 30 00 cmp  dword ptr [rsp + 0x40], 0x30be00
+0x140012be5: ff 15 ad e4 02 00      call  qword ptr [KERNEL32!CloseHandle]
+*/
+
+// 1.7.4 VA: 0x140011c80..0x14001298c -> PoolParty Variant 7 @ 0x140016df0..0x14001733e
+static bool inject_via_rx_cave_and_poolparty(TargetCtx* ctx, DWORD pid, const char* dll_path) {
+    // 1. Write DLL path into remote PAGE_READWRITE page
+    size_t path_len = std::strlen(dll_path) + 1;
+    LPVOID remote_path = VirtualAllocEx(ctx->hProcess, nullptr, path_len,
+                                        MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE);
+    if (!remote_path) return false;
+    WriteProcessMemory(ctx->hProcess, remote_path, dll_path, path_len, nullptr);
+
+    // 2. Resolve remote KERNELBASE.dll!LoadLibraryA and patch the 545-byte stub
+    //    (0x140011a50..0x140011c70) sentinels:
+    //      0xaabbccddeefa -> remote_loadlib (0x1400123c8)
+    //      0xaabbccddeefb -> remote_path    (0x140012401)
+    //    Stub ASCII-lowercases [r8] and verifies substring "robloxplayerexecutor.so"
+    //    before tail-jumping (`jmp rax`) to LoadLibraryA(remote_path).
+    uintptr_t remote_loadlib = resolve_remote_export(pid, "KERNELBASE.dll", "LoadLibraryA");
+    uintptr_t remote_cave = find_remote_rx_code_cave(ctx->hProcess, 545); // 0x140016990
+    if (!remote_cave || !remote_loadlib) return false;
+    write_patched_stub_to_rx_cave(ctx->hProcess, remote_cave, remote_loadlib, remote_path);
+
+    // 3. PoolParty Variant 7 (0x140016df0..0x14001733e):
+    //    Enumerate ProcessHandleInformation (0x33), DuplicateHandle, check
+    //    ObjectTypeInformation (2) == L"IoCompletion", locate 0x48 zero bytes in
+    //    PAGE_READWRITE memory, write TP_DIRECT{ .Callback (+0x38) = remote_cave },
+    //    and invoke ZwSetIoCompletion(hIoComp, remote_tp_direct, 0, 0, 0).
+    HANDLE hIoComp = find_duplicated_iocompletion_handle(ctx->hProcess);
+    uintptr_t remote_tp_direct = scan_remote_rw_zero_bytes(ctx->hProcess, 0x48);
+    if (!hIoComp || !remote_tp_direct) return false;
+
+    uint8_t tp_direct[0x48]{};
+    *reinterpret_cast<uint64_t*>(tp_direct + 0x38) = remote_cave; // Callback
+    WriteProcessMemory(ctx->hProcess, reinterpret_cast<LPVOID>(remote_tp_direct),
+                       tp_direct, sizeof(tp_direct), nullptr);
+    NtStatus st = ZwSetIoCompletion(hIoComp, reinterpret_cast<PVOID>(remote_tp_direct), nullptr, 0, 0);
+    CloseHandle(hIoComp);
+    return st >= 0;
+}
+
+/* Exact 1.7.4 Disassembly Proof (NtCreateSection Patch @ 0x14001be40..0x14001bebf)
+0x14001be40: 66 c7 44 24 30 eb e8   mov   word ptr [rsp + 0x30], 0xe8eb ; EB E8 = jmp short -0x18
+0x14001be9b: ff 15 67 52 02 00      call  qword ptr [KERNEL32!VirtualProtectEx] ; PAGE_EXECUTE_READWRITE
+0x14001bebf: ff 15 e3 51 02 00      call  qword ptr [KERNEL32!WriteProcessMemory]
+*/
+
+// ----------------------------------------------------------------------------
+// 6. MAIN INJECTOR ENTRY FLOW (1.7.4 VA: 0x140019c00..0x14001bf40)
+// ----------------------------------------------------------------------------
+
+// 1.7.4 VA: 0x140019c00 (auth callsite @ 0x140019ed2)
+int injector_main_1_7_4(int argc, char** argv) {
+    if (argc < 2) return 1;
+    DWORD target_pid = static_cast<DWORD>(std::strtoul(argv[1], nullptr, 10));
+
+    // 1. Load saved key from HKCU\Software\Velocity\LicenseKey; authenticate via 0x140004770
+    std::string key = read_registry_license_key("Software\\Velocity", "LicenseKey");
+    uint8_t auth_rc = authenticate_license_v1(key); // 1.7.4 callsite 0x140019ed2
+    if (auth_rc >= 2) {                             // 0x140019ed7: cmp al, 2; jb 0x14001a245
+        if (prompt_velocity_key_dialog(key) != IDOK) return 1;
+        auth_rc = authenticate_license_v1(key);
+        if (auth_rc >= 2) return 1;
+        save_registry_license_key("Software\\Velocity", "LicenseKey", key);
+    }
+
+    // 2. Verify RobloxPlayerBeta.exe module & version "version-dd5930ab197f4590"
+    uintptr_t rbx_exe_base = 0, rbx_dll_base = 0;
+    if (!find_remote_module(target_pid, "RobloxPlayerBeta.exe", &rbx_exe_base) ||
+        !verify_roblox_client_version(target_pid, "version-dd5930ab197f4590")) {
+        MessageBoxA(nullptr,
+            "Velocity currently supports version-dd5930ab197f4590",
+            "Velocity", MB_ICONERROR);
+        return 1;
+    }
+    find_remote_module(target_pid, "RobloxPlayerBeta.dll", &rbx_dll_base);
+
+    // 3. Open target process, remap "BYF" via "JUSTMAGIC_", apply batch + NtCreateSection patches,
+    //    drop embedded RobloxPlayerExecutor.so, and inject via PoolParty Variant 7.
+    TargetCtx ctx{};
+    ctx.hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, target_pid);
+    if (!ctx.hProcess) return 1;
+
+    remap_byf_sections_via_justmagic(&ctx, rbx_dll_base);      // 0x140014600
+    stage_and_commit_hyperion_patches(&ctx, rbx_dll_base);     // 0x14001ba50..0x14001c61e
+    patch_remote_ntcreatesection(&ctx, target_pid);            // 0x14001be30..0x14001beea
+    const char* so_path = extract_embedded_so_to_temp();       // 0x140012b7f..0x140012c0a
+    inject_via_rx_cave_and_poolparty(&ctx, target_pid, so_path); // 0x140011c80 -> 0x140016df0
+
+    CloseHandle(ctx.hProcess);
+    return 0;
+}

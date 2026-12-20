@@ -1,0 +1,219 @@
+================================================================================
+VELOCITY 1.7.4 TECHNICAL AUDIT & 1.7.3 -> 1.7.4 DELTA REPORT
+Target Roblox Client: version-dd5930ab197f4590 (1.7.4)
+Prior Roblox Client : version-70bb79661b974de9 (1.7.3)
+Audit Mode          : Read-only static disassembly + RAM-unpacked image analysis
+================================================================================
+
+1. VERIFIED FILE INVENTORY & SHA-256 HASHES
+--------------------------------------------------------------------------------
+All managed assemblies and shared support binaries match identically between
+1.7.3 and 1.7.4; only current_version.txt, erto3e4rortoergn.exe, and
+RobloxPlayerExecutor.so were updated for Roblox version-dd5930ab197f4590.
+
+[Velocity 1.7.4 Update Binaries (Bin/)]
+File                      Size (B)   SHA-256
+------------------------  ---------  ----------------------------------------------------------------
+current_version.txt               5  b4767a7b3482b4c3053c2543d24af0e9cf2443c21f235eeaf63a220b55006176
+Decompiler.exe               11,264  8424366adc15ddc7556b69cde78b32961eb37add186db364623c368fd0ec3202
+erto3e4rortoergn.exe     11,442,704  156aaadca19127d47ace5b91d8e852205254e4a91e3657f66f8e90d47752ecff
+RobloxPlayerExecutor.so   3,194,368  a8135155d6027ba1bd602517778524c9947dcdd1dc02b91a7e3c5080c4592b5b
+VMProtectSDK64.dll          127,824  d43329ee5af52665bc4afc3f7dcbe1d8aa13528f49d7580df15a9c9ced50c0ca
+
+[Shared UI / API Assemblies (Root)]
+File                      Size (B)   SHA-256
+------------------------  ---------  ----------------------------------------------------------------
+VelocityLite.exe            238,080  c4c0b8e1593bc5481521cecfce00b953e3ee6d7323b98e7ddf2e8c90a78ce545
+VelocityLite.dll         19,463,168  3867a2b72d32cf68210086edf0c94305578c3dbadbeb3f2bdabb3f79888bd9f7
+VelocityApi.dll              22,016  9945bf0b137c9f60e4fdd18e8d77b1e7c874936d6993d9e29b70820ba39a607c
+
+[Prior 1.7.3 Binaries That Changed in 1.7.4]
+File                      Size (B)   SHA-256 (1.7.3)
+------------------------  ---------  ----------------------------------------------------------------
+current_version.txt               5  179f9b723b6508aa1d6ce99991e8cd549ca819ee1b9b6102396c47815beffaaf
+erto3e4rortoergn.exe     11,442,704  6257b2813f0bb97f6ecda07c4576664ff6ba661b7a7020d73a218ed38253632f
+RobloxPlayerExecutor.so   3,194,368  18f3a30892a7264e2a5a95182550fdbbb02da6d120a68789c7f53b64b1bb161a
+
+Note on RobloxPlayerExecutor.so: Despite its ".so" extension, it is an unpacked
+native Windows x64 PE DLL (MZ + PE\0\0, Machine = 0x8664, IMAGE_FILE_DLL set,
+ImageBase = 0x180000000, 1.7.4 EntryPoint = 0x1801c59d0).
+
+
+2. END-TO-END EXECUTION ARCHITECTURE (1.7.4)
+--------------------------------------------------------------------------------
+VelocityLite.exe (x64 .NET 10 Apphost)
+  └─▶ VelocityLite.dll (.NET 10 WPF IDE + embedded Monaco_Editor.zip)
+        ├─▶ DefenderControl.CheckAndWarnAsync(): hidden read-only PowerShell
+        │     querying Get-MpComputerStatus & Get-MpPreference (never writes)
+        └─▶ VelocityApi.dll (VelAPI.StartCommunication())
+              ├─▶ AutoUpdate(): fetches realvelocity.xyz/assets/download_links.json
+              │     & current_version.txt; AES-256-GCM decrypts L1/L2 URLs and
+              │     overwrites Bin\Decompiler.exe & Bin\erto3e4rortoergn.exe
+              │     with NO Authenticode/Ed25519 signature or SHA-256 check
+              ├─▶ Spawns Bin\Decompiler.exe (dummy ShowWindow(SW_HIDE)+cin.get())
+              └─▶ Attach(pid) -> spawns Bin\erto3e4rortoergn.exe <pid> (UAC admin)
+                    ├─▶ Authenticates against getvelocity.llc/api/v1/license/auth
+                    │     (velocity-v1: X25519 + HKDF-SHA256 + AES-256-GCM)
+                    │     using HKCU\Software\Velocity\LicenseKey (or dialog)
+                    ├─▶ Verifies RobloxPlayerBeta.exe (version-dd5930ab197f4590)
+                    ├─▶ Remaps "BYF" Hyperion view via "JUSTMAGIC_" section
+                    ├─▶ Batch-patches RobloxPlayerBeta.dll via runtime heap
+                    │     std::vector<uint64_t> buffers (125 / 16 / 2 + 10 fixed)
+                    ├─▶ Patches ntdll!NtCreateSection hook target (2B: EB E8)
+                    ├─▶ Extracts embedded 3,194,368B RobloxPlayerExecutor.so
+                    │     (1.7.4 VA 0x14004f5a0) -> %TEMP%\bin\RobloxPlayerExecutor.so
+                    ├─▶ Writes 545B LoadLibraryA stub into remote RX code cave
+                    └─▶ PoolParty Variant 7 (IoCompletion + TP_DIRECT +
+                          ZwSetIoCompletion) loads RobloxPlayerExecutor.so inside
+                          RobloxPlayerBeta.exe
+                            └─▶ DllMain (0x180170e60) -> InitThread (0x180170420)
+                                  ├─▶ Re-validates license (0x180006b60)
+                                  ├─▶ Shadow-hooks Telemetry (0x09b33fb0 -> 0x18019ede0)
+                                  ├─▶ Shadow-hooks WaitingHybridScriptsJob (0x1801797d0)
+                                  ├─▶ Hooks RunService+0x2b8 tick (0x18017bd20)
+                                  ├─▶ Hijacks DX11 IDXGISwapChain Present (0x180112200)
+                                  ├─▶ Hooks RakNet Send/Recv (0x0766deb0 / 0x075b0a90)
+                                  └─▶ Serves Base64 scripts on named pipe:
+                                        \\.\pipe\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_<pid>
+
+
+3. AUDIT CORRECTIONS RESOLVED IN THIS DOCUMENT
+--------------------------------------------------------------------------------
+1) Injector RVA Clarified: erto3e4rortoergn.exe contains ZERO Luau VM or
+   TaskScheduler RVAs. Its batch patcher only patches Hyperion / anti-tamper
+   checks in RobloxPlayerBeta.dll using RVAs unpacked at runtime into private
+   heap std::vector<uint64_t> buffers (133/16/2 in 1.7.3; 125/16/2 in 1.7.4),
+   plus 10 fixed RVA entries in .data (0x140366a60..0x140366b80).
+2) No "VMProtect Black Box": Both 1.7.3 and 1.7.4 erto3e4rortoergn.exe were
+   dynamically unpacked in RAM (Section 0 .text @ 0x140001000, Section 1 .rdata
+   @ 0x140041000) and fully disassembled/audited.
+3) Corrected Roblox Symbol Labels:
+   - 1.7.3: 0x1fa1560 -> 1.7.4: 0x0200d0d0 is Roblox luau_load
+     (called by getscriptclosure).
+   - 1.7.3: 0x1efbc30 -> 1.7.4: 0x01f670d0 is the replicatesignal
+     Lua-stack-to-Variant marshaler (called only by 1.7.4 0x18006e200).
+4) Exact 1.7.4 VAs: All native VAs in files 4 and 5 are anchored to the unpacked
+   1.7.4 binaries (update/RobloxPlayerExecutor.so, reports/phase6_update_so_scan.json,
+   and decompiled/erto3e4r_update_ram_disasm.asm).
+
+
+4. SIDE-BY-SIDE 1.7.3 vs. 1.7.4 PARITY & OFFSET DELTA TABLE
+--------------------------------------------------------------------------------
+[A. Structural & Scan Parity Metrics]
+Metric                                     1.7.3                1.7.4
+-----------------------------------------  -------------------  -------------------
+Target Roblox Version                      version-70bb7966...  version-dd5930ab...
+RobloxPlayerExecutor.so Size (bytes)       3,194,368            3,194,368
+RobloxPlayerExecutor.so .pdata Functions   7,466                7,470
+GetModuleHandleA(NULL) Callsites           52                   52
+Unique Rebased Roblox RVAs (.CRT$XCU)      38                   38
+Tracked String Xrefs                       125                  125
+Embedded .so VA in erto3e4rortoergn.exe    0x14004f590          0x14004f5a0
+Injector Heap Patch Vector Counts          133 / 16 / 2         125 / 16 / 2
+Injector SplitMix64 (0x140001f80) Calls    154                  181
+
+[B. Engine & Luau Struct Offset Shifts]
+Structure / Field                    1.7.3 Offset    1.7.4 Offset    Notes
+-----------------------------------  --------------  --------------  --------------------------------------
+ScriptContext -> getGlobalState arg  +0x1a0          +0x1a0          Unchanged
+ScriptContext -> ScriptScheduler     +0xa60          +0xa78          Passed to task_defer
+GlobalState -> encrypted lua_State*  +0x210          +0x118          1.7.3: split-32-bit sub; 1.7.4: split-32-bit XOR with p
+lua_State -> ExtraSpace*             +0x60           +0x10           Shifted in 1.7.4 Luau/Roblox layout
+lua_State -> L->base / L->top        +0x20 / +0x38   +0x30 / +0x18   L->global at +0x20, L->ci at +0x40
+ExtraSpace -> WeakThreadRef*         +0x70           +0x98           checkcaller reads *(weak_ref + 8)==0
+ExtraSpace -> Identity (int64/32)    +0x78           +0x58           setidentity clamps [0..9]
+ExtraSpace -> Capabilities (uint64)  +0x40           +0x80           OR'd with 0x3fffffffffff00ULL
+Closure -> isC / nupvalues           +0x03 / +0x05   +0x05 / +0x06   LClosure/CClosure header shifted
+Closure -> stacksize / preload       +0x04 / +0x06   +0x03 / +0x04   Verified in hookfunction (0x180037ae0)
+Proto -> stackhidden marker (0x7f)   +0x07           +0x06           Verified in setstackhidden (0x180175690)
+Proto -> userdata (XOR [0x1802f00f0])+0x28           +0x70           XOR'd with (proto + 0x70)
+Proto -> sizep / child protos        +0x9c / +0x90   +0xb4 / +0x18   Recursive child Proto stamping
+
+[C. Complete 38-Entry RobloxPlayerBeta.exe RVA Delta Table (1.7.3 -> 1.7.4)]
+#   1.7.3 RVA   1.7.4 RVA   Xrefs  1.7.4 .so Caller(s)          Verified Role / Symbol
+--  ----------  ----------  -----  ---------------------------  ----------------------------------------
+ 0  0x0008840   0x0008840       1  0x180175350                  get_or_alloc_extraspace
+ 1  0x0009bb0   0x0009a70       4  0x1801768b0, 0x180179720..   SRWLock / mutex slow-path release
+ 2  0x082ff90   0x08302f0       2  0x18002aca0, 0x18002c620     SharedString / property lookup helper
+ 3  0x1527330   0x155f4d0       1  0x180028afd                  Instance / Lua bridge helper
+ 4  0x1d4f3e0   0x1da75d0       0  (CRT-initialized only)       Unused / legacy rebased global slot
+ 5  0x1d8ceb0   0x1dead50       1  0x180176a20                  Instance / ClassDescriptor helper
+ 6  0x1d8eb40   0x1dec9e0       1  0x180175350                  identity_to_capabilities(&identity)
+ 7  0x1efbc30   0x1f670d0       1  0x18006e200                  replicatesignal Lua-stack-to-Variant marshaler
+ 8  0x1f91900   0x1ffd4c0       9  0x1800285a1, 0x180032090..   RBX::Instance lua_pushinstance bridge
+ 9  0x1fa1560   0x200d0d0       1  0x18016af80                  luau_load (called by getscriptclosure)
+10  0x1fe5540   0x2053200       1  0x18016b510                  ModuleScript require / loader helper
+11  0x2044d70   0x20ac490       1  0x180175e50                  RBX::ScriptContext::getGlobalState
+12  0x207bfb0   0x20e9fd0       3  0x18006c050, 0x1800744b0..   RBX::ScriptContext::task_defer
+13  0x244a3f0   0x24c6e90       0  (CRT-initialized only)       Unused / legacy rebased global slot
+14  0x247a490   0x24f7560       0  (CRT-initialized only)       Unused / legacy rebased global slot
+15  0x3080820   0x34f4ea0       1  0x1801768b0                  FFlag / FastLog registry singleton getter
+16  0x3080de0   0x34f5460       1  0x1801768b0                  FFlag / FastLog map lookup
+17  0x3523ed0   0x394e4b0       1  0x1801768b0                  SRWLock / mutex slow-path acquire
+18  0x3524830   0x394ee20       2  0x1801797d0, 0x18017a2f0     TaskScheduler lock acquire
+19  0x4ec5090   0x4f93fa0       4  0x18002aca0                  PropertyDescriptor / Reflection helper
+20  0x4ec5610   0x4f94520       3  0x18002a820, 0x18017b760..   RBX::Signals / node allocator
+21  0x4ed9070   0x4fa7e60       1  0x1800679b0                  RBX::StandardOut::print
+22  0x4ed9860   0x4fa8650       2  0x18017b760, 0x18017bd20     RBX::Signals::connect (RunService+0x2b8)
+23  0x4eda770   0x4fa9560       1  0x18017bd20                  RBX::Signals::ensure_signal_list
+24  0x4ee59b0   0x4fb47a0       1  0x18002c620                  Reflection / Property invoke helper
+25  0x4f022c0   0x4fd1110       1  0x18016cfe0                  FFlag / FastVar write helper
+26  0x4f02dc0   0x4fd1c10       2  0x18016cfe0, 0x18016d420     FFlag / FastVar read/set
+27  0x6ae6e70   0x6c1b180      20  0x1800f9800, 0x180106570..   luaH_dummynode
+28  0x6ae6fb8   0x6c1b2c8     593  0x180011a10, 0x180011cd0..   luaO_nilobject
+29  0x744fdf0   0x75b0a90       1  0x1801a31aa                  RakNet Net PacketReceive vtable
+30  0x7533430   0x766deb0       1  0x1801a308c                  RakNet ClientReplicator vtable
+31  0x76a9b20   0x77e8880       5  0x180012bab, 0x1801752f0..   Luau opcode/bytecode lookup table ptr
+32  0x76acfa0   0x77ebdf0       2  0x1800f73b0, 0x18010e3c0     Luau bytecode/type descriptor global
+33  0x8920778   0x8a92788       1  0x180175350                  ExtraSpace / thread-context manager ptr
+34  0x8975cf8   0x8afb488       1  0x1801768b0                  FFlag / FastLog singleton ptr
+35  0x897eb28   0x8b03b58       2  0x18016cfe0, 0x18016d420     FFlag / FastVar singleton ptr
+36  0x99c3990   0x9b33fb0       1  0x180170420                  Telemetry lifecycle singleton (vtable[0])
+37  0x9aae938   0x9c22af8       1  0x1801797d0                  RBX::TaskScheduler::singleton()
+
+
+5. PHASE 9 ADVERSARIAL TRAP & BLIND-SPOT AUDIT SUMMARY
+--------------------------------------------------------------------------------
+- Sensitive-Import Caller Audit: Every call site across 7,466 (1.7.3) / 7,470
+  (1.7.4) .pdata functions in RobloxPlayerExecutor.so (276 IAT imports in 1.7.4)
+  maps strictly to documented Luau executor APIs, ImGui, or MSVC UCRT:
+  * ShellExecuteA -> https://realvelocity.xyz/keysystem ("Get Key" button)
+  * CreateFileA -> \\.\PhysicalDrive (read-only HWID telemetry)
+  * RegCreateKeyExA/RegSetValueExA -> HKCU\Software\Velocity\LicenseKey
+  * RegCreateKeyExW/RegSetValueExW -> HKCU\Software\Roblox\Ambient\SessionCacheId
+  * WinHttp* / Internet* -> Lua request()/WebSocket + getvelocity.llc auth
+  * Zero calls touch browser profiles, Discord tokens, crypto wallets, or Run keys.
+- TLS Callbacks = 0 Across All Audited Binaries:
+  * RobloxPlayerExecutor.so (1.7.4): CallBacks @ 0x18021d1e0 begins with 0x0, 0x0
+    (0 loader TLS callbacks).
+  * erto3e4rortoergn.exe (1.7.4): TLS RVA 0x36e018 has AddressOfCallBacks = 0x0.
+  * VelocityLite.exe: AddressOfCallBacks[0] = 0x0.
+- Rolling 4 KB Shannon Entropy (> 7.2) in 1.7.4 RobloxPlayerExecutor.so:
+  * .data: 0 chunks > 7.2.
+  * .rdata: 5 chunks > 7.2 (0x18022c000 [7.2003], 0x180258000 [7.3518],
+    0x18027f000 [7.2485], 0x18029c000 [7.7696], 0x1802b4000 [7.5802]) —
+    all math lookup tables, certificates, or compressed ImGui TTF fonts.
+- Post-Auth "integrity" Branch Verified (1.7.4: 0x140006d86..0x1400074e3):
+  * Verifies response HMAC/integrity over {token, product, expires_at,
+    hwid_locked, session}, masks session token with a 32-byte random XOR key,
+    runs 3 local anti-debug checks (0x1400021e0 PEB.BeingDebugged, 0x140002200
+    ProcessHeap flags, 0x140002230 rdtsc loop), and sets [0x140365481] = 1.
+  * Zero dynamic URLs, shellcode, or remote payloads are ever parsed from HTTP
+    200 JSON responses.
+
+
+6. FINAL SECURITY VERDICT
+--------------------------------------------------------------------------------
+- Clean of Malware / Spyware: Across all 28 decompiled C# files, the dummy
+  Decompiler.exe, the RAM-unpacked 1.7.3 & 1.7.4 erto3e4rortoergn.exe binaries,
+  and the unpacked 1.7.3 & 1.7.4 RobloxPlayerExecutor.so DLLs, there is ZERO
+  info-stealer, credential/cookie/Discord harvester, keylogger, or persistence.
+- Real Operational Risks:
+  1. Unverified Auto-Updater (VelAPI.AutoUpdate): Downloads and overwrites
+     Bin\Decompiler.exe and Bin\erto3e4rortoergn.exe from realvelocity.xyz
+     without Authenticode/Ed25519 signature or SHA-256 verification before
+     launching erto3e4rortoergn.exe with Administrator privileges.
+  2. Unrestored Target-Process Hooks: Leaves the 2-byte EB E8 patch on
+     ntdll!NtCreateSection, "JUSTMAGIC_" section remapping, TP_DIRECT struct,
+     and Telemetry vtable[0] hook active inside RobloxPlayerBeta.exe.
+================================================================================

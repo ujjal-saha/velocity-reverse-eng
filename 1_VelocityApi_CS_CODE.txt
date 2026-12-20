@@ -1,0 +1,857 @@
+// ============================================================================
+// VERBATIM DECOMPILED C# SOURCE: VelocityApi.dll (6 files)
+// Decompiled from .NET 10 assembly VelocityApi.dll (SHA-256: 9945bf0b137c9f60e4fdd18e8d77b1e7c874936d6993d9e29b70820ba39a607c)
+// Shared across Velocity 1.7.3 & 1.7.4
+// ============================================================================
+
+// === FILE: VelocityApi/VelocityAPI/VelAPI.cs ===
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net.Http;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Timers;
+using coms;
+
+namespace VelocityAPI;
+
+public class VelAPI
+{
+	private HttpClient client = new HttpClient();
+
+	private string current_version_url = "https://realvelocity.xyz/assets/current_version.txt";
+
+	private string current_download_links_url = "https://realvelocity.xyz/assets/download_links.json";
+
+	private Process decompilerProcess;
+
+	public VelocityStates VelocityStatus = VelocityStates.NotAttached;
+
+	public List<int> injected_pids = new List<int>();
+
+	private Timer CommunicationTimer;
+
+	public event Action<string, string> OnError;
+
+	private void RaiseError(string title, string message)
+	{
+		OnError?.Invoke(title, message);
+	}
+
+	public static string Base64Encode(string plainText)
+	{
+		return Convert.ToBase64String(Encoding.UTF8.GetBytes(plainText));
+	}
+
+	private static DownloadUrlData ParseJson(string json)
+	{
+		return new DownloadUrlData
+		{
+			L1 = Get("L1"),
+			L2 = Get("L2"),
+			question = Get("question")
+		};
+		string Get(string key)
+		{
+			Match match = Regex.Match(json, "\"" + key + "\"\\s*:\\s*\"(.*?)\"");
+			if (match.Success)
+			{
+				return match.Groups[1].Value;
+			}
+			return null;
+		}
+	}
+
+	public static byte[] Base64Decode(string plainText)
+	{
+		return Convert.FromBase64String(plainText);
+	}
+
+	private bool IsPidRunning(int pid)
+	{
+		try
+		{
+			Process.GetProcessById(pid);
+			return true;
+		}
+		catch (ArgumentException)
+		{
+			return false;
+		}
+	}
+
+	private void AutoUpdate()
+	{
+		DownloadUrlData downloadUrlData = null;
+		try
+		{
+			HttpResponseMessage result = client.GetAsync(current_download_links_url).Result;
+			result.EnsureSuccessStatusCode();
+			downloadUrlData = ParseJson(result.Content.ReadAsStringAsync().Result);
+		}
+		catch (HttpRequestException ex)
+		{
+			RaiseError("AutoUpdate Error", "Could not reach download server: " + ex.Message);
+			return;
+		}
+		catch (AggregateException ex2) when (ex2.InnerException is HttpRequestException)
+		{
+			RaiseError("AutoUpdate Error", "Network error fetching download links: " + ex2.InnerException.Message);
+			return;
+		}
+		catch (Exception ex3)
+		{
+			RaiseError("AutoUpdate Error", "Unexpected error fetching download links: " + ex3.Message);
+			return;
+		}
+		if (downloadUrlData == null || downloadUrlData.L1 == null || downloadUrlData.L2 == null || downloadUrlData.question == null)
+		{
+			RaiseError("AutoUpdate Error", "Download link data was missing or malformed.");
+			return;
+		}
+		string requestUri;
+		string requestUri2;
+		try
+		{
+			requestUri = AESEncryption.Decrypt(downloadUrlData.L1, downloadUrlData.question);
+			requestUri2 = AESEncryption.Decrypt(downloadUrlData.L2, downloadUrlData.question);
+		}
+		catch (Exception ex4)
+		{
+			RaiseError("AutoUpdate Error", "Failed to decrypt download URLs: " + ex4.Message);
+			return;
+		}
+		string result2;
+		try
+		{
+			result2 = client.GetStringAsync(current_version_url).Result;
+		}
+		catch (HttpRequestException ex5)
+		{
+			RaiseError("AutoUpdate Error", "Could not reach version server: " + ex5.Message);
+			return;
+		}
+		catch (AggregateException ex6) when (ex6.InnerException is HttpRequestException)
+		{
+			RaiseError("AutoUpdate Error", "Network error fetching version: " + ex6.InnerException.Message);
+			return;
+		}
+		catch (Exception ex7)
+		{
+			RaiseError("AutoUpdate Error", "Unexpected error fetching version: " + ex7.Message);
+			return;
+		}
+		string text = "";
+		try
+		{
+			if (File.Exists("Bin\\current_version.txt"))
+			{
+				text = File.ReadAllText("Bin\\current_version.txt");
+			}
+		}
+		catch (IOException ex8)
+		{
+			RaiseError("AutoUpdate Warning", "Could not read local version file: " + ex8.Message);
+		}
+		if (result2 != text)
+		{
+			try
+			{
+				if (File.Exists("Bin\\erto3e4rortoergn.exe"))
+				{
+					File.Delete("Bin\\erto3e4rortoergn.exe");
+				}
+				if (File.Exists("Bin\\Decompiler.exe"))
+				{
+					File.Delete("Bin\\Decompiler.exe");
+				}
+			}
+			catch (IOException ex9)
+			{
+				RaiseError("AutoUpdate Error", "Could not delete old binaries: " + ex9.Message);
+				return;
+			}
+			try
+			{
+				HttpResponseMessage result3 = client.GetAsync(requestUri2).Result;
+				result3.EnsureSuccessStatusCode();
+				File.WriteAllBytes("Bin\\erto3e4rortoergn.exe", result3.Content.ReadAsByteArrayAsync().Result);
+			}
+			catch (HttpRequestException ex10)
+			{
+				RaiseError("AutoUpdate Error", "Failed to download injector binary: " + ex10.Message);
+				return;
+			}
+			catch (AggregateException ex11) when (ex11.InnerException is HttpRequestException)
+			{
+				RaiseError("AutoUpdate Error", "Network error downloading injector: " + ex11.InnerException.Message);
+				return;
+			}
+			catch (IOException ex12)
+			{
+				RaiseError("AutoUpdate Error", "Failed to write injector binary: " + ex12.Message);
+				return;
+			}
+			catch (Exception ex13)
+			{
+				RaiseError("AutoUpdate Error", "Unexpected error downloading injector: " + ex13.Message);
+				return;
+			}
+			try
+			{
+				HttpResponseMessage result4 = client.GetAsync(requestUri).Result;
+				result4.EnsureSuccessStatusCode();
+				File.WriteAllBytes("Bin\\Decompiler.exe", result4.Content.ReadAsByteArrayAsync().Result);
+			}
+			catch (HttpRequestException ex14)
+			{
+				RaiseError("AutoUpdate Error", "Failed to download decompiler binary: " + ex14.Message);
+				return;
+			}
+			catch (AggregateException ex15) when (ex15.InnerException is HttpRequestException)
+			{
+				RaiseError("AutoUpdate Error", "Network error downloading decompiler: " + ex15.InnerException.Message);
+				return;
+			}
+			catch (IOException ex16)
+			{
+				RaiseError("AutoUpdate Error", "Failed to write decompiler binary: " + ex16.Message);
+				return;
+			}
+			catch (Exception ex17)
+			{
+				RaiseError("AutoUpdate Error", "Unexpected error downloading decompiler: " + ex17.Message);
+				return;
+			}
+		}
+		try
+		{
+			File.WriteAllText("Bin\\current_version.txt", result2);
+		}
+		catch (IOException ex18)
+		{
+			RaiseError("AutoUpdate Warning", "Could not write version file: " + ex18.Message);
+		}
+	}
+
+	public void StartCommunication()
+	{
+		try
+		{
+			if (!Directory.Exists("Bin"))
+			{
+				Directory.CreateDirectory("Bin");
+			}
+			if (!Directory.Exists("AutoExec"))
+			{
+				Directory.CreateDirectory("AutoExec");
+			}
+			if (!Directory.Exists("Workspace"))
+			{
+				Directory.CreateDirectory("Workspace");
+			}
+			if (!Directory.Exists("Scripts"))
+			{
+				Directory.CreateDirectory("Scripts");
+			}
+		}
+		catch (IOException ex)
+		{
+			RaiseError("Startup Error", "Failed to create required directories: " + ex.Message);
+			return;
+		}
+		try
+		{
+			AutoUpdate();
+		}
+		catch (Exception ex2)
+		{
+			RaiseError("AutoUpdate Error", "AutoUpdate encountered an error: " + ex2.Message);
+		}
+		StopCommunication();
+		try
+		{
+			decompilerProcess = new Process();
+			decompilerProcess.StartInfo.FileName = "Bin\\Decompiler.exe";
+			decompilerProcess.StartInfo.UseShellExecute = false;
+			decompilerProcess.EnableRaisingEvents = true;
+			decompilerProcess.StartInfo.RedirectStandardError = true;
+			decompilerProcess.StartInfo.RedirectStandardInput = true;
+			decompilerProcess.StartInfo.RedirectStandardOutput = true;
+			decompilerProcess.StartInfo.CreateNoWindow = true;
+			decompilerProcess.Start();
+		}
+		catch (Exception ex3)
+		{
+			RaiseError("Startup Error", "Failed to start Decompiler process: " + ex3.Message);
+			return;
+		}
+		CommunicationTimer = new Timer(100.0);
+		CommunicationTimer.Elapsed += (object? source, ElapsedEventArgs e) =>
+		{
+			try
+			{
+				foreach (int item in new List<int>(injected_pids))
+				{
+					if (!IsPidRunning(item))
+					{
+						injected_pids.Remove(item);
+					}
+				}
+				string plainText = "setworkspacefolder: " + Directory.GetCurrentDirectory() + "\\Workspace";
+				foreach (int item2 in new List<int>(injected_pids))
+				{
+					try
+					{
+						NamedPipes.LuaPipe(Base64Encode(plainText), item2);
+					}
+					catch (Exception ex4)
+					{
+						RaiseError("Communication Error", $"Failed to pipe to PID {item2}: {ex4.Message}");
+					}
+				}
+			}
+			catch (Exception ex5)
+			{
+				RaiseError("Communication Error", "Unexpected error in timer callback: " + ex5.Message);
+			}
+		};
+		CommunicationTimer.Start();
+	}
+
+	public void StopCommunication()
+	{
+		if (CommunicationTimer != null)
+		{
+			CommunicationTimer.Stop();
+			CommunicationTimer = null;
+		}
+		if (decompilerProcess != null)
+		{
+			try
+			{
+				decompilerProcess.Kill();
+			}
+			catch (Exception ex)
+			{
+				RaiseError("Shutdown Warning", "Could not kill decompiler process: " + ex.Message);
+			}
+			finally
+			{
+				decompilerProcess.Dispose();
+				decompilerProcess = null;
+			}
+		}
+		injected_pids.Clear();
+	}
+
+	public bool IsAttached(int pid)
+	{
+		return injected_pids.Contains(pid);
+	}
+
+	public async Task<VelocityStates> Attach(int pid)
+	{
+		if (injected_pids.Contains(pid))
+		{
+			return VelocityStates.Attached;
+		}
+		VelocityStatus = VelocityStates.Attaching;
+		try
+		{
+			Process.Start(new ProcessStartInfo
+			{
+				FileName = "Bin\\erto3e4rortoergn.exe",
+				Arguments = $"{pid}",
+				CreateNoWindow = false,
+				UseShellExecute = false,
+				RedirectStandardError = false,
+				RedirectStandardOutput = false
+			}).WaitForExit();
+			injected_pids.Add(pid);
+			VelocityStatus = VelocityStates.Attached;
+			return VelocityStates.Attached;
+		}
+		catch (Exception ex)
+		{
+			RaiseError("Attach Error", $"Failed to attach to PID {pid}: {ex.Message}");
+			VelocityStatus = VelocityStates.NotAttached;
+			return VelocityStates.NotAttached;
+		}
+	}
+
+	public VelocityStates Execute(string script, int pid = -1000)
+	{
+		if (injected_pids.Count.Equals(0))
+		{
+			return VelocityStates.NotAttached;
+		}
+		if (pid <= 0)
+		{
+			foreach (int item in new List<int>(injected_pids))
+			{
+				try
+				{
+					NamedPipes.LuaPipe(Base64Encode(script), item);
+				}
+				catch (Exception ex)
+				{
+					RaiseError("Execute Error", $"Failed to execute on PID {item}: {ex.Message}");
+				}
+			}
+		}
+		else
+		{
+			try
+			{
+				NamedPipes.LuaPipe(Base64Encode(script), pid);
+			}
+			catch (Exception ex2)
+			{
+				RaiseError("Execute Error", $"Failed to execute on PID {pid}: {ex2.Message}");
+			}
+		}
+		return VelocityStates.Executed;
+	}
+}
+
+// === FILE: VelocityApi/coms/NamedPipes.cs ===
+using System;
+using System.IO;
+using System.IO.Pipes;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+
+namespace coms;
+
+internal class NamedPipes
+{
+	public static string luapipename = "uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh";
+
+	[DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	private static extern bool WaitNamedPipe(string name, int timeout);
+
+	public static bool NamedPipeExist(string pipeName)
+	{
+		try
+		{
+			if (!WaitNamedPipe("\\\\.\\pipe\\" + pipeName, 0))
+			{
+				switch (Marshal.GetLastWin32Error())
+				{
+				case 0:
+					return false;
+				case 2:
+					return false;
+				}
+			}
+			return true;
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	public static void LuaPipe(string script, int pid)
+	{
+		if (!NamedPipeExist($"{luapipename}_{pid}"))
+		{
+			return;
+		}
+		new Thread(() =>
+		{
+			try
+			{
+				using NamedPipeClientStream namedPipeClientStream = new NamedPipeClientStream(".", $"{luapipename}_{pid}", PipeDirection.Out);
+				namedPipeClientStream.Connect();
+				using (StreamWriter streamWriter = new StreamWriter(namedPipeClientStream, Encoding.Default, 999999))
+				{
+					streamWriter.Write(script);
+					streamWriter.Dispose();
+				}
+				namedPipeClientStream.Dispose();
+			}
+			catch (IOException)
+			{
+			}
+			catch (Exception)
+			{
+			}
+		}).Start();
+	}
+}
+
+// === FILE: VelocityApi/AESEncryption.cs ===
+using System;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Text;
+
+public class AESEncryption
+{
+	private struct BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO
+	{
+		public uint cbSize;
+
+		public uint dwInfoVersion;
+
+		public nint pbNonce;
+
+		public uint cbNonce;
+
+		public nint pbAuthData;
+
+		public uint cbAuthData;
+
+		public nint pbTag;
+
+		public uint cbTag;
+
+		public nint pbMacContext;
+
+		public uint cbMacContext;
+
+		public uint cbAAD;
+
+		public ulong cbData;
+
+		public uint dwFlags;
+	}
+
+	private const int KeySize = 256;
+
+	private const int SaltSize = 16;
+
+	private const int NonceSize = 12;
+
+	private const int TagSize = 16;
+
+	private const int Iterations = 100000;
+
+	[DllImport("bcrypt.dll", CharSet = CharSet.Unicode)]
+	private static extern uint BCryptOpenAlgorithmProvider(out nint phAlgorithm, string pszAlgId, string pszImplementation, uint dwFlags);
+
+	[DllImport("bcrypt.dll")]
+	private static extern uint BCryptCloseAlgorithmProvider(nint hAlgorithm, uint dwFlags);
+
+	[DllImport("bcrypt.dll")]
+	private static extern uint BCryptGenerateSymmetricKey(nint hAlgorithm, out nint phKey, nint pbKeyObject, uint cbKeyObject, byte[] pbSecret, uint cbSecret, uint dwFlags);
+
+	[DllImport("bcrypt.dll")]
+	private static extern uint BCryptDestroyKey(nint hKey);
+
+	[DllImport("bcrypt.dll")]
+	private static extern uint BCryptEncrypt(nint hKey, byte[] pbInput, uint cbInput, ref BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO pPaddingInfo, byte[] pbIV, uint cbIV, byte[] pbOutput, uint cbOutput, out uint pcbResult, uint dwFlags);
+
+	[DllImport("bcrypt.dll")]
+	private static extern uint BCryptDecrypt(nint hKey, byte[] pbInput, uint cbInput, ref BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO pPaddingInfo, byte[] pbIV, uint cbIV, byte[] pbOutput, uint cbOutput, out uint pcbResult, uint dwFlags);
+
+	[DllImport("bcrypt.dll", CharSet = CharSet.Unicode)]
+	private static extern uint BCryptSetProperty(nint hObject, string pszProperty, byte[] pbInput, uint cbInput, uint dwFlags);
+
+	public static string Encrypt(string plaintext, string password)
+	{
+		try
+		{
+			if (string.IsNullOrEmpty(plaintext))
+			{
+				throw new ArgumentException("Plaintext cannot be empty");
+			}
+			if (string.IsNullOrEmpty(password))
+			{
+				throw new ArgumentException("Password cannot be empty");
+			}
+			byte[] array = GenerateRandomBytes(16);
+			byte[] array2 = GenerateRandomBytes(12);
+			byte[] key = DeriveKey(password, array);
+			byte[] array3 = EncryptBCrypt(Encoding.UTF8.GetBytes(plaintext), key, array2, out byte[] tag);
+			byte[] array4 = new byte[array.Length + array2.Length + array3.Length + tag.Length];
+			Buffer.BlockCopy(array, 0, array4, 0, array.Length);
+			Buffer.BlockCopy(array2, 0, array4, array.Length, array2.Length);
+			Buffer.BlockCopy(array3, 0, array4, array.Length + array2.Length, array3.Length);
+			Buffer.BlockCopy(tag, 0, array4, array.Length + array2.Length + array3.Length, tag.Length);
+			return Convert.ToBase64String(array4);
+		}
+		catch (Exception)
+		{
+			throw;
+		}
+	}
+
+	public static string Decrypt(string ciphertext, string password)
+	{
+		try
+		{
+			if (string.IsNullOrEmpty(ciphertext))
+			{
+				throw new ArgumentException("Ciphertext cannot be empty");
+			}
+			if (string.IsNullOrEmpty(password))
+			{
+				throw new ArgumentException("Password cannot be empty");
+			}
+			byte[] array;
+			try
+			{
+				array = Convert.FromBase64String(ciphertext);
+			}
+			catch (FormatException)
+			{
+				throw;
+			}
+			int num = 44;
+			if (array.Length < num)
+			{
+				throw new CryptographicException("Invalid ciphertext: data too short");
+			}
+			byte[] array2 = new byte[16];
+			byte[] array3 = new byte[12];
+			int num2 = array.Length - 16 - 12 - 16;
+			byte[] array4 = new byte[num2];
+			byte[] array5 = new byte[16];
+			Buffer.BlockCopy(array, 0, array2, 0, 16);
+			Buffer.BlockCopy(array, 16, array3, 0, 12);
+			Buffer.BlockCopy(array, 28, array4, 0, num2);
+			Buffer.BlockCopy(array, 28 + num2, array5, 0, 16);
+			byte[] key = DeriveKey(password, array2);
+			return Encoding.UTF8.GetString(DecryptBCrypt(array4, key, array3, array5));
+		}
+		catch (CryptographicException)
+		{
+			throw;
+		}
+		catch (Exception)
+		{
+			throw;
+		}
+	}
+
+	private static byte[] EncryptBCrypt(byte[] plaintext, byte[] key, byte[] nonce, out byte[] tag)
+	{
+		nint phAlgorithm = IntPtr.Zero;
+		nint phKey = IntPtr.Zero;
+		GCHandle gCHandle = default;
+		GCHandle gCHandle2 = default;
+		tag = new byte[16];
+		try
+		{
+			uint num = BCryptOpenAlgorithmProvider(out phAlgorithm, "AES", null, 0u);
+			if (num != 0)
+			{
+				throw new CryptographicException($"BCryptOpenAlgorithmProvider failed: 0x{num:X8}");
+			}
+			byte[] bytes = Encoding.Unicode.GetBytes("ChainingModeGCM\0");
+			uint num2 = BCryptSetProperty(phAlgorithm, "ChainingMode", bytes, (uint)bytes.Length, 0u);
+			if (num2 != 0)
+			{
+				throw new CryptographicException($"BCryptSetProperty failed: 0x{num2:X8}");
+			}
+			uint num3 = BCryptGenerateSymmetricKey(phAlgorithm, out phKey, IntPtr.Zero, 0u, key, (uint)key.Length, 0u);
+			if (num3 != 0)
+			{
+				throw new CryptographicException($"BCryptGenerateSymmetricKey failed: 0x{num3:X8}");
+			}
+			gCHandle = GCHandle.Alloc(nonce, GCHandleType.Pinned);
+			gCHandle2 = GCHandle.Alloc(tag, GCHandleType.Pinned);
+			BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO pPaddingInfo = new BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO
+			{
+				cbSize = (uint)Marshal.SizeOf(typeof(BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO)),
+				dwInfoVersion = 1u,
+				pbNonce = gCHandle.AddrOfPinnedObject(),
+				cbNonce = (uint)nonce.Length,
+				pbTag = gCHandle2.AddrOfPinnedObject(),
+				cbTag = (uint)tag.Length
+			};
+			byte[] array = new byte[plaintext.Length];
+			uint num4 = BCryptEncrypt(phKey, plaintext, (uint)plaintext.Length, ref pPaddingInfo, null, 0u, array, (uint)array.Length, out var _, 0u);
+			if (num4 != 0)
+			{
+				throw new CryptographicException($"BCryptEncrypt failed: 0x{num4:X8}");
+			}
+			return array;
+		}
+		finally
+		{
+			if (gCHandle.IsAllocated)
+			{
+				gCHandle.Free();
+			}
+			if (gCHandle2.IsAllocated)
+			{
+				gCHandle2.Free();
+			}
+			if (phKey != IntPtr.Zero)
+			{
+				BCryptDestroyKey(phKey);
+			}
+			if (phAlgorithm != IntPtr.Zero)
+			{
+				BCryptCloseAlgorithmProvider(phAlgorithm, 0u);
+			}
+		}
+	}
+
+	private static byte[] DecryptBCrypt(byte[] ciphertext, byte[] key, byte[] nonce, byte[] tag)
+	{
+		nint phAlgorithm = IntPtr.Zero;
+		nint phKey = IntPtr.Zero;
+		GCHandle gCHandle = default;
+		GCHandle gCHandle2 = default;
+		try
+		{
+			uint num = BCryptOpenAlgorithmProvider(out phAlgorithm, "AES", null, 0u);
+			if (num != 0)
+			{
+				throw new CryptographicException($"BCryptOpenAlgorithmProvider failed: 0x{num:X8}");
+			}
+			byte[] bytes = Encoding.Unicode.GetBytes("ChainingModeGCM\0");
+			uint num2 = BCryptSetProperty(phAlgorithm, "ChainingMode", bytes, (uint)bytes.Length, 0u);
+			if (num2 != 0)
+			{
+				throw new CryptographicException($"BCryptSetProperty failed: 0x{num2:X8}");
+			}
+			uint num3 = BCryptGenerateSymmetricKey(phAlgorithm, out phKey, IntPtr.Zero, 0u, key, (uint)key.Length, 0u);
+			if (num3 != 0)
+			{
+				throw new CryptographicException($"BCryptGenerateSymmetricKey failed: 0x{num3:X8}");
+			}
+			gCHandle = GCHandle.Alloc(nonce, GCHandleType.Pinned);
+			gCHandle2 = GCHandle.Alloc(tag, GCHandleType.Pinned);
+			BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO pPaddingInfo = new BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO
+			{
+				cbSize = (uint)Marshal.SizeOf(typeof(BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO)),
+				dwInfoVersion = 1u,
+				pbNonce = gCHandle.AddrOfPinnedObject(),
+				cbNonce = (uint)nonce.Length,
+				pbTag = gCHandle2.AddrOfPinnedObject(),
+				cbTag = (uint)tag.Length
+			};
+			byte[] array = new byte[ciphertext.Length];
+			uint num4 = BCryptDecrypt(phKey, ciphertext, (uint)ciphertext.Length, ref pPaddingInfo, null, 0u, array, (uint)array.Length, out var _, 0u);
+			if (num4 != 0)
+			{
+				throw new CryptographicException($"BCryptDecrypt failed: 0x{num4:X8} - Wrong password or corrupted data");
+			}
+			return array;
+		}
+		finally
+		{
+			if (gCHandle.IsAllocated)
+			{
+				gCHandle.Free();
+			}
+			if (gCHandle2.IsAllocated)
+			{
+				gCHandle2.Free();
+			}
+			if (phKey != IntPtr.Zero)
+			{
+				BCryptDestroyKey(phKey);
+			}
+			if (phAlgorithm != IntPtr.Zero)
+			{
+				BCryptCloseAlgorithmProvider(phAlgorithm, 0u);
+			}
+		}
+	}
+
+	private static byte[] DeriveKey(string password, byte[] salt)
+	{
+		return PBKDF2_SHA256(Encoding.UTF8.GetBytes(password), salt, 100000, 32);
+	}
+
+	private static byte[] PBKDF2_SHA256(byte[] password, byte[] salt, int iterations, int outputBytes)
+	{
+		using HMACSHA256 hMACSHA = new HMACSHA256(password);
+		int num = hMACSHA.HashSize / 8;
+		int num2 = (int)Math.Ceiling((double)outputBytes / (double)num);
+		byte[] array = new byte[num2 * num];
+		for (int i = 1; i <= num2; i++)
+		{
+			byte[] array2 = new byte[salt.Length + 4];
+			Buffer.BlockCopy(salt, 0, array2, 0, salt.Length);
+			Buffer.BlockCopy(GetBigEndianBytes(i), 0, array2, salt.Length, 4);
+			byte[] array3 = hMACSHA.ComputeHash(array2);
+			byte[] array4 = (byte[])array3.Clone();
+			for (int j = 1; j < iterations; j++)
+			{
+				array3 = hMACSHA.ComputeHash(array3);
+				for (int k = 0; k < array4.Length; k++)
+				{
+					array4[k] ^= array3[k];
+				}
+			}
+			Buffer.BlockCopy(array4, 0, array, (i - 1) * num, num);
+		}
+		byte[] array5 = new byte[outputBytes];
+		Buffer.BlockCopy(array, 0, array5, 0, outputBytes);
+		return array5;
+	}
+
+	private static byte[] GetBigEndianBytes(int value)
+	{
+		byte[] bytes = BitConverter.GetBytes(value);
+		if (BitConverter.IsLittleEndian)
+		{
+			Array.Reverse(bytes);
+		}
+		return bytes;
+	}
+
+	private static byte[] GenerateRandomBytes(int length)
+	{
+		byte[] array = new byte[length];
+		using RNGCryptoServiceProvider rNGCryptoServiceProvider = new RNGCryptoServiceProvider();
+		rNGCryptoServiceProvider.GetBytes(array);
+		return array;
+	}
+}
+
+// === FILE: VelocityApi/VelocityAPI/DownloadUrlData.cs ===
+namespace VelocityAPI;
+
+public class DownloadUrlData
+{
+	public string L1 { get; set; }
+
+	public string L2 { get; set; }
+
+	public string question { get; set; }
+}
+
+// === FILE: VelocityApi/VelocityAPI/VelocityStates.cs ===
+namespace VelocityAPI;
+
+public enum VelocityStates
+{
+	Attaching,
+	Attached,
+	NotAttached,
+	NoProcessFound,
+	TamperDetected,
+	Error,
+	Executed
+}
+
+// === FILE: VelocityApi/Properties/AssemblyInfo.cs ===
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
+
+[assembly: AssemblyCompany("VelocityApi")]
+[assembly: AssemblyConfiguration("Release")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyProduct("VelocityApi")]
+[assembly: AssemblyTitle("VelocityApi")]
+[assembly: TargetPlatform("Windows7.0")]
+[assembly: SupportedOSPlatform("Windows7.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
+
