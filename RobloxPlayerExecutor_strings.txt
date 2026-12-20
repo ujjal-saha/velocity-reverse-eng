@@ -1,0 +1,213 @@
+=== RobloxPlayerExecutor.so High-Interest Strings Report ===
+Total ordered strings (len >= 4): 43007
+
+--- A. Context Window Around 'Cookies' (20 before / 20 after) ---
+[Match at index 34329, offset 0x240db8]: 'Cookies'
+      [34309 | 0x240c20 | ASCII] {"GameId":"
+      [34310 | 0x240c30 | ASCII] ","PlaceId":"
+      [34311 | 0x240c40 | ASCII] Roblox/WinInet 
+      [34312 | 0x240c50 | ASCII] Roblox-Session-Id
+      [34313 | 0x240c68 | ASCII] Roblox-Place-Id
+      [34314 | 0x240c78 | ASCII] Roblox-Game-Id
+      [34315 | 0x240c90 | ASCII] ExploitIdentifier
+      [34316 | 0x240ca8 | ASCII] Exploit-Guid
+      [34317 | 0x240cb8 | ASCII] -Fingerprint
+      [34318 | 0x240cc8 | ASCII] Http request failed: %s
+      [34319 | 0x240ce0 | ASCII] Http Error %d - %s
+      [34320 | 0x240cf4 | ASCII] Body
+      [34321 | 0x240d00 | ASCII] Success
+      [34322 | 0x240d08 | ASCII] StatusCode
+      [34323 | 0x240d18 | ASCII] StatusMessage
+      [34324 | 0x240d28 | ASCII] Headers
+      [34325 | 0x240d38 | ASCII] Invalid or no 'Url' field specified in request table
+      [34326 | 0x240d70 | ASCII] Method
+      [34327 | 0x240d78 | ASCII] PATCH
+      [34328 | 0x240d80 | ASCII] Request type '%s' is not a valid http request type.
+  >>> [34329 | 0x240db8 | ASCII] Cookies
+      [34330 | 0x240dc0 | ASCII] Cookie
+      [34331 | 0x240dc8 | ASCII] InsertService
+      [34332 | 0x240de0 | ASCII] GetService("InsertService") failed: %s
+      [34333 | 0x240e08 | ASCII] LoadLocalAsset
+      [34334 | 0x240e18 | ASCII] LoadLocalAsset failed: %s
+      [34335 | 0x240e38 | ASCII] LoadLocalAsset returned no asset
+      [34336 | 0x240e60 | ASCII] httpget
+      [34337 | 0x240e68 | ASCII] HttpGet
+      [34338 | 0x240e70 | ASCII] HttpGetAsync
+      [34339 | 0x240e80 | ASCII] httppost
+      [34340 | 0x240e90 | ASCII] HttpPost
+      [34341 | 0x240ea0 | ASCII] request
+      [34342 | 0x240ea8 | ASCII] http_request
+      [34343 | 0x240eb8 | ASCII] getobjects
+      [34344 | 0x240ec4 | ASCII] http
+      [34345 | 0x241020 | ASCII] 0123456789ABCDEF
+      [34346 | 0x241038 | ASCII] \\.\PhysicalDrive
+      [34347 | 0x241050 | ASCII] HARDWARE\DESCRIPTION\System\BIOS
+      [34348 | 0x241074 | ASCII] C://
+      [34349 | 0x241080 | ASCII] ComputerHardwareId
+
+--- B. Registry Paths & Registry-Related Strings ---
+  [0x22b880 | ASCII] SOFTWARE\Microsoft\Cryptography
+  [0x22c7e8 | UTF-16LE] Software\Roblox\Ambient
+  [0x2aa2e0 | ASCII] Software\Velocity
+
+  [Reg symbol @ 0x23eb98 | ASCII] getregistry
+  [Reg symbol @ 0x2eaabc | ASCII] RegOpenKeyExA
+  [Reg symbol @ 0x2eaacc | ASCII] RegQueryValueExA
+  [Reg symbol @ 0x2eaaee | ASCII] RegQueryValueExW
+  [Reg symbol @ 0x2eab02 | ASCII] RegOpenKeyExW
+  [Reg symbol @ 0x2eab12 | ASCII] RegSetValueExW
+  [Reg symbol @ 0x2eab24 | ASCII] RegCreateKeyExW
+  [Reg symbol @ 0x2eab58 | ASCII] RegSetValueExA
+  [Reg symbol @ 0x2eab6a | ASCII] RegCreateKeyExA
+
+--- C. URLs, Domains, WebSockets & HWID/Keysystem Strings ---
+[URLs / Domains / WebSockets]
+  [0x22b7a8 | ASCII] getvelocity.llc
+  [0x2411a0 | ASCII] invalid protocol (expected http:// or https://)
+  [0x29acb2 | ASCII] 62Terms of use at https://www.verisign.com/rpa (c)011'0%
+  [0x2a4fe2 | ASCII]  2018 Sometype Mono Project Authors (https://github.com/dharma
+  [0x2a5135 | ASCII] 2scripts.sil.org/OFL
+  [0x2a7dd0 | ASCII] https://github.com/ocornut/imgui/blob/master/docs/FAQ.md#qa-usage
+  [0x2aa318 | ASCII] https://realvelocity.xyz/keysystem
+  [0x2aa358 | ASCII] wss://getvelocity.llc/socket/global_announcement
+  [0x2aa487 | ASCII]         RepoURL = "https://raw.githubusercontent.com/luau/UniversalSynSaveInstance/main/",
+  [0x2aa4e2 | ASCII]         BackupURL = "https://codeberg.org/phoriah/UniversalSynSaveInstance/raw/branch/main/",
+
+[HWID / Keysystem / Fingerprinting Strings]
+  [0x22b7a8 | ASCII] getvelocity.llc
+      neighbor [0x22b748 | ASCII] Unknown exception
+      neighbor [0x22b760 | ASCII] bad array new length
+      neighbor [0x22b778 | ASCII] string too long
+      neighbor [0x22b78c | ASCII] true
+      neighbor [0x22b798 | ASCII] https://
+      neighbor [0x22b7b8 | ASCII] Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+      neighbor [0x22b7f8 | ASCII] User-Agent
+      neighbor [0x22b808 | ASCII] application/json
+      neighbor [0x22b820 | ASCII] Content-Type
+      neighbor [0x22b830 | ASCII] Accept
+  [0x22b8cc | ASCII] hwid
+      neighbor [0x22b870 | ASCII] IsWow64Process2
+      neighbor [0x22b880 | ASCII] SOFTWARE\Microsoft\Cryptography
+      neighbor [0x22b8a0 | ASCII] MachineGuid
+      neighbor [0x22b8ac | ASCII] %02x
+      neighbor [0x22b8c4 | ASCII] arm64
+      neighbor [0x22b8d8 | ASCII] integrity
+      neighbor [0x22b8e8 | ASCII] bad key format
+      neighbor [0x22b8f8 | ASCII] crypto init
+      neighbor [0x22b908 | ASCII] hwid failed
+      neighbor [0x22b918 | ASCII] {"key":"
+  [0x22b908 | ASCII] hwid failed
+      neighbor [0x22b8c4 | ASCII] arm64
+      neighbor [0x22b8cc | ASCII] hwid
+      neighbor [0x22b8d8 | ASCII] integrity
+      neighbor [0x22b8e8 | ASCII] bad key format
+      neighbor [0x22b8f8 | ASCII] crypto init
+      neighbor [0x22b918 | ASCII] {"key":"
+      neighbor [0x22b928 | ASCII] ","hwid":"
+      neighbor [0x22b938 | ASCII] ","legacy_hwid":"
+      neighbor [0x22b950 | ASCII] ","product":"
+      neighbor [0x22b960 | ASCII] roblox
+  [0x22b928 | ASCII] ","hwid":"
+      neighbor [0x22b8d8 | ASCII] integrity
+      neighbor [0x22b8e8 | ASCII] bad key format
+      neighbor [0x22b8f8 | ASCII] crypto init
+      neighbor [0x22b908 | ASCII] hwid failed
+      neighbor [0x22b918 | ASCII] {"key":"
+      neighbor [0x22b938 | ASCII] ","legacy_hwid":"
+      neighbor [0x22b950 | ASCII] ","product":"
+      neighbor [0x22b960 | ASCII] roblox
+      neighbor [0x22b970 | ASCII] transit-req
+      neighbor [0x22b980 | ASCII] velocity-v1
+  [0x22b938 | ASCII] ","legacy_hwid":"
+      neighbor [0x22b8e8 | ASCII] bad key format
+      neighbor [0x22b8f8 | ASCII] crypto init
+      neighbor [0x22b908 | ASCII] hwid failed
+      neighbor [0x22b918 | ASCII] {"key":"
+      neighbor [0x22b928 | ASCII] ","hwid":"
+      neighbor [0x22b950 | ASCII] ","product":"
+      neighbor [0x22b960 | ASCII] roblox
+      neighbor [0x22b970 | ASCII] transit-req
+      neighbor [0x22b980 | ASCII] velocity-v1
+      neighbor [0x22b990 | ASCII] encrypt failed
+  [0x22b9e0 | ASCII] /api/v1/license/auth
+  [0x22bae0 | ASCII] HWID_MISMATCH
+      neighbor [0x22ba88 | ASCII] KEY_NOT_FOUND
+      neighbor [0x22ba98 | ASCII] KEY_NOT_REDEEMED
+      neighbor [0x22bab0 | ASCII] KEY_REVOKED
+      neighbor [0x22bac0 | ASCII] KEY_EXPIRED
+      neighbor [0x22bad0 | ASCII] WRONG_PRODUCT
+      neighbor [0x22baf0 | ASCII] RATE_LIMITED
+      neighbor [0x22bb00 | ASCII] token
+      neighbor [0x22bb08 | ASCII] product
+      neighbor [0x22bb10 | ASCII] expires_at
+      neighbor [0x22bb20 | ASCII] hwid_locked
+  [0x22bb20 | ASCII] hwid_locked
+      neighbor [0x22bae0 | ASCII] HWID_MISMATCH
+      neighbor [0x22baf0 | ASCII] RATE_LIMITED
+      neighbor [0x22bb00 | ASCII] token
+      neighbor [0x22bb08 | ASCII] product
+      neighbor [0x22bb10 | ASCII] expires_at
+      neighbor [0x22bb30 | ASCII] bad server pub
+      neighbor [0x22bb40 | ASCII] session
+      neighbor [0x22bb48 | ASCII] no token
+      neighbor [0x22bb58 | ASCII] decrypt
+      neighbor [0x22bb60 | ASCII] source
+  [0x241050 | ASCII] HARDWARE\DESCRIPTION\System\BIOS
+  [0x241080 | ASCII] ComputerHardwareId
+  [0x241138 | ASCII] HARDWARE\DESCRIPTION\System\CentralProcessor\0
+  [0x2aa1d8 | ASCII] get_hwid
+      neighbor [0x2aa170 | ASCII] getexecutorname
+      neighbor [0x2aa180 | ASCII] clearqueueonteleport
+      neighbor [0x2aa198 | ASCII] clear_teleport_queue
+      neighbor [0x2aa1b0 | ASCII] queue_on_teleport
+      neighbor [0x2aa1c8 | ASCII] queueonteleport
+      neighbor [0x2aa1e8 | ASCII] clearteleportqueue
+      neighbor [0x2aa200 | ASCII] gethwid
+      neighbor [0x2aa2b8 | ASCII] Get Key
+      neighbor [0x2aa2c8 | ASCII] Segoe UI
+      neighbor [0x2aa2d4 | ASCII] Cancel
+  [0x2aa200 | ASCII] gethwid
+      neighbor [0x2aa198 | ASCII] clear_teleport_queue
+      neighbor [0x2aa1b0 | ASCII] queue_on_teleport
+      neighbor [0x2aa1c8 | ASCII] queueonteleport
+      neighbor [0x2aa1d8 | ASCII] get_hwid
+      neighbor [0x2aa1e8 | ASCII] clearteleportqueue
+      neighbor [0x2aa2b8 | ASCII] Get Key
+      neighbor [0x2aa2c8 | ASCII] Segoe UI
+      neighbor [0x2aa2d4 | ASCII] Cancel
+      neighbor [0x2aa2e0 | ASCII] Software\Velocity
+      neighbor [0x2aa2f8 | ASCII] LicenseKey
+  [0x2aa2f8 | ASCII] LicenseKey
+  [0x2aa318 | ASCII] https://realvelocity.xyz/keysystem
+      neighbor [0x2aa2c8 | ASCII] Segoe UI
+      neighbor [0x2aa2d4 | ASCII] Cancel
+      neighbor [0x2aa2e0 | ASCII] Software\Velocity
+      neighbor [0x2aa2f8 | ASCII] LicenseKey
+      neighbor [0x2aa308 | UTF-16LE] VcyCtrl
+      neighbor [0x2aa340 | ASCII] Velocity Key System
+      neighbor [0x2aa358 | ASCII] wss://getvelocity.llc/socket/global_announcement
+      neighbor [0x2aa390 | ASCII] Enter your Velocity license key:
+      neighbor [0x2aa3b8 | ASCII] Auth failed: 
+      neighbor [0x2aa3c8 | ASCII] Auth Failed
+  [0x2aa358 | ASCII] wss://getvelocity.llc/socket/global_announcement
+      neighbor [0x2aa2e0 | ASCII] Software\Velocity
+      neighbor [0x2aa2f8 | ASCII] LicenseKey
+      neighbor [0x2aa308 | UTF-16LE] VcyCtrl
+      neighbor [0x2aa318 | ASCII] https://realvelocity.xyz/keysystem
+      neighbor [0x2aa340 | ASCII] Velocity Key System
+      neighbor [0x2aa390 | ASCII] Enter your Velocity license key:
+      neighbor [0x2aa3b8 | ASCII] Auth failed: 
+      neighbor [0x2aa3c8 | ASCII] Auth Failed
+      neighbor [0x2aa3d8 | ASCII] Saved key rejected: 
+      neighbor [0x2aa3f0 | ASCII] setworkspacefolder:
+  [0x2aa390 | ASCII] Enter your Velocity license key:
+  [0x2aadb8 | ASCII]  overran its serialized size prefix
+  [0x2ea27a | ASCII] GetSystemFirmwareTable
+  [0x2ea294 | ASCII] GetVolumeInformationW
+  [0x2ea366 | ASCII] GetVolumeInformationA
+  [0x2ea39a | ASCII] GetComputerNameA
+  [0x2eace8 | ASCII] GetAdaptersInfo
+
+
+--- D. Autorun / Persistence Registry Check (CurrentVersion\Run, RunOnce) ---
+  Matched 0 strings in RobloxPlayerExecutor.so.

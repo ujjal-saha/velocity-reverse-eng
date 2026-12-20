@@ -1,0 +1,585 @@
+================================================================================
+VELOCITY LITE (1.7.3 / 1.7.4) - INJECTION-ONLY REVERSE ENGINEERING BREAKDOWN
+================================================================================
+
+Target Binary / Architecture:
+  - Launcher UI      : Velocity/VelocityLite.exe -> Velocity/VelocityLite.dll (.NET 10 WPF)
+  - Managed Bridge   : Velocity/VelocityApi.dll (.NET 10 Class Library)
+  - Native Injector  : Velocity/Bin/erto3e4rortoergn.exe (x64 PE, VMProtect-packed,
+                       unpacked in RAM at ImageBase 0x140000000)
+  - Injected Payload : Velocity/Bin/RobloxPlayerExecutor.so (x64 PE DLL disguised as .so,
+                       3,194,368 bytes / 0x30be00, embedded verbatim at 0x14004f590)
+  - Target Process   : RobloxPlayerBeta.exe (verified target build: version-70bb79661b974de9)
+
+Referenced Reverse-Engineering Artifacts in d:\challange\:
+  - decompiled/VelocityLite/VelocityLite/MainWindow.xaml.cs
+  - decompiled/VelocityApi/VelocityAPI/VelAPI.cs
+  - decompiled/VelocityApi/coms/NamedPipes.cs
+  - decompiled/erto3e4r_ram_disasm.asm
+  - decompiled/erto3e4r_poolparty_injector.c
+  - decompiled/RobloxPlayerExecutor_code_analysis.md
+  - decompiled/RobloxPlayerExecutor_internals.md
+  - reports/FINAL_CHALLENGE_REPORT.md
+  - reports/phase9_trap_audit.md
+
+================================================================================
+1. HIGH-LEVEL INJECTION SUMMARY
+================================================================================
+
+Velocity uses a multi-stage out-of-process injection pipeline designed to bypass
+Roblox Hyperion user-mode memory protections without relying on CreateRemoteThread
+or direct NtCreateSection DLL mapping:
+
+  1. Managed WPF launcher (MainWindow.xaml.cs) discovers RobloxPlayerBeta PIDs and
+     calls VelAPI.Attach(pid).
+  2. VelAPI.Attach(pid) spawns the elevated (requireAdministrator) native injector
+     Bin\erto3e4rortoergn.exe <pid> and waits for it to exit.
+  3. erto3e4rortoergn.exe validates the Velocity license, opens RobloxPlayerBeta.exe,
+     verifies the Roblox version, and locates RobloxPlayerBeta.dll.
+  4. It freezes the target process via a Windows Job Object (JobObjectFreezeInformation),
+     neutralizes Hyperion's protected "BYF" executable view by copying and remapping
+     it via a "JUSTMAGIC_" file-backed section, batch-patches 163+ RVAs inside
+     RobloxPlayerBeta.dll, and overwrites Hyperion's inline hook target on
+     ntdll.dll!NtCreateSection with a 2-byte infinite/short jump (EB E8).
+  5. It unfreezes the target process, drops its embedded 3,194,368-byte payload
+     (RobloxPlayerExecutor.so) to %TEMP%\bin\RobloxPlayerExecutor.so, writes the
+     path into the target via VirtualAllocEx/WriteProcessMemory, plants a 545-byte
+     x64 LoadLibraryA stub into an existing remote PAGE_EXECUTE* code cave, and
+     triggers execution via PoolParty Variant 7 (RemoteTpDirectInsertion:
+     duplicated IoCompletion handle + 0x48-byte TP_DIRECT + ZwSetIoCompletion).
+  6. A Roblox Worker Factory thread executes the stub, verifies the path contains
+     "robloxplayerexecutor.so", and tail-jumps to KERNELBASE.dll!LoadLibraryA,
+     running RobloxPlayerExecutor.so's DllMain and starting the TaskScheduler hook
+     and named-pipe IPC server.
+
+Note on unreferenced embedded x86 PE (0x140383d84 / file offset 0x1cf784):
+  - erto3e4rortoergn.exe also contains a 3,584-byte x86 PE stub inside .vmp, but
+    exhaustive RIP-relative/pointer/RVA scans confirmed ZERO code or data
+    references to it. It is not part of the injection path.
+
+================================================================================
+2. DETAILED STAGE-BY-STAGE INJECTION FLOW
+================================================================================
+
+--------------------------------------------------------------------------------
+STAGE 1: MANAGED LAUNCHER & API TRIGGER (VelocityLite.dll -> VelocityApi.dll)
+--------------------------------------------------------------------------------
+Source: decompiled/VelocityLite/VelocityLite/MainWindow.xaml.cs
+        decompiled/VelocityApi/VelocityAPI/VelAPI.cs
+        decompiled/VelocityApi/coms/NamedPipes.cs
+
+1.1 Target Discovery & Trigger (MainWindow.xaml.cs):
+  - Manual Injection (around lines 2565-2630):
+    Calls GetTargetPids() to gather target RobloxPlayerBeta process IDs, checks
+    velocityApi.IsAttached(pid), updates UI status to "Injecting", and awaits
+    velocityApi.Attach(pid).
+  - Auto-Inject Watcher (StartAutoInjectWatcher(), lines 1731-1847):
+    Polls GetTargetPids() every 2000 ms in a background Task. For each unattached
+    PID, waits up to 30 * 500 ms for proc.MainWindowHandle != IntPtr.Zero
+    (verifying the Roblox window has initialized), then awaits velocityApi.Attach(pid).
+
+1.2 Injector Process Launch (VelAPI.Attach, VelAPI.cs:349-377):
+  - Checks if injected_pids.Contains(pid); if not, sets VelocityStatus = Attaching.
+  - Starts Bin\erto3e4rortoergn.exe synchronously:
+      Process.Start(new ProcessStartInfo {
+          FileName               = "Bin\\erto3e4rortoergn.exe",
+          Arguments              = $"{pid}",
+          CreateNoWindow         = false,
+          UseShellExecute        = false,
+          RedirectStandardError  = false,
+          RedirectStandardOutput = false
+      }).WaitForExit();
+  - Once erto3e4rortoergn.exe exits, adds pid to injected_pids and sets
+    VelocityStatus = VelocityStates.Attached.
+  - Note: VelAPI.StartCommunication() (VelAPI.cs:285-315) runs a 100 ms Timer
+    that sends Base64("setworkspacefolder: <cwd>\\Workspace") over
+    NamedPipes.LuaPipe() to \\.\pipe\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_<pid> for
+    every PID in injected_pids.
+
+--------------------------------------------------------------------------------
+STAGE 2: CLI PARSING, LICENSE GATE & TARGET ACQUISITION (erto3e4rortoergn.exe)
+--------------------------------------------------------------------------------
+Source: decompiled/erto3e4r_ram_disasm.asm (main @ 0x14001a0e0..0x14001c6c2)
+
+2.1 Entry & CLI PID Parsing (0x14001a0e0..0x14001a165):
+  - Sets default target PID sentinel esi = 0xffffffbd (-67 / -0x43).
+  - If argc > 1, calls 0x140028d70 (strtol(argv[1], &endptr, 10)) to parse the
+    target PID into esi.
+  - Calls GetConsoleWindow() (IAT 0x140041120) and ShowWindow(hwnd, SW_HIDE)
+    (IAT 0x1400414d8) to hide its console window.
+
+2.2 License Check Gate (0x14001a1b2..0x14001a720):
+  - SplitMix64-decodes (0x140001f80) registry path/value strings, reads
+    HKCU\Software\Velocity\LicenseKey via RegOpenKeyExA (0x140041028) and
+    RegQueryValueExA (0x140041000), closes via RegCloseKey (0x140041020), and
+    authenticates via 0x140004770 against https://getvelocity.llc/api/v1/license/auth
+    (showing key-entry UI via 0x1400195a0 if unauthenticated). Injection does not
+    proceed until authentication succeeds.
+
+2.3 Target Process Open & Version Verification (0x14001a883..0x14001bf91):
+  - XTEA-decrypts "RobloxPlayerBeta.exe" (21 bytes, 0x14001a883..0x14001ab48).
+  - Calls open_or_find_target_process (0x140016850):
+      * If pid != -0x43: opens directly via OpenProcess(0x1f3fff, FALSE, pid)
+        (IAT 0x1400410b0) and stores handle at ctx->hProcess (+0x10).
+      * If pid == -0x43: snapshots processes via CreateToolhelp32Snapshot(2, 0)
+        (IAT 0x1400410b8), loops Process32First (0x1400410a0) / Process32Next
+        (0x1400410c0) comparing szExeFile via _stricmp (0x14003f820) against
+        "RobloxPlayerBeta.exe", then opens the matching PID with
+        OpenProcess(0x1f3fff, FALSE, pid).
+  - Calls query_target_path_and_version (0x140019c90):
+      * Opens target PID with OpenProcess(0x1000 [PROCESS_QUERY_LIMITED_INFORMATION],
+        FALSE, pid) (IAT 0x1400410b0).
+      * Queries full executable path via QueryFullProcessImageNameW (IAT 0x140041128),
+        then closes the handle via CloseHandle (IAT 0x140041098).
+      * Calls GetFileVersionInfoSizeW (IAT 0x1400414f8) and GetFileVersionInfoW
+        (IAT 0x1400414e8) on the executable path.
+      * Calls VerQueryValueW(pBlock, L"\\", &pFixedInfo, &puLen) (IAT 0x1400414f0),
+        verifies puLen >= 0x34 (sizeof(VS_FIXEDFILEINFO)), extracts dwFileVersionMS
+        (+8) and dwFileVersionLS (+0xc), and formats "major.minor.build.revision"
+        (using 0x140017c10 / 0x140008830 / 0x140008930).
+      * main() XTEA-decrypts the expected numeric FileVersion string (0x14001ab72..
+        0x14001af12) and compares via 0x140008040; on mismatch, displays a
+        MessageBox noting support for "version-70bb79661b974de9" and aborts.
+  - XTEA-decrypts "RobloxPlayerBeta.dll" (0x14001bc00..0x14001bf5b) and calls
+    find_remote_module (0x140016e70):
+      * Snapshots modules with CreateToolhelp32Snapshot(0x18 [TH32CS_SNAPMODULE |
+        TH32CS_SNAPMODULE32], pid), iterates Module32First (0x1400410f0) and
+        Module32Next (0x1400410e8) comparing me.szModule via _stricmp (0x14003f820),
+        returning remote modBaseAddr and modBaseSize.
+
+--------------------------------------------------------------------------------
+STAGE 3: ATOMIC FREEZE & MEMORY/SECTION GUARDRAIL BYPASSES
+--------------------------------------------------------------------------------
+
+3.1 Freeze Target Process via Job Object (0x14001bf95..0x14001bf9c -> 0x140016f70):
+  - Calls freeze_or_unfreeze_process(ctx, freeze=1) at 0x140016f70:
+      * If ctx->hJob (+0x18) is NULL:
+          - NtCreateJobObject(&ctx->hJob, JOB_OBJECT_ALL_ACCESS [0x1f003f], NULL)
+            (IAT 0x1400415a0)
+          - NtAssignProcessToJobObject(ctx->hJob, ctx->hProcess) (IAT 0x140041598)
+      * Calls NtSetInformationJobObject(ctx->hJob, 0x12 [JobObjectFreezeInformation],
+        &info, 0x10) (IAT 0x1400415b0) with a 16-byte struct where:
+          - info[0..3] (Flags)  = 1
+          - info[4]    (Freeze) = 1 (true)
+  - All threads in RobloxPlayerBeta.exe are now frozen prior to memory writes.
+
+3.2 Cross-Process Mapped Zero-Tail Page Neutralizer (0x14001bfa1 -> 0x140013030):
+  - Calls scan_and_remap_mapped_zero_tail() at 0x140013030:
+      * Enumerates all running processes via CreateToolhelp32Snapshot(2, 0),
+        Process32First, Process32Next.
+      * Skips PID <= 4 and GetCurrentProcessId() (IAT 0x1400410d0).
+      * Opens each candidate process with OpenProcess(0x438 [PROCESS_QUERY_INFORMATION |
+        PROCESS_VM_OPERATION | PROCESS_VM_READ | PROCESS_VM_WRITE], FALSE, pid).
+      * Walks address space via VirtualQueryEx (IAT 0x1400410d8), filtering for:
+          - mbi.State   == 0x1000  (MEM_COMMIT)
+          - mbi.Type    == 0x40000 (MEM_MAPPED)
+          - mbi.Protect == 0x20    (PAGE_EXECUTE_READ)
+          - mbi.RegionSize >= 0x4000
+      * Reads the final 0x1000 bytes (BaseAddress + RegionSize - 0x1000) using
+        ReadProcessMemory (IAT 0x1400410c8) and compares against a 4096-byte zero
+        buffer via memcmp (0x14003f230).
+      * On match: calls NtUnmapViewOfSection (0x1400415c8), creates a new
+        anonymous PAGE_EXECUTE_READWRITE (0x40) SEC_COMMIT (0x8000000) section via
+        NtCreateSection (0x1400415d0), remaps it at the same base address via
+        NtMapViewOfSection (0x1400415c0), and fills the remapped view with 0xC3
+        (ret) bytes via WriteProcessMemory (0x1400410a8).
+
+3.3 Hyperion "BYF" Section Remapping via "JUSTMAGIC_" (0x14001bfaa -> 0x140014900):
+  - Calls remap_byf_section_via_justmagic(ctx) at 0x140014900..0x14001594a:
+      * XTEA-decrypts "BYF" (0x140014a34..0x140014cc8).
+      * Walks target RobloxPlayerBeta.exe virtual memory with VirtualQueryEx
+        (0x1400410d8) and queries each region's backing file path via
+        K32GetMappedFileNameA (0x1400410e0).
+      * Locates the region where mbi.Protect == 0x20 (PAGE_EXECUTE_READ) and the
+        mapped filename contains substring "BYF" (0x14001df00).
+      * XTEA-decrypts "JUSTMAGIC_" (0x140015172..0x140015420) and constructs a
+        "JUSTMAGIC_<...>" file path (0x140013e40, 0x1400161d0, 0x14001eaa0).
+      * Allocates a buffer of RegionSize and reads the entire "BYF" region from
+        RobloxPlayerBeta.exe using ReadProcessMemory (0x1400410c8).
+      * Writes those bytes to the "JUSTMAGIC_" file on disk via CreateFileA
+        (0x140041088, GENERIC_READ|GENERIC_WRITE, CREATE_ALWAYS), WriteFile
+        (0x140041078), CloseHandle (0x140041098).
+      * Re-opens the "JUSTMAGIC_" file via CreateFileA (0x140041088,
+        GENERIC_READ|GENERIC_EXECUTE [0xa0000000], FILE_SHARE_READ|WRITE|DELETE,
+        OPEN_EXISTING).
+      * Unmaps Hyperion's protected view in the target:
+          NtUnmapViewOfSection(hProcess, BaseAddress) (IAT 0x1400415c8)
+      * Creates a writable/copy-on-write section backed by the "JUSTMAGIC_" file:
+          NtCreateSection(&hSection, SECTION_ALL_ACCESS [0xf001f], NULL,
+                          &RegionSize, PAGE_EXECUTE_WRITECOPY [0x80],
+                          SEC_COMMIT [0x8000000], hJustMagicFile) (IAT 0x1400415d0)
+      * Maps the new section back at the exact original BaseAddress:
+          NtMapViewOfSection(hSection, hProcess, &BaseAddress, 0, 0, NULL,
+                             &ViewSize, ViewUnmap [2], 0,
+                             PAGE_EXECUTE_WRITECOPY [0x80]) (IAT 0x1400415c0)
+      * Restores executable read protection:
+          VirtualProtectEx(hProcess, BaseAddress, RegionSize,
+                           PAGE_EXECUTE_READ [0x20], &oldProt) (IAT 0x140041108)
+      * Result: The code bytes remain identical, but the section backing is now
+        modifiable via VirtualProtectEx + WriteProcessMemory.
+
+--------------------------------------------------------------------------------
+STAGE 4: BATCH PATCHING RobloxPlayerBeta.dll & NtCreateSection HOOK BYPASS
+--------------------------------------------------------------------------------
+
+4.1 Staging RobloxPlayerBeta.dll Patches (0x14001bfaf..0x14001c516):
+  - Initializes an unordered_map<uintptr_t, vector<uint8_t>> patch queue via
+    0x14001ce80.
+  - Stages 10 single-RVA patches via stage_single_patch (0x14001c860) using
+    XTEA-decrypted RVAs from 0x140366a60..0x140366b80:
+      * Includes RVA +0x69e490 -> b1 01 c3 (mov cl, 1; ret)
+      * 90 e9 (nop; jmp rel32) at two RVAs
+      * ff e0 (jmp rax)
+      * 38 c0 90 90 90 (cmp al, al; nop; nop; nop)
+      * 90 90 (2-byte nop)
+      * 90 90 90 90 90 90 (6-byte nop) at three RVAs
+  - Calls stage_multi_patch (0x14001c9d0) to queue 6-byte NOP sleds (90 90 90 90 90 90)
+    across 16 RVAs stored in heap vector [0x140366b98] (0x504070..0x5040f0 in
+    heap dump: RobloxPlayerBeta.dll RVAs 0x3b30f2..0x104ad0f).
+  - Calls stage_branch_patches (0x14001cbb0) across 133 RVAs stored in heap vector
+    [0x140366aa8..0x140366ab0] (0x52af80..0x52b3a8 in heap dump: RVAs
+    0x31e970..0x1168d42):
+      * Reads the first opcode byte at RobloxPlayerBeta.dll + RVA via
+        ReadProcessMemory (0x1400410c8).
+      * If byte == 0x0F (2-byte near conditional jump Jcc rel32): stages 0x90 0xE9
+        (nop; jmp rel32).
+      * If (byte & 0xF0) == 0x70 (short conditional jump Jcc rel8): stages 0xEB
+        (jmp short).
+  - Calls stage_multi_patch (0x14001c9d0) to queue 31 c0 (xor eax, eax) across
+    2 RVAs stored in heap vector [0x140366a68] (0x528f10..0x528f20 in heap dump:
+    RVAs 0xbc2c28 and 0x47da1c).
+  - Decodes 2 more RVAs via unrolled XTEA (0x14001c313..0x14001c503) and stages
+    90 90 90 90 (4-byte nop) and 90 90 (2-byte nop) via 0x14001c860.
+
+4.2 Committing Patches to RobloxPlayerBeta.dll (0x14001c516..0x14001c523):
+  - Clones the patch map via 0x14001cdc0 and calls batch_apply_patches (0x1400134c0).
+  - For every {target_va, bytes} entry in the map, 0x1400134c0 runs:
+      1. VirtualProtectEx(hProcess, target_va, len, PAGE_EXECUTE_WRITECOPY [0x80], &oldProt)
+      2. WriteProcessMemory(hProcess, target_va, bytes, len, NULL)
+      3. VirtualProtectEx(hProcess, target_va, len, PAGE_EXECUTE_READ [0x20], &oldProt)
+
+4.3 Patching Hyperion's Inline Hook on ntdll.dll!NtCreateSection (0x14001c528..0x14001c62c):
+  - Calls resolve_remote_export(ctx, "ntdll.dll", "NtCreateSection") at 0x140016950:
+      * Calls GetModuleHandleA("ntdll.dll") (0x140041100) and GetProcAddress(...,
+        "NtCreateSection") (0x140041170), finds remote "ntdll.dll" base via
+        0x140016e70, and rebases the address.
+  - Reads the first 5 bytes of remote NtCreateSection via ReadProcessMemory (0x1400410c8).
+  - Calls follow_inline_hook (0x140019c30) to resolve any detour target rdi:
+      * If byte[0] == 0xE9: returns target = remote_addr + 5 + *(int32_t*)(buf + 1).
+      * If byte[0..1] == 0xFF 0x25: returns target = *(uint64_t*)(buf + 6).
+      * Otherwise returns 0.
+  - Overwrites 2 bytes at rdi with 0xE8EB (bytes EB E8 = jmp short -0x18):
+      1. VirtualProtectEx(hProcess, rdi & ~0xFFF, 0x1000, PAGE_EXECUTE_READWRITE [0x40], &oldProt)
+      2. WriteProcessMemory(hProcess, rdi, "\xEB\xE8", 2, NULL)
+      3. VirtualProtectEx(hProcess, rdi & ~0xFFF, 0x1000, oldProt, &oldProt)
+  - Note: These 2 patched bytes are never restored after injection.
+
+--------------------------------------------------------------------------------
+STAGE 5: UNFREEZE, PAYLOAD DROP, CODE CAVE SHELLCODE & POOLPARTY VARIANT 7
+--------------------------------------------------------------------------------
+
+5.1 Unfreeze Target Process (0x14001c632..0x14001c639 -> 0x140016f70):
+  - Calls freeze_or_unfreeze_process(ctx, freeze=0) at 0x140016f70:
+      * Calls NtSetInformationJobObject(ctx->hJob, 0x12 [JobObjectFreezeInformation],
+        {Flags=1, Freeze=0}, 0x10) (IAT 0x1400415b0) to resume RobloxPlayerBeta.exe
+        threads so its thread-pool worker factory can execute queued callbacks.
+
+5.2 Shellcode Staging & PoolParty Launcher (0x14001c642 -> 0x140011c80..0x140012b32):
+  - Calls inject_via_shellcode_and_poolparty(ctx) at 0x140011c80:
+      Step A - Copy Embedded Shellcode Stub:
+        * Copies the 545-byte x64 loader stub from 0x140011a50..0x140011c70
+          (delimited by double 0xCC 0xCC at 0x140011c71) into a local std::vector.
+      Step B - Drop Payload DLL to Disk (write_embedded_payload_to_temp @ 0x140012b60):
+        * Calls GetTempPathA(MAX_PATH, temp_dir) (IAT 0x140041080).
+        * Calls _time64(NULL) (0x140027e4c) -> srand() (0x1400257b4).
+        * XTEA-decrypts format string "%s%sbin\\RobloxPlayerExecutor.so"
+          (0x140012d97..0x140012dd4) and formats global path buffer at 0x1403668a0
+          via snprintf wrapper 0x140012f40.
+        * Opens/creates the file with CreateFileA(path, GENERIC_WRITE, 0, NULL,
+          CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL) (IAT 0x140041088).
+        * Writes 3,194,368 bytes (0x30be00) directly from unpacked .rdata
+          (0x14004f590, an exact copy of Velocity/Bin/RobloxPlayerExecutor.so)
+          using WriteFile (IAT 0x140041078), then calls CloseHandle (0x140041098).
+          (Deletes via DeleteFileA [0x140041090] on write failure.)
+      Step C - Write DLL Path into Target Process:
+        * Allocates remote memory:
+          VirtualAllocEx(hProcess, NULL, strlen(path)+1, MEM_COMMIT | MEM_RESERVE
+                         [0x3000], PAGE_READWRITE [0x04]) (IAT 0x140041110).
+        * Writes the "%TEMP%\bin\RobloxPlayerExecutor.so" ASCII string into the
+          allocated buffer via WriteProcessMemory (IAT 0x1400410a8).
+      Step D - Resolve Remote KERNELBASE.dll!LoadLibraryA & Patch Stub:
+        * XTEA-decrypts "KERNELBASE.dll" and "LoadLibraryA" (0x140011d85..0x14001268d).
+        * Calls GetModuleHandleA("KERNELBASE.dll") (0x140041100) and
+          GetProcAddress(..., "LoadLibraryA") (0x140041170).
+        * Calls find_remote_module(ctx, &mod_info, "KERNELBASE.dll") (0x140016e70)
+          and computes remote_LoadLibraryA = remote_base + (local_fn - local_base).
+        * Scans the local 545-byte stub copy and replaces sentinel QWORDs:
+            - 0xaabbccddeefa -> remote_LoadLibraryA
+            - 0xaabbccddeefb -> remote_dll_path_va
+      Step E - Locate Remote RX Code Cave & Plant Stub (find_remote_exec_cave @ 0x1400169a0):
+        * Calls 0x1400169a0(ctx, stub_len):
+            - Walks target memory via VirtualQueryEx (0x1400410d8), filtering for
+              MEM_COMMIT (0x1000) + any PAGE_EXECUTE* protection (mbi.Protect & 0xF0)
+              without PAGE_GUARD (0x100) or PAGE_NOACCESS (0x01).
+            - Reads each candidate region via ReadProcessMemory (0x1400410c8) and
+              scans for >= stub_len contiguous 0x00 or 0xCC padding bytes.
+            - Tracks previously tried cave addresses in an FNV-1a hash set
+              (offset basis 0xcbf29ce484222325, prime 0x100000001b3).
+        * Writes the patched 545-byte stub into the discovered remote RX code cave:
+            1. VirtualProtectEx(hProcess, cave_va, stub_len, PAGE_EXECUTE_WRITECOPY [0x80], &oldProt)
+            2. WriteProcessMemory(hProcess, cave_va, stub, stub_len, NULL)
+            3. VirtualProtectEx(hProcess, cave_va, stub_len, PAGE_EXECUTE_READ [0x20], &oldProt)
+      Step F - Ensure Payload on Disk & Trigger PoolParty Variant 7:
+        * Calls write_embedded_payload_to_temp() (0x140012b60) a second time.
+        * Calls poolparty_tp_direct_insert(ctx, cave_va) at 0x140017040..0x1400174d3:
+            1. Queries all open handles in RobloxPlayerBeta.exe via
+               NtQueryInformationProcess(hProcess, 0x33 [ProcessHandleInformation],
+                                         buf, buf_size, &ret_len) (IAT 0x1400415a8),
+               growing the buffer from 0x20000 while status == STATUS_INFO_LENGTH_MISMATCH
+               (0xC0000004).
+            2. Iterates PROCESS_HANDLE_TABLE_ENTRY_INFO (0x28-byte stride):
+                 - Calls GetCurrentProcess() (IAT 0x140041208) and DuplicateHandle(
+                   hProcess, entry.HandleValue, hSelf, &hDup, 0, FALSE,
+                   DUPLICATE_SAME_ACCESS [2]) (IAT 0x1400410f8).
+                 - Calls NtQueryObject(hDup, 2 [ObjectTypeInformation], buf, 0x4000,
+                   NULL) (IAT 0x140041590).
+                 - Compares TypeName.Buffer against L"IoCompletion" (0x14035b4a0);
+                   stops on the first matching IoCompletion handle (hIoComp).
+            3. Walks target process memory via VirtualQueryEx (0x1400410d8),
+               filtering for MEM_COMMIT (0x1000), PAGE_READWRITE (Protect & 4),
+               and !(Protect & (PAGE_GUARD | PAGE_NOACCESS)), reads pages via
+               ReadProcessMemory (0x1400410c8), and finds 0x48 (72) contiguous zero bytes.
+            4. Builds a 0x48-byte TP_DIRECT structure on the stack (all fields
+               zeroed except Callback = remote_cave_va at offset +0x38) and writes
+               it into the remote RW zero cave via WriteProcessMemory (0x1400410a8).
+            5. Queues execution onto Roblox's Worker Factory thread pool via:
+                 ZwSetIoCompletion(hIoComp, remote_tp_direct_va, 0, 0, 0) (IAT 0x1400415b8)
+            6. Closes hIoComp via CloseHandle (0x140041098).
+               (Note: does not free remote_dll_path_va or clear TP_DIRECT/cave.)
+
+--------------------------------------------------------------------------------
+STAGE 6: IN-PROCESS STUB EXECUTION & PAYLOAD ATTACHMENT HANDOFF
+--------------------------------------------------------------------------------
+Source: decompiled/erto3e4r_ram_disasm.asm (0x140011a50..0x140011c70)
+        decompiled/RobloxPlayerExecutor_code_analysis.md
+        decompiled/RobloxPlayerExecutor_internals.md
+
+6.1 Remote Loader Stub Execution (0x140011a50..0x140011c70):
+  - When a Roblox thread-pool worker dequeues the I/O completion packet pointing
+    to TP_DIRECT, it invokes TP_DIRECT.Callback (remote_cave_va):
+      1. Loads r8 = remote_dll_path_va (patched over 0xaabbccddeefb).
+      2. Checks *r8 != 0.
+      3. Scans across r8, ASCII-lowercasing bytes (+0x20 for 'A'..'Z'), checking
+         for the 23-byte substring "robloxplayerexecutor.so".
+      4. If matched: sets rcx = r8, loads rax = remote_LoadLibraryA (patched over
+         0xaabbccddeefa), and executes `jmp rax` (tail-calling
+         KERNELBASE.dll!LoadLibraryA(remote_dll_path)).
+      5. If not matched: returns cleanly (`ret`).
+
+6.2 RobloxPlayerExecutor.so Entry & Attachment Completion:
+  - LoadLibraryA maps %TEMP%\bin\RobloxPlayerExecutor.so into RobloxPlayerBeta.exe
+    and runs:
+      1. _DllMainCRTStartup (0x1801c5ba0) -> executes 39 .CRT$XCU constructors
+         (0x180001080..0x18000155d) + 21 leaf alias copies (0x180001560..0x1800016ae)
+         that call GetModuleHandleA(NULL) (fallback PEB reader at 0x18000a270) and
+         rebase 38 RobloxPlayerBeta.exe RVAs into .data globals (0x1802f7f30..0x1802f8150).
+      2. DllMain (0x180170ff0): on DLL_PROCESS_ATTACH, calls
+         DisableThreadLibraryCalls(hModule) and spawns the main executor
+         initialization thread via 0x18015f180 -> 0x1801705b0.
+      3. Executor Init (0x1801705b0):
+           - Re-validates license against getvelocity.llc (0x180006b60).
+           - Shadow-hooks Telemetry vtable[0] (0x180170d4c -> 0x18019ef90).
+           - Calls hook_waiting_hybrid_scripts_job (0x180179980) to poll
+             TaskScheduler (RobloxBase + 0x9aae938), lock TaskScheduler+0x90,
+             locate "WaitingHybridScriptsJob", clone a 0x400-byte shadow vtable,
+             and replace vtable[1] (Step) with 0x18017a880.
+           - Spawns RunService signal hook worker (0x18019eec0 -> 0x18017bed0).
+           - Starts Named Pipe IPC server (0x180172480 -> 0x1801721c0) on
+             \\.\pipe\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_<pid>, completing the
+             attachment channel used by VelocityApi.dll.
+
+================================================================================
+3. EXHAUSTIVE INDEX OF ALL FUNCTIONS USED IN INJECTION
+================================================================================
+
+--------------------------------------------------------------------------------
+A. Managed C# Functions (VelocityLite.dll & VelocityApi.dll)
+--------------------------------------------------------------------------------
+  1. MainWindow.GetTargetPids()                    [MainWindow.xaml.cs]
+       Discovers RobloxPlayerBeta target process IDs.
+  2. MainWindow.StartAutoInjectWatcher()           [MainWindow.xaml.cs:1731-1847]
+       Background loop waiting for MainWindowHandle and triggering Attach(pid).
+  3. MainWindow.UpdateClientStatus(int, string)    [MainWindow.xaml.cs:1849-1863]
+       Updates UI attachment state ("Waiting for HWND..", "Injecting", "Attached").
+  4. MainWindow manual inject handler              [MainWindow.xaml.cs:2565-2630]
+       Iterates selected/auto-selected PIDs and awaits velocityApi.Attach(pid).
+  5. VelAPI.IsAttached(int pid)                    [VelAPI.cs:344-347]
+       Checks injected_pids.Contains(pid).
+  6. VelAPI.Attach(int pid)                        [VelAPI.cs:349-377]
+       Spawns Bin\erto3e4rortoergn.exe <pid>, WaitForExit(), updates injected_pids.
+  7. VelAPI.StartCommunication() / LuaPipe()       [VelAPI.cs:233-316 / NamedPipes.cs]
+       Post-attach 100 ms pipe push to \\.\pipe\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_<pid>.
+
+--------------------------------------------------------------------------------
+B. Native Injector Functions (erto3e4rortoergn.exe, unpacked .text @ 0x140001000+)
+--------------------------------------------------------------------------------
+  1. 0x14001a0e0 (9,770 B)  main()
+       Orchestrates CLI PID parsing, console hide, license auth, target open,
+       version check, freeze, section remapping, DLL patching, NtCreateSection
+       hook bypass, unfreeze, and shellcode + PoolParty launch.
+  2. 0x140028d70            strtol wrapper
+       Parses argv[1] target PID in base 10.
+  3. 0x140001f80            decode_splitmix64_string()
+       Bytewise SplitMix64 keystream decoder for registry/auth/API strings.
+  4. 0x140016850            open_or_find_target_process()
+       Opens given PID via OpenProcess(0x1f3fff) or finds "RobloxPlayerBeta.exe"
+       via CreateToolhelp32Snapshot + Process32First/Next + _stricmp.
+  5. 0x140019c90 (1,040 B)  query_target_path_and_version()
+       Opens PID (0x1000 / PROCESS_QUERY_LIMITED_INFORMATION), queries image path
+       (QueryFullProcessImageNameW), extracts VS_FIXEDFILEINFO via
+       GetFileVersionInfoSizeW / GetFileVersionInfoW / VerQueryValueW(L"\\"),
+       and formats "major.minor.build.revision" (0x140017c10, 0x140008830, 0x140008930;
+       compared in main() via 0x140008040).
+  6. 0x140016e70            find_remote_module()
+       Enumerates target modules (CreateToolhelp32Snapshot(0x18), Module32First,
+       Module32Next, _stricmp) to resolve base address and size of a DLL/EXE.
+  7. 0x140016f70            freeze_or_unfreeze_process()
+       Creates/assigns Job Object and toggles JobObjectFreezeInformation (0x12).
+  8. 0x140013030            scan_and_remap_mapped_zero_tail()
+       Cross-process scanner for MEM_COMMIT + MEM_MAPPED + PAGE_EXECUTE_READ
+       regions with an all-zero trailing 0x1000 page; remaps RWX and fills 0xC3.
+  9. 0x140014900 (4,171 B)  remap_byf_section_via_justmagic()
+       Finds PAGE_EXECUTE_READ mapped "BYF" region, dumps via ReadProcessMemory
+       to "JUSTMAGIC_" file, unmaps original view, recreates SEC_COMMIT +
+       PAGE_EXECUTE_WRITECOPY section, remaps at same VA, sets PAGE_EXECUTE_READ.
+ 10. 0x14001df00            substring_search (memmem / std::search helper)
+       Searches mapped filename for "BYF" inside 0x140014900.
+ 11. 0x14001eaa0            ansi_to_wide_helper (MultiByteToWideChar wrapper)
+       Converts paths to UTF-16 inside 0x140014900.
+ 12. 0x14001ea70            wide_to_ansi_helper / codepage helper
+       String conversion helper called by 0x140014900.
+ 13. 0x140013e40 / 0x1400161d0 / 0x140015cf0 / 0x140014820
+       Path construction and wide/ANSI string helpers used to build "JUSTMAGIC_".
+ 14. 0x14001ce80            init_patch_map()
+       Initializes std::unordered_map<uintptr_t, std::vector<uint8_t>> patch queue.
+ 15. 0x14001c860            stage_single_patch()
+       Inserts {RobloxBase + RVA, bytes} into the patch map (used for 12 fixed RVAs).
+ 16. 0x14001c9d0            stage_multi_patch()
+       Iterates an RVA vector and inserts identical patch bytes for each entry
+       (used for 16 NOP slots and 2 xor-eax-eax slots).
+ 17. 0x14001cbb0            stage_branch_patches()
+       Iterates 133 RVAs, reads target byte via ReadProcessMemory, and stages
+       0x90 0xE9 (for 0x0F Jcc) or 0xEB (for 0x70..0x7F Jcc).
+ 18. 0x14001cdc0            clone_patch_map()
+       Deep-copies the patch map prior to batch_apply_patches.
+ 19. 0x14001cfa0 / 0x14001d2d0 / 0x14001d390 / 0x14001cf10 / 0x140017830
+       Map lookup/insertion and byte-vector copy/resize helpers for patch staging.
+ 20. 0x1400134c0            batch_apply_patches()
+       Applies every staged {va, bytes} entry via VirtualProtectEx(0x80) ->
+       WriteProcessMemory -> VirtualProtectEx(0x20).
+ 21. 0x1400135d0 / 0x1400135f0 / 0x140013660
+       Patch map cleanup / destructor helpers.
+ 22. 0x140016950            resolve_remote_export()
+       Rebases local GetProcAddress(GetModuleHandleA(dll), fn) against remote
+       module base from 0x140016e70 (used for ntdll!NtCreateSection).
+ 23. 0x140019c30            follow_inline_hook()
+       Decodes 0xE9 rel32 JMP or 0xFF 0x25 indirect JMP to return detour address.
+ 24. 0x140011c80 (3,796 B)  inject_via_shellcode_and_poolparty()
+       Coordinates stub extraction, temp payload drop, remote path allocation,
+       remote LoadLibraryA resolution, stub patching, code cave write, and PoolParty.
+ 25. 0x140012b60            write_embedded_payload_to_temp()
+       Drops 3,194,368-byte embedded RobloxPlayerExecutor.so (from 0x14004f590)
+       to %TEMP%\bin\RobloxPlayerExecutor.so.
+ 26. 0x140012f40 / 0x140027e4c / 0x1400257b4 / 0x140027b88
+       snprintf wrapper, _time64(NULL), srand(), and __stdio_common_vsprintf
+       used inside write_embedded_payload_to_temp().
+ 27. 0x1400169a0            find_remote_exec_cave()
+       Finds a committed PAGE_EXECUTE* code cave of >= stub_len 0x00/0xCC bytes
+       using VirtualQueryEx, ReadProcessMemory, and an FNV-1a visited set.
+ 28. 0x140017040 (1,173 B)  poolparty_tp_direct_insert()
+       PoolParty Variant 7: finds target IoCompletion handle, finds 0x48 zero
+       bytes in PAGE_READWRITE, writes TP_DIRECT, triggers ZwSetIoCompletion.
+ 29. 0x140011a50..0x140011c70 (545 B)  remote_loader_shellcode_stub (in-target)
+       Case-insensitively verifies "robloxplayerexecutor.so" in remote path and
+       tail-jumps to KERNELBASE.dll!LoadLibraryA.
+ 30. CRT / Container Helpers used by the above:
+       0x140008150, 0x1400081c0, 0x140008730, 0x1400088c0, 0x140009070,
+       0x140009370, 0x14000c860, 0x14000c9e0, 0x14001f160, 0x14001f180,
+       0x14001f460, 0x14003eb90, 0x14003f230, 0x14003f330, 0x14003f760, 0x14003f820.
+
+--------------------------------------------------------------------------------
+C. Win32 / Native NT APIs Called via .vmp-Resolved IAT Slots (erto3e4rortoergn.exe)
+--------------------------------------------------------------------------------
+  IAT Slot     API Name                   Call Site(s) in Injection Pipeline
+  -----------  -------------------------  --------------------------------------
+  0x140041078  WriteFile                  0x140012ece, 0x14001565f
+  0x140041080  GetTempPathA               0x140012b8f
+  0x140041088  CreateFileA                0x140012ea1, 0x140015634, 0x1400156f1
+  0x140041090  DeleteFileA                0x140012f04
+  0x140041098  CloseHandle                0x140012ee5, 0x140012ef7, 0x1400133a8,
+                                          0x140013424, 0x140013442, 0x140015670,
+                                          0x140016922, 0x140016f34, 0x140016fcc,
+                                          0x140017257, 0x140017425, 0x140017432
+  0x1400410a0  Process32First             0x1400130d1, 0x1400168d4
+  0x1400410a8  WriteProcessMemory         0x140011d7b, 0x14001298d, 0x140013359,
+                                          0x140013540, 0x1400173fd, 0x14001c609
+  0x1400410b0  OpenProcess                0x140013104, 0x14001688b, 0x140016915,
+                                          0x140019cd4
+  0x1400410b8  CreateToolhelp32Snapshot   0x14001307c, 0x1400168c3, 0x140016ebe
+  0x1400410c0  Process32Next              0x140013431, 0x1400168fa
+  0x1400410c8  ReadProcessMemory          0x140013219, 0x1400155bc, 0x140016bf4,
+                                          0x140017325, 0x14001c574
+  0x1400410d0  GetCurrentProcessId        0x1400130ec
+  0x1400410d8  VirtualQueryEx             0x14001313c, 0x14001340c, 0x140014d1a,
+                                          0x140014e95, 0x140016b2a, 0x140016db9,
+                                          0x14001729e, 0x1400173a6
+  0x1400410e0  K32GetMappedFileNameA      0x140014d6e
+  0x1400410e8  Module32Next               0x140016f09
+  0x1400410f0  Module32First              0x140016ee6
+  0x1400410f8  DuplicateHandle            0x1400171de
+  0x140041100  GetModuleHandleA           0x140012697, 0x140016965
+  0x140041108  VirtualProtectEx           0x140012865, 0x140012a8a, 0x14001351b,
+                                          0x140013575, 0x1400157cc, 0x140016d44,
+                                          0x14001c5e5, 0x14001c62c
+  0x140041110  VirtualAllocEx             0x140011d53
+  0x140041120  GetConsoleWindow           0x14001a154
+  0x140041128  QueryFullProcessImageNameW 0x140019d09
+  0x140041170  GetProcAddress             0x1400126a7, 0x140016974
+  0x140041208  GetCurrentProcess          0x1400171b6
+  0x1400414d8  ShowWindow                 0x14001a15f
+  0x1400414e8  GetFileVersionInfoW        0x140019da8
+  0x1400414f0  VerQueryValueW             0x140019ddb
+  0x1400414f8  GetFileVersionInfoSizeW    0x140019d57
+  0x140041590  NtQueryObject              0x140017216
+  0x140041598  NtAssignProcessToJobObject 0x140016fbe
+  0x1400415a0  NtCreateJobObject          0x140016fa7
+  0x1400415a8  NtQueryInformationProcess  0x1400170d8, 0x14001713a
+  0x1400415b0  NtSetInformationJobObject  0x14001700a
+  0x1400415b8  ZwSetIoCompletion          0x140017418
+  0x1400415c0  NtMapViewOfSection         0x1400132d3, 0x14001579c
+  0x1400415c8  NtUnmapViewOfSection       0x140013248, 0x14001571c
+  0x1400415d0  NtCreateSection            0x140013289, 0x140015750
+
+  (Plus dynamically resolved inside target process by the shellcode stub:
+   KERNELBASE.dll!LoadLibraryA)
+
+--------------------------------------------------------------------------------
+D. In-Target Attachment Handoff Functions (RobloxPlayerExecutor.so)
+--------------------------------------------------------------------------------
+  1. 0x1801c5ba0                 _DllMainCRTStartup
+       CRT startup executed by LoadLibraryA.
+  2. 0x180001080..0x18000155d    39 .CRT$XCU constructors (+ 21 aliases 0x180001560..0x1800016ae)
+       Rebases 38 RobloxPlayerBeta.exe RVAs via GetModuleHandleA(NULL).
+  3. 0x18000a270..0x18000a387    PEB base/module resolver (gs:[0x60])
+       Fallback module base lookup via PEB->ImageBaseAddress / InMemoryOrderModuleList.
+  4. 0x180170ff0                 DllMain
+       Calls DisableThreadLibraryCalls and spawns init worker via 0x18015f180.
+  5. 0x18015f180                 ThreadPool / worker launcher
+       Launches 0x1801705b0 asynchronously so LoadLibraryA returns promptly.
+  6. 0x1801705b0                 Executor initialization routine
+       Verifies license, installs telemetry hook (0x180170d4c), installs
+       TaskScheduler hook, starts RunService hook, starts named pipe server.
+  7. 0x180179980                 hook_waiting_hybrid_scripts_job()
+       Clones 0x400-byte WaitingHybridScriptsJob vtable and hooks Step (0x18017a880).
+  8. 0x180172480 -> 0x1801721c0  named_pipe_server_loop()
+       Creates \\.\pipe\uoQcySKXSUxxJNpVQyatpHQwYoGfhcbh_<pid> to complete attach.
